@@ -1,11 +1,12 @@
 // r39 plan version, guided target calculation and immutable lunch/dinner snapshots.
 (()=>{
  const Store=window.__DUYA_LOCAL_ENGINE.Store,run=Store.prototype.run;
- const goals=['减脂'],lockedGoals=['增肌','塑形/维持'];
+ const goals=['减脂','自定义'],lockedGoals=['增肌','塑形/维持'];
  const plans={
-  stable:{label:'稳定减脂',deficit:0.15,note:'约 15% 热量缺口，节奏更温和'},
-  standard:{label:'标准减脂',deficit:0.20,note:'约 20% 热量缺口，适合多数人',recommended:true},
-  aggressive:{label:'激进减脂',deficit:0.25,note:'约 25% 热量缺口，适合短期执行'}
+  stable:{label:'稳定减脂',deficit:0.15,note:'参考周期 9–12 个月'},
+  standard:{label:'标准减脂',deficit:0.20,note:'参考周期 3–6 个月',recommended:true},
+  aggressive:{label:'激进减脂',deficit:0.25,note:'参考周期 2–5 个月'},
+  strict:{label:'强控减脂',deficit:0.30,note:'参考周期 1–2 个月'}
  };
  const tabooTags=['坚果','乳制品','蛋类','豆制品','海鲜','牛肉','鸡肉','香菜','辛辣','高糖','油炸','无'];
  const tabooTerms={
@@ -34,13 +35,17 @@
   const pending=user?.modeSelectionPending===true||(!user?.planMode&&!user?.onboarded);
   const inferred=['减重','增肌','减脂'].includes(user?.goal)?'advanced':'basic';
   const mode=user?.planMode==='advanced'||user?.planMode==='basic'?user.planMode:pending?'advanced':inferred;
-  const type=['customized','manual'].includes(user?.advancedPlanType)?user.advancedPlanType:null;
+  const saved=user?.advancedPlan39;
+  const current=['customized','manual'].includes(saved?.mode)&&goals.includes(saved.goal)&&saved.target?.kcal>0
+   &&Array.isArray(saved.meals)&&['lunch','dinner'].every(meal=>saved.meals.some(row=>row?.meal===meal))
+   ?saved:null;
+  const type=current?.mode||null;
   return {
    mode,
    type,
-   goal:mode==='advanced'?'减脂':null,
-   pending:user?.modeSelectionPending===true||(mode==='advanced'&&!user?.advancedPlan39),
-   current:user?.advancedPlan39||null,
+   goal:mode==='advanced'?current?.goal||null:null,
+   pending,
+   current,
    history:Array.isArray(user?.advancedPlanHistory39)?user.advancedPlanHistory39:[]
   };
  }
@@ -50,10 +55,6 @@
   for(const user of data.users||[]){
    if(!['basic','advanced'].includes(user.planMode)){
     user.planMode=['减重','增肌','减脂'].includes(user.goal)?'advanced':user.hasPlan?'basic':user.onboarded?'basic':null;
-   }
-   if(user.planMode==='advanced'){
-    if(!['customized','manual'].includes(user.advancedPlanType))user.advancedPlanType='customized';
-    user.advancedGoal=goals.includes(user.advancedGoal)?user.advancedGoal:'减脂';
    }
    if(!Array.isArray(user.advancedPlanHistory39))user.advancedPlanHistory39=[];
   }
@@ -122,24 +123,40 @@
   if(!forbidden(current,taboos,customText))return current;
   const items=(window.R39Recipes?.candidates(data,meal,plateId,group)||[]).filter(food=>!forbidden(food,taboos,customText));
   const food=items[0];if(!food)throw Error('“'+current.name+'”与食物忌口冲突，且暂无可替换食材，请修改忌口或餐盘配置');
-  return {foodId:food.id,name:food.name,group:food.group,image:food.image||'',grams:current.grams,nutrition:{basis:100,kcal:Number(food.kcal),carb:Number(food.carb),protein:Number(food.protein),fat:Number(food.fat)}};
+  return window.R39Recipes.foodSnapshot(food,current.grams);
  }
 
- function buildMeal(data,userId,meal,mealTarget,taboos,customText){
-  const view=window.R39Recipes?.query(data,userId,meal);if(!view?.ready)throw Error(meal==='lunch'?'午餐餐盘配置尚未就绪':'晚餐餐盘配置尚未就绪');
-  const cfg=window.R39Recipes.config(data);
-  const prepared=view.plates.map(plate=>{
-   if(!cfg.plates.find(item=>item.id===plate.id))throw Error('餐盘配置已失效，请重新生成');
+ function buildMeal(data,userId,meal,mealTarget,taboos,customText,selectSlot){
+  const view=window.R39Recipes?.query(data,userId,meal);
+  if(!view?.ready){
+   if(selectSlot)return null;
+   throw Error(meal==='lunch'?'午餐餐盘配置尚未就绪':'晚餐餐盘配置尚未就绪');
+  }
+  const cfg=window.R39Recipes.config(data),prepared=[];
+  for(const plate of view.plates){
+   if(!cfg.plates.find(item=>item.id===plate.id)){
+    if(selectSlot)return null;
+    throw Error('餐盘配置已失效，请重新生成');
+   }
    const slots={};
-   for(const group of Object.keys(window.R39Recipes.groups))slots[group]=replacementFood(data,meal,plate.id,group,plate.slots[group],taboos,customText);
-   return {...plate,slots};
-  });
+   for(const group of Object.keys(window.R39Recipes.groups)){
+    const current=plate.slots[group];
+    const slot=selectSlot?selectSlot(plate.id,group,current):replacementFood(data,meal,plate.id,group,current,taboos,customText);
+    if(!slot)return null;
+    slots[group]=slot;
+   }
+   prepared.push({...plate,slots});
+  }
   const sourceTotal=prepared.reduce((sum,plate)=>sum+Object.values(plate.slots).reduce((n,item)=>n+item.nutrition.kcal*item.grams/100,0),0);
   const factor=sourceTotal>0?mealTarget/sourceTotal:1;
   const plates=prepared.map(plate=>{
    const slots=Object.fromEntries(Object.entries(plate.slots).map(([group,item])=>[group,{...item,grams:Math.max(1,round(item.grams*factor))}]));
    const next={...plate,slots};return {...next,...window.R39Recipes.plateStats(next)};
   });
+  return {key:meal,meal,title:meal==='lunch'?'午餐':'晚餐',targetKcal:Math.round(mealTarget),plates,...mealItems(plates)};
+ }
+
+ function mealItems(plates){
   const grouped=new Map();
   for(const plate of plates)for(const item of Object.values(plate.slots)){
    const key=item.foodId||item.name,existing=grouped.get(key);
@@ -148,7 +165,47 @@
   }
   const items=[...grouped.values()],total={kcal:0,carb:0,protein:0,fat:0};
   for(const item of items)for(const key of Object.keys(total))total[key]=round(total[key]+Number(item[key]||0));
-  return {key:meal,meal,title:meal==='lunch'?'午餐':'晚餐',targetKcal:Math.round(mealTarget),plates,items,total};
+  return {items,total};
+ }
+
+ function weekDates(now){
+  const start=Date.parse(dateKey(now??Date.now())+'T00:00:00Z');
+  return Array.from({length:7},(_,index)=>{
+   const day=new Date(start+(index+1)*86400000),dayOfWeek=day.getUTCDay();
+   return {date:day.toISOString().slice(0,10),dayOfWeek,weekday:dayOfWeek>0&&dayOfWeek<6};
+  });
+ }
+
+ function weekMeal(data,user,meal,date,swaps={}){
+  const owner=userOf(data,user),selected=read(owner);
+  if(selected.mode!=='advanced'||!weekDates(data.now).some(day=>day.date===date))return null;
+  const current=selected.current,mealTarget=Number(current?.meals.find(row=>row.meal===meal)?.targetKcal);
+  if(!Number.isFinite(mealTarget)||mealTarget<=0)return null;
+  const {taboos=[],tabooText=''}=current.input||{};
+  const dayNumber=Date.parse(date+'T00:00:00Z')/86400000;
+  const rotate=(plateId,group,slot)=>{
+   const recipes=window.R39Recipes;
+   const options=recipes.candidates(data,meal,plateId,group)
+    .filter(food=>!forbidden(food,taboos,tabooText))
+    .sort((a,b)=>a.id<b.id?-1:a.id>b.id?1:0);
+   if(!options.length)return null;
+   const index=((dayNumber+(meal==='dinner'?1:0))%options.length+options.length)%options.length;
+   return recipes.foodSnapshot(options[index],slot.grams);
+  };
+  const menu=buildMeal(data,owner.id,meal,mealTarget,taboos,tabooText,rotate);
+  if(!menu)return null;
+  for(const [key,foodId] of Object.entries(swaps||{})){
+   const [plateId,group]=key.split('|'),plate=menu.plates.find(p=>p.id===plateId),slot=plate?.slots[group];
+   const food=weekCandidates(data,owner,meal,plateId,group).find(f=>f.id===foodId);
+   if(!slot||!food)return null;
+   plate.slots[group]=window.R39Recipes.foodSnapshot(food,slot.grams);
+   Object.assign(plate,window.R39Recipes.plateStats(plate));
+  }
+  return {...menu,...mealItems(menu.plates)};
+ }
+ function weekCandidates(data,owner,meal,plate,group){
+  const {taboos=[],tabooText=''}=read(owner).current?.input||{};
+  return window.R39Recipes.candidates(data,meal,plate,group).filter(food=>!forbidden(food,taboos,tabooText));
  }
 
  function generate(data,user,input){
@@ -182,9 +239,8 @@
    if(p.mode==='advanced'&&p.advancedPlanType!=null&&!['customized','manual'].includes(p.advancedPlanType))throw Error('请选择有效的进阶方案模式');
    const owner=this.user(user);if(!owner.onboarded)throw Error('请先完成初始设置');
    if(!owner.modeSelectionPending&&!owner.nutritionTarget&&!Object.prototype.hasOwnProperty.call(owner,'nutritionGoalBeforeMode39'))owner.nutritionGoalBeforeMode39=owner.goal||'健康饮食';
-   owner.planMode=p.mode;owner.advancedPlanType=p.mode==='advanced'?(p.advancedPlanType||owner.advancedPlanType||null):(owner.advancedPlanType||null);
-   owner.advancedGoal=p.mode==='advanced'?'减脂':owner.advancedGoal||null;owner.goal=p.mode==='advanced'?'减脂':owner.goal||'健康饮食';
-   owner.hasPlan=p.mode==='basic'||Boolean(owner.advancedPlan39);owner.modeSelectionPending=false;owner.planModeConfirmedAt=new Date(this.now()).toISOString();
+   owner.planMode=p.mode;
+   owner.hasPlan=p.mode==='basic'||Boolean(read(owner).current);owner.modeSelectionPending=false;owner.planModeConfirmedAt=new Date(this.now()).toISOString();
    return copy(read(owner));
   }
   if(type==='PLAN_GENERATE39')return generate(this.data,user,p.input||{});
@@ -194,5 +250,5 @@
   return result;
  };
 
- window.R39PlanMode={read,migrate,preview,generate,goals,lockedGoals,plans,taboos:tabooTags,dateKey};
+ window.R39PlanMode={read,migrate,preview,generate,goals,lockedGoals,plans,taboos:tabooTags,dateKey,weekDates,weekMeal,weekCandidates,mealItems,forbidden};
 })();

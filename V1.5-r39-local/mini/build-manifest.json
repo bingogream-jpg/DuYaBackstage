@@ -2,17 +2,17 @@
   "version": "V1.5-r39",
   "role": "mini",
   "storageKey": "duya-local-r39-data",
-  "generatedAt": "2026-11-11T01:24:33.413Z",
+  "generatedAt": "2026-12-04T04:24:15.295Z",
   "artifact": {
     "file": "dist/渡鸦管家-小程序.html",
-    "bytes": 65511254,
-    "sha256": "FFDD25E9B0158999D700996D1D2DA22B19C2E22DC396C58E64E81699518E837E"
+    "bytes": 65563947,
+    "sha256": "85E70E9E7BE650938310704C1FB7C83560D960296D76F8C3ADF467B18238F257"
   },
   "sourceFiles": [
     {
       "path": "base/app.bundle.js",
-      "bytes": 379955,
-      "sha256": "B5CD62AF9153CDB13CC792583967FE46734FCE4AC06C0B9792C3B8F2A2B2DFA5"
+      "bytes": 381863,
+      "sha256": "0A79A2C5107CD86C616B11ABA7A4EF1771E05622517E5FF9FE227F2D11E00ABA"
     },
     {
       "path": "base/assets/address-map.png",
@@ -421,8 +421,8 @@
     },
     {
       "path": "data/initial-state.json",
-      "bytes": 2801892,
-      "sha256": "8F0D945EF9A2BC9DF663089921A97BD1D561A46A054C3E94CB09B03201E1DA69"
+      "bytes": 2807609,
+      "sha256": "0A6674246F02391A65ED95045600556D2BB853B8CDB9B866753D80B5ECF8E546"
     },
     {
       "path": "data/legacy-initial-state.json",
@@ -701,8 +701,8 @@
     },
     {
       "path": "src/engine-r36-review.js",
-      "bytes": 11166,
-      "sha256": "47B466B8790AC8469112149729CC8739D5C9C982A0AAC00AB461B66A0D1D109A"
+      "bytes": 11216,
+      "sha256": "98D361257ECA3E73EF28A381339DDCDE080329330E42640C93B27EF48F4564C7"
     },
     {
       "path": "src/engine-r36-units.js",
@@ -711,8 +711,8 @@
     },
     {
       "path": "src/engine-r36.js",
-      "bytes": 15974,
-      "sha256": "5818201DFCCE29F2DBF26F9DFE0DDB0A5BC2FE913F56F49BFE194D3CA7B0231E"
+      "bytes": 16548,
+      "sha256": "6AA24CAF9A1A982E218D54974A0D0794A6937B7FA887910519AE3925A565091C"
     },
     {
       "path": "src/engine-r37-comments.js",
@@ -740,14 +740,24 @@
       "sha256": "DEDC97D5ED3E31ABA5CC6B89E67AA3874A60A71D37E90BF6D2483AF388B36BDE"
     },
     {
+      "path": "src/engine-r39-food-audit.js",
+      "bytes": 7978,
+      "sha256": "EE6541C3D89B09812D638BEBE6B67745216BD758E0D6057C9C31322523A4CE79"
+    },
+    {
       "path": "src/engine-r39-mode.js",
-      "bytes": 13525,
-      "sha256": "5AD4E5876A4B4D712FF76B9DEBE70BB51514F44F08A894C1A20F1D7B257D3EE9"
+      "bytes": 15413,
+      "sha256": "CCA0532786485650A673BF1DBE61FA1855ECD792A892E66D69B5EE4094A555E0"
     },
     {
       "path": "src/engine-r39-recipes.js",
-      "bytes": 10449,
-      "sha256": "5861909D57829EDA9DFF0DF6381313DFB0A273D956F4F3B241E0479A65D4E580"
+      "bytes": 11021,
+      "sha256": "546753110624135B8D71C3798D88634D168A5112C1EE579AB4DB1DDA4D404199"
+    },
+    {
+      "path": "src/engine-r39-week-order.js",
+      "bytes": 10718,
+      "sha256": "369D68B6DBF6CD47D22F9191E7281B333C89283581B5192392AB21C2A5AD3868"
     },
     {
       "path": "src/growth-mini.js",
@@ -771,8 +781,8 @@
     },
     {
       "path": "src/local-client.js",
-      "bytes": 13816,
-      "sha256": "807C3EFBFFDDEB660F1DF9521FFDE1F580B2228B7F939F5107797CB1B2F2511B"
+      "bytes": 13887,
+      "sha256": "73ED409556CAC818A338D01BA908DC34467B8AC27164AC91317B846952440933"
     },
     {
       "path": "src/local.css",
@@ -891,8 +901,8 @@
     },
     {
       "path": "src/mini-r38-diet.js",
-      "bytes": 16673,
-      "sha256": "8C76708E45B3E768BBCE7D429C5F17DACFBCA4EB552D2F7754913C2963286BDB"
+      "bytes": 17046,
+      "sha256": "607BCB1ADAB912CFE58D82D744AE1AA7E6797F106BCAA846F482ECDC81A3F447"
     },
     {
       "path": "src/mini-r38.js",
@@ -900,9 +910,14 @@
       "sha256": "BCFCA62DD6759EBF646B21A41379FD1567394E73176563C9D29F17A403037163"
     },
     {
+      "path": "src/mini-r39-food-audit.js",
+      "bytes": 1758,
+      "sha256": "68E062AF4D0A7973315FD1E24F5DCEB5480343BEB4A3171A9F3D558D88F6F7EE"
+    },
+    {
       "path": "src/mini-r39-mode.js",
-      "bytes": 32933,
-      "sha256": "A8F2AA11A9762CCE290564511449E3C9634C4F23BF968B6BF4BA151419D55767"
+      "bytes": 30965,
+      "sha256": "774C0A9C535A774641720D2BE7E03ED168DB75344B9F55B21387FA5262EF36E6"
     },
     {
       "path": "src/mini-r39-navigation.js",
@@ -911,8 +926,8 @@
     },
     {
       "path": "src/mini-r39-recipes.js",
-      "bytes": 7071,
-      "sha256": "25E62E016988553A706C69C73DE44B7FEAFA731FCBEC49500368C2AE8C456611"
+      "bytes": 23505,
+      "sha256": "EDEB113EB4AED6527DD291C1D07F916DD71F033369D3CA001B2741734EAD4198"
     },
     {
       "path": "src/qr-r13.js",
@@ -1086,8 +1101,8 @@
     },
     {
       "path": "src/r39-mode.css",
-      "bytes": 27021,
-      "sha256": "73535D391FBA037DA7966DFEAF46E51482EF769C586DD90988D034DABDB610F9"
+      "bytes": 26570,
+      "sha256": "7108BC420486FD03EA581CDA8D4E24F20EB742CEC5B23799F72DBABDA6A8CC81"
     },
     {
       "path": "src/r39-navigation.css",
@@ -1096,8 +1111,8 @@
     },
     {
       "path": "src/r39-recipes.css",
-      "bytes": 6812,
-      "sha256": "7D1022FB85EFD0507BCFE6ADE1D126E65F70940ACEDEDF6BEFEE9B9C74A0A994"
+      "bytes": 15088,
+      "sha256": "4827404C2007E9BF3D939E0C7CC799F6BD74B16AE5A00EDDA0B51DA81F271D7F"
     },
     {
       "path": "src/storage-r37.js",
@@ -1116,8 +1131,8 @@
     },
     {
       "path": "tools/build.js",
-      "bytes": 10744,
-      "sha256": "2E5B626A84B3311D15E19F24A3795839CFCD70EE21213D4D24BD5EDCEA3C0107"
+      "bytes": 10871,
+      "sha256": "AD299372219D123452205401AAB5C6DB7F9919EE5D3352EC47E762082B3EEDE0"
     }
   ]
 }

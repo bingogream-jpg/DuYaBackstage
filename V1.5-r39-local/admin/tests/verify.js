@@ -62,6 +62,78 @@ function packedInitial(){
   await page.locator('#login-password').fill('Raven@2026');
   await page.locator('#login-submit').click();
   await page.waitForSelector('.nav-label');
+  await navigate(page,'foods');
+  const foodSections=await page.locator('.r39-food-section-tab').evaluateAll(nodes=>nodes.map(node=>({text:node.innerText.replace(/\s+/g,' ').trim(),active:node.classList.contains('active')})));
+  check('食物库最终渲染显示审核入口',foodSections.length===2&&foodSections[0].text.startsWith('食物库')&&foodSections[1].text.startsWith('自定义食物审核')&&foodSections.filter(item=>item.active).length===1);
+  check('食物库表格显示来源列',await page.locator('#workspace thead th').filter({hasText:'来源'}).count()===1);
+  check('既有食物来源归一为后台-admin',await page.locator('#workspace tbody tr td:nth-child(3)').evaluateAll(nodes=>nodes.length>0&&nodes.every(node=>/^后台-/.test(node.textContent.trim()))));
+  await page.locator('[data-action="r39-food-section"][data-section="audit"]').click();
+  await page.waitForTimeout(120);
+  const auditSurface=await page.evaluate(()=>({
+   active:[...document.querySelectorAll('.r39-food-section-tab.active')].map(node=>node.innerText.replace(/\s+/g,' ').trim()),
+   headers:[...document.querySelectorAll('[data-r39-food-view="audit"] thead th')].map(node=>node.textContent.trim()),
+   rows:document.querySelectorAll('[data-r39-food-view="audit"] tbody tr').length,
+   pending:document.querySelectorAll('[data-r39-food-view="audit"] [data-action="r3-audit"][data-valid="yes"]').length
+  }));
+  check('自定义食物审核进入独立审核视图',auditSurface.active.length===1&&auditSurface.active[0].startsWith('自定义食物审核')&&auditSurface.rows>0);
+  check('审核表格展示提交人和每100克营养',auditSurface.headers.includes('提交用户')&&auditSurface.headers.includes('每100克营养')&&auditSurface.headers.includes('公共分类')&&auditSurface.pending>0);
+  const approvalTarget=await page.locator('[data-r39-food-view="audit"] [data-action="r3-audit"][data-valid="yes"]').first().evaluate(node=>{
+   const id=node.dataset.id,submission=window.R3.state.foodSubmissions.find(item=>item.id===id),snapshot=submission.snapshot||{};
+   return {id,name:submission.name,submitter:submission.submitterName,expectedKcal:window.R39FoodAudit.per100(snapshot,'kcal'),foods:window.R3.state.foods.length};
+  });
+  await page.locator('[data-r39-food-view="audit"] [data-action="r3-audit"][data-valid="yes"][data-id="'+approvalTarget.id+'"]').click();
+  await page.waitForSelector('#r3-audit-form');
+  check('审核通过表单使用明确的yes契约',await page.locator('#r3-audit-form').getAttribute('data-valid')==='yes');
+  await page.locator('#r3-audit-form select[name="auditCategory"]').selectOption({label:'蔬菜'});
+  await page.locator('[data-action="r3-audit-confirm"]').click();
+  await page.waitForSelector('.g6-confirm');
+  await page.locator('.g6-confirm [data-g6-confirm]').click();
+  await page.waitForFunction(id=>window.R3.state.foodSubmissions.find(item=>item.id===id)?.status==='已通过',approvalTarget.id);
+  const approvedFood=await page.evaluate(({id,name,submitter,expectedKcal,foods})=>{
+   const submission=window.R3.state.foodSubmissions.find(item=>item.id===id),food=window.R3.state.foods.find(item=>item.id===submission?.foodId);
+   return {status:submission?.status,reviewedBy:submission?.reviewedBy,categoryName:submission?.categoryName,foodCount:window.R3.state.foods.length,beforeFoods:foods,name,food,sourceExpected:'小程序-'+submitter,expectedKcal};
+  },approvalTarget);
+  check('审核通过后新增一条公共食物',approvedFood.status==='已通过'&&approvedFood.foodCount===approvedFood.beforeFoods+1&&approvedFood.food?.name===approvedFood.name);
+  check('审核通过使用后台选择的公共分类',approvedFood.categoryName==='蔬菜'&&approvedFood.food?.cat==='蔬菜');
+  check('审核通过按每100克保存并写入用户来源',approvedFood.food?.kcal===approvedFood.expectedKcal&&approvedFood.food?.source===approvedFood.sourceExpected&&approvedFood.reviewedBy==='admin');
+  const auditGuards=await page.evaluate(async({approvedId,categoryId,snapshot,duplicateName})=>{
+   const state=window.R3.state;
+   const store=new window.__DUYA_LOCAL_ENGINE.Store({initial:state});
+   store.data.foodSubmissions.push(
+    {id:'FS39-DUP-GUARD',name:'  '+duplicateName.toUpperCase()+'  ',userId:'NEW',status:'待审核',snapshot:{...snapshot,id:'FS39-DUP-GUARD',name:'  '+duplicateName.toUpperCase()+'  '}},
+    {id:'FS39-REJECT-GUARD',name:'r39审核驳回验证食物',userId:'NEW',status:'待审核',snapshot:{...snapshot,id:'FS39-REJECT-GUARD',name:'r39审核驳回验证食物'}}
+   );
+   let duplicate='',repeat='';
+   try{store.run('ADMIN_AUDIT_FOOD','admin',{id:'FS39-DUP-GUARD',valid:true,categoryId,note:''});}catch(error){duplicate=error.message;}
+   try{store.run('ADMIN_AUDIT_FOOD','admin',{id:approvedId,valid:true,categoryId,note:''});}catch(error){repeat=error.message;}
+   const rejected=store.run('ADMIN_AUDIT_FOOD','admin',{id:'FS39-REJECT-GUARD',valid:false,categoryId:'',note:'资料不完整'});
+   return {duplicate,repeat,rejectedStatus:rejected.status,publicRejected:store.data.foods.some(food=>food.name==='r39审核驳回验证食物')};
+  },{approvedId:approvalTarget.id,categoryId:await page.evaluate(()=>window.R3.state.foodCategories.find(item=>item.name==='蔬菜').id),snapshot:{date:'2026-11-20',meal:'午餐',grams:200,kcal:160,carb:20,protein:10,fat:4,fiber:2,name:approvalTarget.name},duplicateName:approvalTarget.name});
+  check('公共食物同名审核被大小写无关拦截',auditGuards.duplicate.includes('已存在同名食物'));
+  check('已处理审核记录不能重复审核',auditGuards.repeat.includes('已完成审核'));
+  check('驳回不进入公共食物库',auditGuards.rejectedStatus==='已驳回'&&!auditGuards.publicRejected);
+  const adminFoodSource=await page.evaluate(async categoryId=>{
+   window.R3.skipConfirm=true;
+   try{
+    await window.R3.cmd('ADMIN_SAVE',{entity:'food',record:{name:'r39后台来源验证食物',cat:'蔬菜',categoryId,status:'启用',kcal:48,carb:6,protein:2,fat:1,units:[['克',1],['两',50],['斤',500]],defaultUnit:'克',defaultQuantity:100,source:'伪造来源'}});
+    return window.R3.state.foods.find(food=>food.name==='r39后台来源验证食物')?.source||'';
+   }finally{window.R3.skipConfirm=false;}
+  },await page.evaluate(()=>window.R3.state.foodCategories.find(item=>item.name==='蔬菜').id));
+  check('后台新增食物来源固定为后台-admin',adminFoodSource==='后台-admin');
+  const approvedSourcePreserved=await page.evaluate(async id=>{
+   const current=window.R3.state.foods.find(food=>food.id===id);
+   window.R3.skipConfirm=true;
+   try{
+    await window.R3.cmd('ADMIN_SAVE',{entity:'food',record:{...current,status:'启用',defaultQuantity:100}});
+    return window.R3.state.foods.find(food=>food.id===id)?.source||'';
+   }finally{window.R3.skipConfirm=false;}
+  },approvedFood.food.id);
+  check('编辑已通过的小程序食物保留用户来源',approvedSourcePreserved===approvedFood.sourceExpected);
+  for(const width of [1384,1280,900]){
+   await page.setViewportSize({width,height:820});
+   check(width+'px自定义食物审核页无横向溢出',await page.locator('[data-r39-food-view="audit"]').evaluate(node=>node.scrollWidth<=node.clientWidth+1));
+  }
+  await page.setViewportSize({width:1384,height:820});
   const issueCheck=await page.evaluate(async()=>{
    window.R3.skipConfirm=true;
    const template=window.R3.state.templates.find(item=>item.status==='启用');
@@ -78,6 +150,7 @@ function packedInitial(){
   await page.locator('[data-group="coupons"][data-tab="templates"]').click();
   await page.locator('[data-action="r3-new"][data-entity="coupon"]').first().click();
   await page.waitForTimeout(120);
+  check('优惠券表单包含自营适用范围',await page.locator('#r3-editor [name="selfPackage39"] option').allTextContents().then(values=>values.join('|')==='不适用|适用'));
   check('优惠券编辑无每人限领字段',await page.locator('#r3-editor [name="limit"],#r3-editor [name="limitMode"]').count()===0);
 
   await navigate(page,'invites');
@@ -197,8 +270,37 @@ function packedInitial(){
   await page.locator('#login-password').fill('Raven@2026');
   await page.locator('#login-submit').click();
   await page.waitForSelector('.nav-label');
+  await navigate(page,'recipe39');
+  await page.locator('[data-action="rr39-edit"][data-id="RI39-RICE"]').click();
+  const fiber=page.locator('[data-rr-field="fiber"]');
+  check('历史食材的膳食纤维可留空',await fiber.inputValue()==='');
+  await fiber.fill('0');
+  await page.locator('[data-action="rr39-save"]').click();
+  await page.getByRole('button',{name:'确认操作',exact:true}).click();
+  await page.waitForFunction(()=>R39Recipes.config(R3.state).ingredients.find(item=>item.id==='RI39-RICE').fiber===0);
+  check('食材列表回显显式零值',await page.locator('.rr39-table tr').filter({hasText:'糙米饭'}).locator('td').nth(4).innerText()==='0g');
+  await page.reload();
+  await page.waitForFunction(()=>window.R3?.state&&window.R39Recipes);
+  await page.locator('#login-account').fill('admin');
+  await page.locator('#login-password').fill('Raven@2026');
+  await page.locator('#login-submit').click();
+  await page.waitForSelector('.nav-label');
+  check('刷新保留后台纤维配置',await page.evaluate(()=>R39Recipes.config(R3.state).ingredients.find(item=>item.id==='RI39-RICE').fiber===0));
   await navigate(page,'app-rules');
   check('系统设置正常打开',await page.locator('#workspace').innerText().then(text=>text.includes('小程序规则')));
+  await navigate(page,'packages');
+  check('品牌与自营套餐分开管理',await page.locator('[data-action="self39-package-tab"]').count()===2);
+  await page.locator('[data-action="self39-package-tab"][data-type="self"]').click();
+  check('初始化五个自营套餐',await page.locator('#workspace tbody tr').count()===5);
+  await page.locator('[data-action="self39-package-edit"][data-id]').first().click();
+  await page.locator('#self39-editor [name="name"]').fill('自营试餐验收');
+  await page.locator('[data-action="self39-package-save"]').click();
+  await page.getByRole('button',{name:'确认操作',exact:true}).click();
+  await page.waitForFunction(()=>R39WeekOrder.catalog(R3.state)[0].name==='自营试餐验收');
+  check('自营套餐独立保存',await page.evaluate(()=>R3.state.packages.every(p=>p.name!=='自营试餐验收')));
+  await navigate(page,'app-rules');
+  await page.locator('[data-action="r31-app-rules-tab"][data-tab="mealReward"]').click();
+  check('赠餐设置列出自营套餐',await page.locator('[data-r36-package][data-brand="self39"]').count()===5);
   check('后台无HTTP请求',requests.length===0);
   check('后台无脚本异常',errors.length===0);
  }finally{

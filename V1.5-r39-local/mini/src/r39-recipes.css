@@ -1,26 +1,28 @@
 html[data-local-role=mini] .rp39-page{background:#f5f7f8;min-height:100%;padding-bottom:20px;color:#202c24}
 html[data-local-role=mini] .rp39-quote{margin:0;padding:14px 14px 20px;background:linear-gradient(110deg,#d3eba1,#f1f9bd);font-size:12px;line-height:1.8;color:#708145}
-html[data-local-role=mini] .rp39-meal-tabs{display:flex;padding:8px 12px;gap:8px;background:linear-gradient(#f6fae9,#fff);margin-bottom:14px}
-html[data-local-role=mini] .rp39-meal-tabs button{flex:1;border:0;border-radius:10px;padding:12px;background:transparent;color:#17251b;font-size:15px;font-weight:600}
-html[data-local-role=mini] .rp39-meal-tabs button.on{background:#e6f1cf;color:#75a51d}
+html[data-local-role=mini] .rp39-meal-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:4px 14px 7px;background:#fff;margin-bottom:12px}
+html[data-local-role=mini] .rp39-meal-tabs{display:flex;gap:6px}
+html[data-local-role=mini] .rp39-meal-tabs button{border:0;border-bottom:2px solid transparent;min-width:64px;min-height:42px;padding:9px 12px;background:transparent;color:#17251b;font-size:14px;font-weight:600}
+html[data-local-role=mini] .rp39-meal-tabs button.on{border-bottom-color:#568632;color:#568632}
+html[data-local-role=mini] .rp39-toolbar-goal{display:flex;align-items:center;gap:6px;flex:none;white-space:nowrap}
+html[data-local-role=mini] .rp39-toolbar-goal b{color:#151a16;font-size:14px}
+html[data-local-role=mini] .rp39-toolbar-goal button{min-height:38px;padding:3px 0 3px 8px;border:0;border-left:1px solid #e2e9de;background:none;color:#4e782e;font-size:12px}
 html[data-local-role=mini] .rp39-meal{margin:0 12px;border-radius:15px;background:#fff;padding:16px 12px 0}
 html[data-local-role=mini] .rp39-meal>header{display:flex;align-items:center;justify-content:space-between;gap:7px}
 html[data-local-role=mini] .rp39-meal h2{display:flex;align-items:center;gap:7px;margin:0;font-size:18px}
 html[data-local-role=mini] .rp39-meal h2 svg{width:22px;height:22px}
 html[data-local-role=mini] .rp39-meal>header>span{font-size:11px;color:#92988f;white-space:nowrap}
 html[data-local-role=mini] .rp39-meal>header b{font-size:15px;color:#719c19}
-html[data-local-role=mini] .rp39-tip{color:#9a9f9a;font-size:11px;line-height:1.7;margin:10px 0}
-html[data-local-role=mini] .rp39-meal-macros{font-size:10px;color:#89928a;line-height:1.7;margin:0}
-html[data-local-role=mini] .rp39-plate{padding:16px 0 24px}
-html[data-local-role=mini] .rp39-plate+.rp39-plate{border-top:1px dashed #dce1db;padding-top:24px}
-html[data-local-role=mini] .rp39-plate-body{display:flex;align-items:center;gap:9px}
-html[data-local-role=mini] .rp39-disc-wrap{flex:1;min-width:0}
+html[data-local-role=mini] .rp39-plate{padding:10px 0 12px}
+html[data-local-role=mini] .rp39-plate+.rp39-plate{border-top:1px dashed #dce1db;padding-top:12px}
+html[data-local-role=mini] .rp39-plate-body{display:flex;align-items:center;justify-content:center;gap:10px}
+html[data-local-role=mini] .rp39-disc-wrap{flex:1;min-width:0;max-width:220px}
 html[data-local-role=mini] .rp39-disc{display:block;width:100%;filter:drop-shadow(0 2px 4px #0002);overflow:visible}
 html[data-local-role=mini] .rp39-disc g{cursor:pointer;outline:none}
-html[data-local-role=mini] .rp39-disc g:focus path{stroke:#85ae40;stroke-width:5px}
+html[data-local-role=mini] .rp39-disc g:focus > path{stroke:#85ae40;stroke-width:5px}
 html[data-local-role=mini] .rp39-disc text{text-anchor:middle;pointer-events:none;font-family:Arial,"Microsoft YaHei",sans-serif}
-html[data-local-role=mini] .rp39-svg-name{font-size:12px;fill:#353b33}
-html[data-local-role=mini] .rp39-svg-data{font-size:10px;fill:#798070}
+html[data-local-role=mini] .rp39-svg-name{font-size:15px;fill:#353b33}
+html[data-local-role=mini] .rp39-svg-data{font-size:13px;fill:#798070}
 html[data-local-role=mini] .rp39-svg-placeholder{font-size:14px;fill:#7e916b}
 html[data-local-role=mini] .rp39-disc-wrap>p{font-size:12px;color:#90988e;text-align:center;margin:8px 0 0}
 html[data-local-role=mini] .rp39-disc-wrap>p small{display:block;margin-top:4px;font-size:10px}
@@ -29,14 +31,7 @@ html[data-local-role=mini] .rp39-plate aside>div{padding:13px 5px;background:#fa
 html[data-local-role=mini] .rp39-plate aside small{display:block;font-size:10px;color:#94968f;margin-bottom:7px}
 html[data-local-role=mini] .rp39-plate aside strong{font-size:15px;color:#20221c;overflow-wrap:anywhere}
 html[data-local-role=mini] .rp39-plate aside em{font-size:11px;font-style:normal}
-html[data-local-role=mini] .rp39-ratios{border:1px solid #edf0ec;border-radius:11px;padding:12px 9px 8px;margin:18px 0 0}
-html[data-local-role=mini] .rp39-ratios>div:first-child{display:flex;flex-wrap:wrap;justify-content:space-between;gap:7px}
-html[data-local-role=mini] .rp39-ratios span{display:flex;align-items:center;gap:4px;font-size:10px;color:#626c62}
-html[data-local-role=mini] .rp39-ratios span i{width:11px;height:11px;border-radius:3px}
-html[data-local-role=mini] .rp39-ratio-bar{display:flex;height:13px;overflow:hidden;border-radius:10px;margin-top:12px}
-html[data-local-role=mini] .rp39-ratio-bar i+i{border-left:1px solid white}
-html[data-local-role=mini] .rp39-ratios>small{display:block;margin-top:6px;font-size:9px;color:#a0a79d;text-align:right}
-html[data-local-role=mini] .rp39-reset{display:block;width:calc(100% - 24px);margin:16px 12px 0;padding:12px;border:1px solid #85aa44;color:#709c25;background:white;border-radius:12px;font-size:13px}
+html[data-local-role=mini] .rp39-customize{display:block;width:calc(100% - 24px);margin:16px 12px 0;padding:12px;border:1px solid #85aa44;color:#709c25;background:white;border-radius:12px;font-size:13px}
 html[data-local-role=mini] .rp39-empty{margin:20px 14px;padding:36px 20px;text-align:center;border-radius:18px;background:white}
 html[data-local-role=mini] .rp39-empty>div{font-size:50px;color:#8ab54b}
 html[data-local-role=mini] .rp39-empty h2{font-size:22px;color:#244334}
@@ -60,3 +55,89 @@ html[data-local-role=mini] .rp39-subtabs{display:flex;gap:10px;flex-wrap:wrap;ma
 html[data-local-role=mini] .rp39-subtabs button{padding:8px 13px;background:transparent;color:#434d41;border:0;border-radius:7px;font-size:13px}
 html[data-local-role=mini] .rp39-subtabs button.on{background:#e8f2d2;color:#789e21}
 @media(max-width:350px){html[data-local-role=mini] .rp39-meal{margin:0 9px;padding:14px 10px 0}html[data-local-role=mini] .rp39-plate aside{width:66px}html[data-local-role=mini] .rp39-plate aside strong{font-size:13px}html[data-local-role=mini] .rp39-food{gap:8px;padding:11px 8px}html[data-local-role=mini] .rp39-food>img,html[data-local-role=mini] .rp39-food>.rp39-noimg{width:45px;height:45px}html[data-local-role=mini] .rp39-food header strong{font-size:12px}}
+
+html[data-local-role=mini] .rp39-nutrition{margin:12px 0 4px;padding:10px;border-radius:12px;background:#f7faf4}
+html[data-local-role=mini] .rp39-nutrition>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+html[data-local-role=mini] .rp39-nutrition-row{display:grid;gap:4px;min-width:0;color:#35472e;font-size:11px}
+html[data-local-role=mini] .rp39-nutrition-row strong{font-size:13px;line-height:1.35}
+html[data-local-role=mini] .rp39-nutrition-row strong small{font-size:10px;font-weight:600;color:#516747}
+html[data-local-role=mini] .rp39-plate .rp39-plate-nutrition{margin-top:7px;padding:8px 4px;border-radius:0;background:transparent}
+html[data-local-role=mini] .rp39-nutrition-row i{height:5px;background:#e8eee3;border-radius:4px;overflow:hidden}
+html[data-local-role=mini] .rp39-nutrition-row em{display:block;height:100%;background:#d89d47;border-radius:4px}
+html[data-local-role=mini] .rp39-nutrition-row.protein em{background:#81a450}
+html[data-local-role=mini] .rp39-nutrition-row.fiber em{background:#628daf}
+html[data-local-role=mini] .rp39-nutrition>small{display:block;margin-top:7px;color:#536451;font-size:10px;line-height:1.5}
+
+html[data-local-role=mini] .rp39-week{min-height:100%;padding:14px 12px 24px;background:#f5f7f3;color:#203822}
+html[data-local-role=mini] .rp39-week-controls{display:grid;gap:14px;padding:12px;border:1px solid #e5ecdf;border-radius:15px;background:#fff}
+html[data-local-role=mini] .rp39-week-controls h2,html[data-local-role=mini] .rp39-week-menu>h2{margin:0 0 9px;font-size:15px;line-height:1.4}
+html[data-local-role=mini] .rp39-week-dates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+html[data-local-role=mini] .rp39-week-controls button{border:1px solid #dbe5d5;border-radius:8px;background:#fff;color:#354831;min-height:36px;font-size:12px}
+html[data-local-role=mini] .rp39-week-controls button[aria-pressed=true]{border-color:#69954b;background:#eaf4e2;color:#315823}
+html[data-local-role=mini] .rp39-week-dates button{display:grid;place-content:center;gap:2px;min-height:46px;padding:3px 0;white-space:nowrap;font-size:10px}
+html[data-local-role=mini] .rp39-week-dates button b{font-size:11px}
+html[data-local-role=mini] .rp39-week-meals{display:flex;gap:8px}
+html[data-local-role=mini] .rp39-week-meals button{min-width:62px;padding:4px 10px}
+html[data-local-role=mini] .rp39-week-menu{margin-top:16px}
+html[data-local-role=mini] .rp39-week-results{display:grid;gap:10px}
+html[data-local-role=mini] .rp39-week-day{padding:11px 12px;border:1px solid #e5ecdf;border-radius:15px;background:#fff}
+html[data-local-role=mini] .rp39-week-day>h2{margin:0 0 8px;font-size:14px}
+html[data-local-role=mini] .rp39-week-day>h2 small{margin-left:5px;color:#62755c;font-size:11px}
+html[data-local-role=mini] .rp39-week-meal{border-top:1px solid #e8eee4;padding:8px 0 2px}
+html[data-local-role=mini] .rp39-week-meal header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+html[data-local-role=mini] .rp39-week-meal h3{margin:0;font-size:13px}
+html[data-local-role=mini] .rp39-week-meal strong{color:#4f7736;font-size:12px}
+html[data-local-role=mini] .rp39-week-meal p,html[data-local-role=mini] .rp39-week-empty{color:#62755c;font-size:12px}
+html[data-local-role=mini] .rp39-week-empty{margin:0;padding:18px 12px;text-align:center;background:#fff;border-radius:12px}
+html[data-local-role=mini] .rp39-week-meal ul{display:grid;gap:5px;list-style:none;margin:7px 0;padding:0}
+html[data-local-role=mini] .rp39-week-meal li{display:grid;grid-template-columns:minmax(0,1fr) minmax(44px,auto) minmax(55px,auto);gap:8px;font-size:12px;line-height:1.5}
+html[data-local-role=mini] .rp39-week-meal li span:first-child{overflow-wrap:anywhere}
+html[data-local-role=mini] .rp39-week-meal li span:not(:first-child){text-align:right;white-space:nowrap;color:#596b55}
+
+html[data-local-role=mini] .rp39-toolbar-goal small{font-size:10px;color:#68736b}
+
+html[data-local-role=mini] .rp39-week-controls h2 svg{width:17px;height:17px;vertical-align:-3px}
+html[data-local-role=mini] .rp39-week-form{display:grid;gap:8px;grid-template-columns:repeat(2,minmax(0,1fr));margin:10px 0}
+html[data-local-role=mini] .rp39-week-form label{display:grid;gap:4px;min-width:0;font-size:12px}
+html[data-local-role=mini] .rp39-week-form :is(select,input){width:100%;min-width:0;padding:8px;border:1px solid #dbe5d4;border-radius:8px;background:white;color:#263d2b}
+html[data-local-role=mini] .rp39-week-form button{justify-self:start;padding:3px 0;color:#4e742f}
+html[data-local-role=mini] .rp39-week-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+html[data-local-role=mini] .rp39-week-modes button,html[data-local-role=mini] .rp39-week-choice{border:1px solid #dce4d8;border-radius:8px;padding:9px 4px;color:#304535;background:white}
+html[data-local-role=mini] .rp39-week-modes button[aria-pressed=true]{background:#e6f1d5;border-color:#6d963d}
+html[data-local-role=mini] .rp39-week-meal li{display:block}
+html[data-local-role=mini] .rp39-week-meal li button{display:grid;width:100%;grid-template-columns:minmax(0,1fr) auto auto auto;gap:7px;align-items:center;text-align:left;padding:9px 6px;border-bottom:1px solid #edf0eb;font-size:12px}
+html[data-local-role=mini] .rp39-week-meal li b{overflow-wrap:anywhere}
+html[data-local-role=mini] .rp39-week-meal li small{white-space:nowrap;color:#537831}
+html[data-local-role=mini] .rp39-week-meal header small{color:#58675d;font-size:11px;font-weight:400}
+html[data-local-role=mini] .rp39-week-footer{flex:none;display:grid;grid-template-columns:minmax(0,1fr);padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:white;border-top:1px solid #dfe8da;z-index:2}
+html[data-local-role=mini] .rp39-week-footer button:disabled{opacity:.55}
+html[data-local-role=mini] .shop-package-sheet button.shop-package{display:block;width:100%;text-align:left}
+html[data-local-role=mini] .rp39-pay-count{margin:10px 0;color:#4e653f}
+
+html[data-local-role=mini] .rp39-plate-nutrition .rp39-nutrition-row span{color:#69746d;font-size:clamp(10px,2.3vw,12px)}
+html[data-local-role=mini] .rp39-plate-nutrition>div{grid-template-columns:1.35fr 1fr .9fr;gap:4px}
+
+html[data-local-role=mini] .rp39-week-plan-button{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;padding:12px;border:1px solid #dae6d6;border-radius:10px;background:white;text-align:left}
+html[data-local-role=mini] .rp39-week-plan-button b{color:#446b2d}
+html[data-local-role=mini] .rp39-week-start{display:grid;gap:6px;margin-top:12px}
+html[data-local-role=mini] .rp39-week-start input{min-width:0;width:100%;padding:8px;border:1px solid #dae6d6;border-radius:8px;background:white}
+html[data-local-role=mini] .rp39-payment .sheet-head{position:relative}
+html[data-local-role=mini] .rp39-payment-back{position:absolute;inset:50% auto auto 12px;transform:translateY(-50%);width:36px;height:36px;font-size:28px;color:#365729}
+html[data-local-role=mini] .rp39-paid-menu .rp39-plate-body{margin-top:8px}
+html[data-local-role=mini] .rp39-paid-menu .rp39-week-day + .rp39-week-day{margin-top:12px}
+
+html[data-local-role=mini] .rp39-week.rp39-week-layout{height:100%;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding:0}
+html[data-local-role=mini] .rp39-week-content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:14px 12px}
+html[data-local-role=mini] .rp39-delivery-fields{display:grid;gap:0;margin:0}
+html[data-local-role=mini] .rp39-delivery-fields>div{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;border-bottom:1px solid #e5ecdf;padding:9px 0;align-items:start}
+html[data-local-role=mini] .rp39-delivery-fields dt{color:#59675e;font-size:12px}
+html[data-local-role=mini] .rp39-delivery-fields dd{display:grid;gap:3px;margin:0;min-width:0;overflow-wrap:anywhere;font-size:13px}
+html[data-local-role=mini] .rp39-delivery-fields dd span{color:#59675e}
+html[data-local-role=mini] .rp39-week-plan-button b{min-width:0;overflow-wrap:anywhere;text-align:right}
+html[data-local-role=mini] .rp39-paid-plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+html[data-local-role=mini] .rp39-paid-plates .rp39-plate{border:0;min-width:0;padding:6px 0}
+html[data-local-role=mini] .rp39-paid-plates .rp39-disc-wrap{max-width:170px}
+html[data-local-role=mini] .rp39-paid-plates .rp39-svg-name{font-size:22px}
+html[data-local-role=mini] .rp39-paid-plates .rp39-svg-data{font-size:18px}
+html[data-local-role=mini] .rp39-paid-plates .rp39-plate-nutrition>div{grid-template-columns:minmax(0,1fr);gap:2px}
+html[data-local-role=mini] .rp39-paid-plates .rp39-disc g:not([role]){cursor:default}

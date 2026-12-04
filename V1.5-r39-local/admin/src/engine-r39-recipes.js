@@ -4,6 +4,7 @@
  const groups={staple:'主食',protein:'蛋白类',vegetable:'蔬菜'},meals={lunch:'午餐',dinner:'晚餐'},macros=['kcal','carb','protein','fat'];
  const copy=x=>JSON.parse(JSON.stringify(x)),round=x=>Math.round(x*10)/10,ok=(v,m)=>{if(!v)throw Error(m);};
  const finite=(v,positive=false)=>v!==''&&v!=null&&Number.isFinite(Number(v))&&(positive?Number(v)>0:Number(v)>=0);
+ const knownFiber=v=>(typeof v==='number'||typeof v==='string'&&v.trim()!=='')&&finite(v);
  const enabled=x=>x?.status==='启用',stamp=store=>new Date(store.now()).toISOString();
  function seed(){
   const row=(id,name,group,subId,kcal,carb,protein,fat,image='')=>({id,name,group,subId,kcal,carb,protein,fat,image,status:'启用',revision:1});
@@ -20,6 +21,8 @@
   ok(x.name,'请输入食材名称');ok(groups[x.group],'请选择食材类别');ok(['启用','停用'].includes(x.status),'请选择食材状态');
   ok(!cfg.ingredients.some(i=>i.id!==x.id&&i.name.toLocaleLowerCase()===x.name.toLocaleLowerCase()),'食材名称已存在');
   for(const k of macros){ok(finite(x[k]),'请填写有效的'+({kcal:'热量',carb:'碳水',protein:'蛋白质',fat:'脂肪'}[k]));x[k]=Number(x[k]);}
+  if(x.fiber===''||x.fiber==null)delete x.fiber;
+  else {ok(knownFiber(x.fiber),'请填写有效的膳食纤维');x.fiber=Number(x.fiber);}
   if(x.subId){const sub=cfg.subcategories.find(s=>s.id===x.subId);ok(sub&&sub.group===x.group&&(enabled(sub)||old?.subId===x.subId),'请选择有效的细分类');}
   if(x.image)ok(/^data:image\/(png|jpeg|webp);base64,/.test(x.image)&&x.image.length<=1450000||/^assets\/recipe39-[a-z]+\.png$/.test(x.image),'图片仅支持本地 PNG、JPEG、WebP，最大1 MiB');
   const refs=cfg.plates.filter(p=>enabled(p)&&Object.keys(groups).some(g=>p.slots?.[g]?.foodId===x.id));
@@ -44,7 +47,7 @@
   }
   return x;
  }
- const foodSnapshot=(food,grams)=>({foodId:food.id,name:food.name,group:food.group,image:food.image||'',grams:Number(grams),nutrition:{basis:100,...Object.fromEntries(macros.map(k=>[k,Number(food[k])]))}});
+ const foodSnapshot=(food,grams)=>({foodId:food.id,name:food.name,group:food.group,image:food.image||'',grams:Number(grams),nutrition:{basis:100,...Object.fromEntries(macros.map(k=>[k,Number(food[k])])),...(knownFiber(food.fiber)?{fiber:Number(food.fiber)}:{})}});
  function defaultMeal(d,meal){
   const cfg=config(d),plates=['A','B'].map(code=>cfg.plates.find(p=>p.meal===meal&&p.code===code&&enabled(p)));
   if(plates.some(p=>!p))return null;
@@ -61,7 +64,12 @@
   const defaults=defaultMeal(d,meal);if(!defaults)return {ready:false,plates:[],total:Object.fromEntries(macros.map(k=>[k,0]))};
   const owner=d.users.find(u=>u.id===userId),saved=owner?.advancedRecipePlans39?.[meal];
   const plates=copy(saved&&validSnapshot(saved.plates)?saved.plates:defaults);
-  return {ready:true,customized:!!saved,plates:plates.map(p=>({...p,...plateStats(p)})),total:Object.fromEntries(macros.map(k=>[k,round(plates.reduce((n,p)=>n+Object.values(p.slots).reduce((a,s)=>a+s.nutrition[k]*s.grams/100,0),0))]))};
+  const slots=plates.flatMap(p=>Object.values(p.slots));
+  const mass=slots.reduce((sum,slot)=>sum+slot.grams,0);
+  const totals=Object.fromEntries(macros.map(key=>[key,round(slots.reduce((sum,slot)=>sum+slot.nutrition[key]*slot.grams/100,0))]));
+  totals.fiber=slots.every(slot=>knownFiber(slot.nutrition.fiber))
+   ?round(slots.reduce((sum,slot)=>sum+slot.nutrition.fiber*slot.grams/100,0)):null;
+  return {ready:true,customized:!!saved,plates:plates.map(p=>({...p,...plateStats(p)})),mass,total:totals};
  }
  function candidates(d,meal,plateId,group){const cfg=config(d),p=cfg.plates.find(p=>p.id===plateId&&p.meal===meal&&enabled(p));return !p||!groups[group]?[]:cfg.ingredients.filter(f=>enabled(f)&&f.group===group&&p.slots[group].allowedIds.includes(f.id));}
  function upsert(list,x,store,prefix){const old=list.find(r=>r.id===x.id);x.id=x.id||prefix+store.now()+'-'+Math.random().toString(36).slice(2,7);x.revision=(old?.revision||0)+1;x.updatedAt=stamp(store);if(old)list.splice(list.indexOf(old),1,x);else list.push(x);return copy(x);}
@@ -88,5 +96,5 @@
   }
   const result=prior.call(this,type,user,p);if(type==='RESET')migrate(this.data);return result;
  };
- window.R39Recipes={migrate,config,groups,meals,macros,query,candidates,nutrients,plateStats,validateIngredient,validatePlate};
+ window.R39Recipes={migrate,config,groups,meals,macros,query,candidates,nutrients,plateStats,foodSnapshot,validateIngredient,validatePlate};
 })();

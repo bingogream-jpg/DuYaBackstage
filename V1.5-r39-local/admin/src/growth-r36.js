@@ -11,9 +11,10 @@
     return '<div class="tabs r36-settings-tabs">'+tabs().map(([id,label])=>'<button class="tab-button '+(active===id?'active':'')+'" data-action="r31-app-rules-tab" data-tab="'+id+'">'+label+'</button>').join('')+'</div>';
   }
   function treeMarkup(){
-    const rules=effective(),brands=S().brands||[],packages=S().packages||[];
+    const rules=effective(),brands=[...(S().brands||[]),{id:'self39',name:'自营套餐'}];
     return '<div class="r36-meal-tree">'+brands.map(brand=>{
-      const selected=rules.eligiblePackages[brand.id]||[],all=selected.length===packages.length;
+      const packages=brand.id==='self39'?window.R39WeekOrder.catalog(S()):S().packages||[];
+      const selected=rules.eligiblePackages[brand.id]||[],all=packages.length>0&&selected.length===packages.length;
       return '<details class="r36-brand-tree" open><summary><span>'+ae(brand.name)+'</span><em>'+selected.length+' / '+packages.length+' 个套餐</em></summary><div class="r36-package-tree"><label class="r36-brand-check"><input type="checkbox" data-r36-brand="'+ae(brand.id)+'" '+(all?'checked':'')+'>品牌全选</label>'+packages.map(item=>'<label><input type="checkbox" data-r36-package data-brand="'+ae(brand.id)+'" value="'+ae(item.id)+'" '+(selected.includes(item.id)?'checked':'')+'><span><b>'+ae(item.name)+'</b><small>'+item.total+' 餐 · ¥'+item.price+'</small></span></label>').join('')+'</div></details>';
     }).join('')+'</div>';
   }
@@ -57,7 +58,7 @@
     const days=Number(document.querySelector('[data-r36-meal-days]')?.value);
     if(!Number.isInteger(days)||days<1||days>365)throw Error('领取后赠餐有效天数须为1至365的整数');
     const eligiblePackages={};
-    for(const brand of S().brands||[]){
+    for(const brand of [...(S().brands||[]),{id:'self39'}]){
       eligiblePackages[brand.id]=[...document.querySelectorAll('[data-r36-package][data-brand="'+CSS.escape(brand.id)+'"]:checked')].map(input=>input.value);
     }
     await window.R3.cmd('ADMIN_SAVE_APP_RULES',{appRules:{...appRules(),rewardRules,mealRewardRules:{validityDays:days,eligiblePackages}}});

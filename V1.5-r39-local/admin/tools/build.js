@@ -24,7 +24,7 @@ const commonJs=[
  'engine-r18.js','metrics-r19.js','engine-r20.js','data-r21.js',
  'invite-r23-data.js','engine-r25.js','engine-r26.js','engine-r28.js','engine-r31.js',
  'engine-r36.js','engine-r36-units.js','engine-r36-review.js','engine-r37.js',
- 'engine-r37-comments.js','engine-r37-followup.js','engine-r38.js','engine-r38-diet.js','engine-r39-mode.js','engine-r39-recipes.js'
+ 'engine-r37-comments.js','engine-r37-followup.js','engine-r38.js','engine-r38-diet.js','engine-r39-mode.js','engine-r39-recipes.js','engine-r39-week-order.js','engine-r39-food-audit.js'
 ];
 const demoJs=['demo.js','demo-r8.js','demo-r9.js','demo-r13.js','demo-r14.js','demo-r15.js','demo-r16.js','demo-r17.js','demo-r18.js','demo-r20.js','demo-diet-r33.js'];
 const commonCss=[
@@ -38,9 +38,9 @@ const adminJs=[
  'growth-r16.js','growth-r17.js','growth-r18.js','growth-r19.js','growth-r20.js','growth-r21.js',
  'growth-r22.js','growth-r24.js','growth-r26.js','growth-r28.js','growth-r31.js','growth-r32.js',
  'growth-r33.js','growth-r33-comments.js','growth-r35.js','growth-r36.js','growth-r36-units.js',
- 'growth-r36-review.js','growth-r37.js','growth-r39-recipes.js'
+ 'growth-r36-review.js','growth-r37.js','growth-r39-recipes.js','growth-r39-week-order.js'
 ];
-const adminRoleCss=['r33-comments.css','r35.css','r36.css','r36-refine.css','r36-units.css','r36-review.css','r39-admin.css','r39-recipes.css'];
+const adminRoleCss=['r33-comments.css','r35.css','r36.css','r36-refine.css','r36-units.css','r36-review.css','r39-admin.css','r39-recipes.css','r39-food-audit.css'];
 const append=(items)=>items.map(readSrc).join('\n');
 
 let engine=readSrc('store-source.js')
@@ -71,6 +71,7 @@ context.window.R37Activities?.migrate(initial);
 context.window.R37CommentsData?.migrate(initial);
 context.window.R37Followup?.migrate(initial);
 context.window.R38Data?.migrate(initial);
+context.window.R39FoodAudit?.migrate(initial);
 fs.writeFileSync(path.join(dataDir,'initial-state.json'),JSON.stringify(initial,null,2));
 
 function walk(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(path.join(dir,entry.name)):[path.join(dir,entry.name)]);}
@@ -130,7 +131,7 @@ html=html.replace(/<script\b[^>]*src="([^"]+)"[^>]*><\/script>/g,(tag,src)=>{
  return '<script>'+jsInline(embed(readBase(src.split('?')[0])))+'</script>';
 });
 html=html.replaceAll('duya-v15-r4','duya-local-r39-mini');
-const postScript=readSrc('growth-r37-refine.js')+'\n'+readSrc('growth-r37-comments.js')+'\n'+readSrc('growth-r37-followup.js')+'\n'+readSrc('growth-r38-admin.js');
+const postScript=readSrc('growth-r37-refine.js')+'\n'+readSrc('growth-r37-comments.js')+'\n'+readSrc('growth-r37-followup.js')+'\n'+readSrc('growth-r38-admin.js')+'\n'+readSrc('growth-r39-food-audit.js');
 const bodyEnd=html.lastIndexOf('</body>');
 const suffix=html.slice(bodyEnd);
 html=html.slice(0,bodyEnd)+'<script data-r39-final-script>'+jsInline(postScript)+'</script>';

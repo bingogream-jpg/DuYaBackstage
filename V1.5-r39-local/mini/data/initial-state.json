@@ -213,7 +213,7 @@
       ],
       "diet": [],
       "answers": {},
-      "mealBalance": 3,
+      "mealBalance": 0,
       "rewards": [
         {
           "id": "invite-program-IP1792659140042vbwo-stage-legacy-user-stage-inviter",
@@ -1774,7 +1774,7 @@
           "rewardId": null,
           "source": "历史赠餐余额",
           "total": 3,
-          "remaining": 3,
+          "remaining": 0,
           "claimedAt": "2026-10-27T03:06:44.060Z",
           "expiresAt": "2026-11-26",
           "eligiblePackages": {
@@ -6349,7 +6349,7 @@
       ],
       "diet": [],
       "answers": {},
-      "mealBalance": 3,
+      "mealBalance": 0,
       "rewards": [
         {
           "id": "invite-r8-IR8003-old",
@@ -7662,7 +7662,7 @@
           "rewardId": null,
           "source": "历史赠餐余额",
           "total": 3,
-          "remaining": 3,
+          "remaining": 0,
           "claimedAt": "2026-10-27T03:06:44.060Z",
           "expiresAt": "2026-11-26",
           "eligiblePackages": {
@@ -8328,7 +8328,7 @@
       ],
       "diet": [],
       "answers": {},
-      "mealBalance": 4,
+      "mealBalance": 0,
       "rewards": [
         {
           "id": "invite-r8-IR8004-old",
@@ -9549,7 +9549,7 @@
           "rewardId": null,
           "source": "历史赠餐余额",
           "total": 4,
-          "remaining": 4,
+          "remaining": 0,
           "claimedAt": "2026-10-27T03:06:44.060Z",
           "expiresAt": "2026-11-26",
           "eligiblePackages": {
@@ -10214,7 +10214,7 @@
       ],
       "diet": [],
       "answers": {},
-      "mealBalance": 4,
+      "mealBalance": 0,
       "rewards": [
         {
           "id": "invite-r8-IR8005-old",
@@ -11377,7 +11377,7 @@
           "rewardId": null,
           "source": "历史赠餐余额",
           "total": 4,
-          "remaining": 4,
+          "remaining": 0,
           "claimedAt": "2026-10-27T03:06:44.060Z",
           "expiresAt": "2026-11-26",
           "eligiblePackages": {
@@ -12002,7 +12002,7 @@
       ],
       "diet": [],
       "answers": {},
-      "mealBalance": 3,
+      "mealBalance": 0,
       "rewards": [
         {
           "id": "invite-r8-IR8006-old",
@@ -12949,7 +12949,7 @@
           "rewardId": null,
           "source": "历史赠餐余额",
           "total": 3,
-          "remaining": 3,
+          "remaining": 0,
           "claimedAt": "2026-10-27T03:06:44.060Z",
           "expiresAt": "2026-11-26",
           "eligiblePackages": {
@@ -13523,7 +13523,7 @@
       ],
       "diet": [],
       "answers": {},
-      "mealBalance": 2,
+      "mealBalance": 0,
       "rewards": [
         {
           "id": "invite-r8-IR8007-old",
@@ -14415,7 +14415,7 @@
           "rewardId": null,
           "source": "历史赠餐余额",
           "total": 2,
-          "remaining": 2,
+          "remaining": 0,
           "claimedAt": "2026-10-27T03:06:44.060Z",
           "expiresAt": "2026-11-26",
           "eligiblePackages": {
@@ -17537,7 +17537,7 @@
       ],
       "diet": [],
       "answers": {},
-      "mealBalance": 3,
+      "mealBalance": 0,
       "rewards": [
         {
           "id": "invite-r8-IR8010-old",
@@ -18785,7 +18785,7 @@
           "rewardId": null,
           "source": "历史赠餐余额",
           "total": 3,
-          "remaining": 3,
+          "remaining": 0,
           "claimedAt": "2026-10-27T03:06:44.060Z",
           "expiresAt": "2026-11-26",
           "eligiblePackages": {
@@ -19437,7 +19437,7 @@
       ],
       "diet": [],
       "answers": {},
-      "mealBalance": 3,
+      "mealBalance": 0,
       "rewards": [
         {
           "id": "invite-r8-IR8011-old",
@@ -20649,7 +20649,7 @@
           "rewardId": null,
           "source": "历史赠餐余额",
           "total": 3,
-          "remaining": 3,
+          "remaining": 0,
           "claimedAt": "2026-10-27T03:06:44.060Z",
           "expiresAt": "2026-11-26",
           "eligiblePackages": {
@@ -21266,7 +21266,7 @@
       ],
       "diet": [],
       "answers": {},
-      "mealBalance": 3,
+      "mealBalance": 0,
       "rewards": [
         {
           "id": "invite-r8-IR8012-old",
@@ -22443,7 +22443,7 @@
           "rewardId": null,
           "source": "历史赠餐余额",
           "total": 3,
-          "remaining": 3,
+          "remaining": 0,
           "claimedAt": "2026-10-27T03:06:44.060Z",
           "expiresAt": "2026-11-26",
           "eligiblePackages": {
@@ -23094,7 +23094,7 @@
       ],
       "diet": [],
       "answers": {},
-      "mealBalance": 3,
+      "mealBalance": 0,
       "rewards": [
         {
           "id": "invite-r8-IR8031-old",
@@ -24273,7 +24273,7 @@
           "rewardId": null,
           "source": "历史赠餐余额",
           "total": 3,
-          "remaining": 3,
+          "remaining": 0,
           "claimedAt": "2026-10-27T03:06:44.060Z",
           "expiresAt": "2026-11-26",
           "eligiblePackages": {
@@ -24923,7 +24923,7 @@
       ],
       "diet": [],
       "answers": {},
-      "mealBalance": 3,
+      "mealBalance": 0,
       "rewards": [
         {
           "id": "invite-r8-IR8014-old",
@@ -26032,7 +26032,7 @@
           "rewardId": null,
           "source": "历史赠餐余额",
           "total": 3,
-          "remaining": 3,
+          "remaining": 0,
           "claimedAt": "2026-10-27T03:06:44.060Z",
           "expiresAt": "2026-11-26",
           "eligiblePackages": {
@@ -26687,7 +26687,7 @@
       ],
       "diet": [],
       "answers": {},
-      "mealBalance": 3,
+      "mealBalance": 0,
       "rewards": [
         {
           "id": "invite-r8-IR8015-old",
@@ -27772,7 +27772,7 @@
           "rewardId": null,
           "source": "历史赠餐余额",
           "total": 3,
-          "remaining": 3,
+          "remaining": 0,
           "claimedAt": "2026-10-27T03:06:44.060Z",
           "expiresAt": "2026-11-26",
           "eligiblePackages": {
@@ -33419,7 +33419,7 @@
       ],
       "diet": [],
       "answers": {},
-      "mealBalance": 3,
+      "mealBalance": 0,
       "rewards": [
         {
           "id": "invite-r8-IR8002-new",
@@ -34519,7 +34519,7 @@
           "rewardId": null,
           "source": "历史赠餐余额",
           "total": 3,
-          "remaining": 3,
+          "remaining": 0,
           "claimedAt": "2026-10-27T03:06:44.060Z",
           "expiresAt": "2026-11-26",
           "eligiblePackages": {
@@ -35139,7 +35139,7 @@
       ],
       "diet": [],
       "answers": {},
-      "mealBalance": 3,
+      "mealBalance": 0,
       "rewards": [
         {
           "id": "invite-r8-IR8003-new",
@@ -36214,7 +36214,7 @@
           "rewardId": null,
           "source": "历史赠餐余额",
           "total": 3,
-          "remaining": 3,
+          "remaining": 0,
           "claimedAt": "2026-10-27T03:06:44.060Z",
           "expiresAt": "2026-11-26",
           "eligiblePackages": {
@@ -36854,7 +36854,7 @@
       ],
       "diet": [],
       "answers": {},
-      "mealBalance": 3,
+      "mealBalance": 0,
       "rewards": [
         {
           "id": "invite-r8-IR8004-new",
@@ -37931,7 +37931,7 @@
           "rewardId": null,
           "source": "历史赠餐余额",
           "total": 3,
-          "remaining": 3,
+          "remaining": 0,
           "claimedAt": "2026-10-27T03:06:44.060Z",
           "expiresAt": "2026-11-26",
           "eligiblePackages": {
@@ -38555,7 +38555,7 @@
       ],
       "diet": [],
       "answers": {},
-      "mealBalance": 3,
+      "mealBalance": 0,
       "rewards": [
         {
           "id": "invite-r8-IR8005-new",
@@ -39608,7 +39608,7 @@
           "rewardId": null,
           "source": "历史赠餐余额",
           "total": 3,
-          "remaining": 3,
+          "remaining": 0,
           "claimedAt": "2026-10-27T03:06:44.060Z",
           "expiresAt": "2026-11-26",
           "eligiblePackages": {
@@ -40184,7 +40184,7 @@
       ],
       "diet": [],
       "answers": {},
-      "mealBalance": 3,
+      "mealBalance": 0,
       "rewards": [
         {
           "id": "invite-r8-IR8006-new",
@@ -41191,7 +41191,7 @@
           "rewardId": null,
           "source": "历史赠餐余额",
           "total": 3,
-          "remaining": 3,
+          "remaining": 0,
           "claimedAt": "2026-10-27T03:06:44.060Z",
           "expiresAt": "2026-11-26",
           "eligiblePackages": {
@@ -41804,7 +41804,7 @@
       ],
       "diet": [],
       "answers": {},
-      "mealBalance": 3,
+      "mealBalance": 0,
       "rewards": [
         {
           "id": "invite-r8-IR8007-new",
@@ -42774,7 +42774,7 @@
           "rewardId": null,
           "source": "历史赠餐余额",
           "total": 3,
-          "remaining": 3,
+          "remaining": 0,
           "claimedAt": "2026-10-27T03:06:44.060Z",
           "expiresAt": "2026-11-26",
           "eligiblePackages": {
@@ -44636,7 +44636,7 @@
       ],
       "diet": [],
       "answers": {},
-      "mealBalance": 2,
+      "mealBalance": 0,
       "rewards": [
         {
           "id": "invite-r8-IR8009-new",
@@ -45433,7 +45433,7 @@
           "rewardId": null,
           "source": "历史赠餐余额",
           "total": 2,
-          "remaining": 2,
+          "remaining": 0,
           "claimedAt": "2026-10-27T03:06:44.060Z",
           "expiresAt": "2026-11-26",
           "eligiblePackages": {
@@ -48260,7 +48260,7 @@
       ],
       "diet": [],
       "answers": {},
-      "mealBalance": 3,
+      "mealBalance": 0,
       "rewards": [
         {
           "id": "invite-r8-IR8012-new",
@@ -49373,7 +49373,7 @@
           "rewardId": null,
           "source": "历史赠餐余额",
           "total": 3,
-          "remaining": 3,
+          "remaining": 0,
           "claimedAt": "2026-10-27T03:06:44.060Z",
           "expiresAt": "2026-11-26",
           "eligiblePackages": {
@@ -49981,7 +49981,7 @@
       ],
       "diet": [],
       "answers": {},
-      "mealBalance": 3,
+      "mealBalance": 0,
       "rewards": [
         {
           "id": "invite-r8-IR8031-new",
@@ -51073,7 +51073,7 @@
           "rewardId": null,
           "source": "历史赠餐余额",
           "total": 3,
-          "remaining": 3,
+          "remaining": 0,
           "claimedAt": "2026-10-27T03:06:44.060Z",
           "expiresAt": "2026-11-26",
           "eligiblePackages": {
@@ -53237,7 +53237,7 @@
       ],
       "diet": [],
       "answers": {},
-      "mealBalance": 3,
+      "mealBalance": 0,
       "rewards": [
         {
           "id": "invite-r8-IR8015-new",
@@ -54299,7 +54299,7 @@
           "rewardId": null,
           "source": "历史赠餐余额",
           "total": 3,
-          "remaining": 3,
+          "remaining": 0,
           "claimedAt": "2026-10-27T03:06:44.060Z",
           "expiresAt": "2026-11-26",
           "eligiblePackages": {
@@ -54908,7 +54908,7 @@
       ],
       "diet": [],
       "answers": {},
-      "mealBalance": 3,
+      "mealBalance": 0,
       "rewards": [
         {
           "id": "invite-r8-IR8016-new",
@@ -55915,7 +55915,7 @@
           "rewardId": null,
           "source": "历史赠餐余额",
           "total": 3,
-          "remaining": 3,
+          "remaining": 0,
           "claimedAt": "2026-10-27T03:06:44.060Z",
           "expiresAt": "2026-11-26",
           "eligiblePackages": {
@@ -56494,7 +56494,7 @@
       ],
       "diet": [],
       "answers": {},
-      "mealBalance": 3,
+      "mealBalance": 0,
       "rewards": [
         {
           "id": "checkin-activity-CA20-01-U20261035",
@@ -57429,7 +57429,7 @@
           "rewardId": null,
           "source": "历史赠餐余额",
           "total": 3,
-          "remaining": 3,
+          "remaining": 0,
           "claimedAt": "2026-10-27T03:06:44.060Z",
           "expiresAt": "2026-11-26",
           "eligiblePackages": {
@@ -58963,7 +58963,7 @@
       "id": "F001",
       "alias": "",
       "status": "启用",
-      "source": "演示食物库",
+      "source": "后台-admin",
       "barcode": "",
       "categoryId": "FC-legacy-0",
       "measureType": "solid",
@@ -58980,7 +58980,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "solid"
+      "legacyMeasureType38": "solid",
+      "legacySource": "演示食物库"
     },
     {
       "name": "牛油果温泉蛋沙拉",
@@ -59012,7 +59013,7 @@
       "id": "F002",
       "alias": "",
       "status": "启用",
-      "source": "演示食物库",
+      "source": "后台-admin",
       "barcode": "",
       "categoryId": "FC-legacy-0",
       "measureType": "solid",
@@ -59029,7 +59030,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "solid"
+      "legacyMeasureType38": "solid",
+      "legacySource": "演示食物库"
     },
     {
       "name": "五谷三蔬能量碗",
@@ -59061,7 +59063,7 @@
       "id": "F003",
       "alias": "",
       "status": "启用",
-      "source": "演示食物库",
+      "source": "后台-admin",
       "barcode": "",
       "categoryId": "FC-legacy-0",
       "measureType": "solid",
@@ -59078,7 +59080,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "solid"
+      "legacyMeasureType38": "solid",
+      "legacySource": "演示食物库"
     },
     {
       "name": "菌菇豆腐杂粮饭",
@@ -59110,7 +59113,7 @@
       "id": "F004",
       "alias": "",
       "status": "启用",
-      "source": "演示食物库",
+      "source": "后台-admin",
       "barcode": "",
       "categoryId": "FC-legacy-0",
       "measureType": "solid",
@@ -59127,7 +59130,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "solid"
+      "legacyMeasureType38": "solid",
+      "legacySource": "演示食物库"
     },
     {
       "name": "鲜虾蔬菜荞麦面",
@@ -59159,7 +59163,7 @@
       "id": "F005",
       "alias": "",
       "status": "启用",
-      "source": "演示食物库",
+      "source": "后台-admin",
       "barcode": "",
       "categoryId": "FC-legacy-0",
       "measureType": "solid",
@@ -59176,7 +59180,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "solid"
+      "legacyMeasureType38": "solid",
+      "legacySource": "演示食物库"
     },
     {
       "name": "菌菇鸡肉暖汤",
@@ -59208,7 +59213,7 @@
       "id": "F006",
       "alias": "",
       "status": "启用",
-      "source": "演示食物库",
+      "source": "后台-admin",
       "barcode": "",
       "categoryId": "FC-legacy-0",
       "measureType": "solid",
@@ -59225,7 +59230,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "solid"
+      "legacyMeasureType38": "solid",
+      "legacySource": "演示食物库"
     },
     {
       "name": "糙米饭",
@@ -59257,7 +59263,7 @@
       "id": "F007",
       "alias": "",
       "status": "启用",
-      "source": "演示食物库",
+      "source": "后台-admin",
       "barcode": "",
       "categoryId": "FC-legacy-1",
       "measureType": "solid",
@@ -59278,7 +59284,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "solid"
+      "legacyMeasureType38": "solid",
+      "legacySource": "演示食物库"
     },
     {
       "name": "白米饭",
@@ -59310,7 +59317,7 @@
       "id": "F008",
       "alias": "",
       "status": "启用",
-      "source": "演示食物库",
+      "source": "后台-admin",
       "barcode": "",
       "categoryId": "FC-legacy-1",
       "measureType": "solid",
@@ -59331,7 +59338,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "solid"
+      "legacyMeasureType38": "solid",
+      "legacySource": "演示食物库"
     },
     {
       "name": "荞麦面（熟）",
@@ -59363,7 +59371,7 @@
       "id": "F009",
       "alias": "",
       "status": "启用",
-      "source": "演示食物库",
+      "source": "后台-admin",
       "barcode": "",
       "categoryId": "FC-legacy-1",
       "measureType": "solid",
@@ -59380,7 +59388,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "solid"
+      "legacyMeasureType38": "solid",
+      "legacySource": "演示食物库"
     },
     {
       "name": "全麦面包",
@@ -59412,7 +59421,7 @@
       "id": "F010",
       "alias": "",
       "status": "启用",
-      "source": "演示食物库",
+      "source": "后台-admin",
       "barcode": "",
       "categoryId": "FC-legacy-1",
       "measureType": "solid",
@@ -59433,7 +59442,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "solid"
+      "legacyMeasureType38": "solid",
+      "legacySource": "演示食物库"
     },
     {
       "name": "鸡胸肉（煮）",
@@ -59465,7 +59475,7 @@
       "id": "F011",
       "alias": "",
       "status": "启用",
-      "source": "演示食物库",
+      "source": "后台-admin",
       "barcode": "",
       "categoryId": "FC-legacy-2",
       "measureType": "solid",
@@ -59486,7 +59496,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "solid"
+      "legacyMeasureType38": "solid",
+      "legacySource": "演示食物库"
     },
     {
       "name": "牛里脊（煎）",
@@ -59518,7 +59529,7 @@
       "id": "F012",
       "alias": "",
       "status": "启用",
-      "source": "演示食物库",
+      "source": "后台-admin",
       "barcode": "",
       "categoryId": "FC-legacy-2",
       "measureType": "solid",
@@ -59535,7 +59546,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "solid"
+      "legacyMeasureType38": "solid",
+      "legacySource": "演示食物库"
     },
     {
       "name": "三文鱼（烤）",
@@ -59567,7 +59579,7 @@
       "id": "F013",
       "alias": "",
       "status": "启用",
-      "source": "演示食物库",
+      "source": "后台-admin",
       "barcode": "",
       "categoryId": "FC-legacy-2",
       "measureType": "solid",
@@ -59584,7 +59596,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "solid"
+      "legacyMeasureType38": "solid",
+      "legacySource": "演示食物库"
     },
     {
       "name": "水煮蛋",
@@ -59616,7 +59629,7 @@
       "id": "F014",
       "alias": "",
       "status": "启用",
-      "source": "演示食物库",
+      "source": "后台-admin",
       "barcode": "",
       "categoryId": "FC-legacy-2",
       "measureType": "solid",
@@ -59633,7 +59646,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "solid"
+      "legacyMeasureType38": "solid",
+      "legacySource": "演示食物库"
     },
     {
       "name": "北豆腐",
@@ -59665,7 +59679,7 @@
       "id": "F015",
       "alias": "",
       "status": "启用",
-      "source": "演示食物库",
+      "source": "后台-admin",
       "barcode": "",
       "categoryId": "FC-legacy-2",
       "measureType": "solid",
@@ -59686,7 +59700,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "solid"
+      "legacyMeasureType38": "solid",
+      "legacySource": "演示食物库"
     },
     {
       "name": "无糖希腊酸奶",
@@ -59718,7 +59733,7 @@
       "id": "F016",
       "alias": "",
       "status": "启用",
-      "source": "演示食物库",
+      "source": "后台-admin",
       "barcode": "6900000000012",
       "categoryId": "FC-legacy-2",
       "measureType": "solid",
@@ -59735,7 +59750,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "solid"
+      "legacyMeasureType38": "solid",
+      "legacySource": "演示食物库"
     },
     {
       "name": "西兰花（蒸）",
@@ -59767,7 +59783,7 @@
       "id": "F017",
       "alias": "",
       "status": "启用",
-      "source": "演示食物库",
+      "source": "后台-admin",
       "barcode": "",
       "categoryId": "FC-legacy-3",
       "measureType": "solid",
@@ -59784,7 +59800,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "solid"
+      "legacyMeasureType38": "solid",
+      "legacySource": "演示食物库"
     },
     {
       "name": "混合沙拉菜",
@@ -59816,7 +59833,7 @@
       "id": "F018",
       "alias": "",
       "status": "启用",
-      "source": "演示食物库",
+      "source": "后台-admin",
       "barcode": "",
       "categoryId": "FC-legacy-3",
       "measureType": "solid",
@@ -59833,7 +59850,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "solid"
+      "legacyMeasureType38": "solid",
+      "legacySource": "演示食物库"
     },
     {
       "name": "清炒时蔬",
@@ -59865,7 +59883,7 @@
       "id": "F019",
       "alias": "",
       "status": "启用",
-      "source": "演示食物库",
+      "source": "后台-admin",
       "barcode": "",
       "categoryId": "FC-legacy-3",
       "measureType": "solid",
@@ -59882,7 +59900,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "solid"
+      "legacyMeasureType38": "solid",
+      "legacySource": "演示食物库"
     },
     {
       "name": "菌菇汤",
@@ -59914,7 +59933,7 @@
       "id": "F020",
       "alias": "",
       "status": "启用",
-      "source": "演示食物库",
+      "source": "后台-admin",
       "barcode": "",
       "categoryId": "FC-legacy-4",
       "measureType": "solid",
@@ -59931,7 +59950,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "solid"
+      "legacyMeasureType38": "solid",
+      "legacySource": "演示食物库"
     },
     {
       "name": "番茄鸡蛋汤",
@@ -59963,7 +59983,7 @@
       "id": "F021",
       "alias": "",
       "status": "启用",
-      "source": "演示食物库",
+      "source": "后台-admin",
       "barcode": "",
       "categoryId": "FC-legacy-4",
       "measureType": "solid",
@@ -59980,7 +60000,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "solid"
+      "legacyMeasureType38": "solid",
+      "legacySource": "演示食物库"
     },
     {
       "name": "牛油果",
@@ -60012,7 +60033,7 @@
       "id": "F022",
       "alias": "",
       "status": "启用",
-      "source": "演示食物库",
+      "source": "后台-admin",
       "barcode": "",
       "categoryId": "FC-legacy-5",
       "measureType": "solid",
@@ -60033,7 +60054,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "solid"
+      "legacyMeasureType38": "solid",
+      "legacySource": "演示食物库"
     },
     {
       "name": "蓝莓",
@@ -60065,7 +60087,7 @@
       "id": "F023",
       "alias": "",
       "status": "启用",
-      "source": "演示食物库",
+      "source": "后台-admin",
       "barcode": "",
       "categoryId": "FC-legacy-5",
       "measureType": "solid",
@@ -60086,7 +60108,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "solid"
+      "legacyMeasureType38": "solid",
+      "legacySource": "演示食物库"
     },
     {
       "name": "苹果",
@@ -60118,7 +60141,7 @@
       "id": "F024",
       "alias": "",
       "status": "启用",
-      "source": "演示食物库",
+      "source": "后台-admin",
       "barcode": "",
       "categoryId": "FC-legacy-5",
       "measureType": "solid",
@@ -60135,7 +60158,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "solid"
+      "legacyMeasureType38": "solid",
+      "legacySource": "演示食物库"
     },
     {
       "name": "无糖气泡水",
@@ -60167,7 +60191,7 @@
       "id": "F025",
       "alias": "",
       "status": "启用",
-      "source": "演示食物库",
+      "source": "后台-admin",
       "barcode": "",
       "categoryId": "FC-legacy-6",
       "measureType": "solid",
@@ -60184,7 +60208,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "liquid"
+      "legacyMeasureType38": "liquid",
+      "legacySource": "演示食物库"
     },
     {
       "name": "美式咖啡（无糖）",
@@ -60216,7 +60241,7 @@
       "id": "F026",
       "alias": "",
       "status": "启用",
-      "source": "演示食物库",
+      "source": "后台-admin",
       "barcode": "6900000000029",
       "categoryId": "FC-legacy-6",
       "measureType": "solid",
@@ -60233,7 +60258,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "liquid"
+      "legacyMeasureType38": "liquid",
+      "legacySource": "演示食物库"
     },
     {
       "id": "F8027",
@@ -60266,7 +60292,7 @@
       "idAlias": "",
       "alias": "",
       "status": "启用",
-      "source": "品牌菜单",
+      "source": "后台-admin",
       "barcode": "",
       "categoryId": "FC-legacy-1",
       "measureType": "solid",
@@ -60283,7 +60309,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "solid"
+      "legacyMeasureType38": "solid",
+      "legacySource": "品牌菜单"
     },
     {
       "id": "F8028",
@@ -60316,7 +60343,7 @@
       "idAlias": "",
       "alias": "",
       "status": "启用",
-      "source": "品牌菜单",
+      "source": "后台-admin",
       "barcode": "690000021027",
       "categoryId": "FC-legacy-3",
       "measureType": "solid",
@@ -60333,7 +60360,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "solid"
+      "legacyMeasureType38": "solid",
+      "legacySource": "品牌菜单"
     },
     {
       "id": "F8029",
@@ -60366,7 +60394,7 @@
       "idAlias": "",
       "alias": "",
       "status": "停用",
-      "source": "品牌菜单",
+      "source": "后台-admin",
       "barcode": "",
       "categoryId": "FC-legacy-2",
       "measureType": "solid",
@@ -60383,7 +60411,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "solid"
+      "legacyMeasureType38": "solid",
+      "legacySource": "品牌菜单"
     },
     {
       "id": "F8030",
@@ -60416,7 +60445,7 @@
       "idAlias": "",
       "alias": "",
       "status": "启用",
-      "source": "品牌菜单",
+      "source": "后台-admin",
       "barcode": "",
       "categoryId": "FC-legacy-5",
       "measureType": "solid",
@@ -60433,7 +60462,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "solid"
+      "legacyMeasureType38": "solid",
+      "legacySource": "品牌菜单"
     },
     {
       "id": "F8031",
@@ -60466,7 +60496,7 @@
       "idAlias": "",
       "alias": "",
       "status": "启用",
-      "source": "品牌菜单",
+      "source": "后台-admin",
       "barcode": "",
       "categoryId": "FC-legacy-0",
       "measureType": "solid",
@@ -60483,7 +60513,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "solid"
+      "legacyMeasureType38": "solid",
+      "legacySource": "品牌菜单"
     },
     {
       "id": "F8032",
@@ -60516,7 +60547,7 @@
       "idAlias": "",
       "alias": "",
       "status": "启用",
-      "source": "品牌菜单",
+      "source": "后台-admin",
       "barcode": "",
       "categoryId": "FC-legacy-1",
       "measureType": "solid",
@@ -60533,7 +60564,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "solid"
+      "legacyMeasureType38": "solid",
+      "legacySource": "品牌菜单"
     },
     {
       "id": "F8033",
@@ -60566,7 +60598,7 @@
       "idAlias": "",
       "alias": "",
       "status": "启用",
-      "source": "品牌菜单",
+      "source": "后台-admin",
       "barcode": "",
       "categoryId": "FC-legacy-3",
       "measureType": "solid",
@@ -60583,7 +60615,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "solid"
+      "legacyMeasureType38": "solid",
+      "legacySource": "品牌菜单"
     },
     {
       "id": "F8034",
@@ -60616,7 +60649,7 @@
       "idAlias": "",
       "alias": "",
       "status": "启用",
-      "source": "品牌菜单",
+      "source": "后台-admin",
       "barcode": "",
       "categoryId": "FC-legacy-2",
       "measureType": "solid",
@@ -60633,7 +60666,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "solid"
+      "legacyMeasureType38": "solid",
+      "legacySource": "品牌菜单"
     },
     {
       "id": "F8035",
@@ -60666,7 +60700,7 @@
       "idAlias": "",
       "alias": "",
       "status": "启用",
-      "source": "品牌菜单",
+      "source": "后台-admin",
       "barcode": "",
       "categoryId": "FC-legacy-5",
       "measureType": "solid",
@@ -60683,7 +60717,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "solid"
+      "legacyMeasureType38": "solid",
+      "legacySource": "品牌菜单"
     },
     {
       "id": "F8036",
@@ -60716,7 +60751,7 @@
       "idAlias": "",
       "alias": "",
       "status": "启用",
-      "source": "品牌菜单",
+      "source": "后台-admin",
       "barcode": "",
       "categoryId": "FC-legacy-0",
       "measureType": "solid",
@@ -60733,7 +60768,8 @@
           1
         ]
       ],
-      "legacyMeasureType38": "solid"
+      "legacyMeasureType38": "solid",
+      "legacySource": "品牌菜单"
     }
   ],
   "menu": [
@@ -61411,7 +61447,8 @@
             "trial14",
             "manage28",
             "lowSalt"
-          ]
+          ],
+          "self39": []
         }
       },
       "rewardRules": {
@@ -84630,7 +84667,14 @@
         "protein": 10,
         "fat": 4,
         "fiber": 2
-      }
+      },
+      "submitterName": "林小鸦",
+      "submittedAt": "2026-10-22T04:00:00.000Z",
+      "foodId": "",
+      "categoryId": "",
+      "categoryName": "",
+      "reviewedAt": "2026-10-22T04:00:00.000Z",
+      "reviewedBy": "admin"
     },
     {
       "id": "FS8002",
@@ -84650,7 +84694,9 @@
         "protein": 11,
         "fat": 5,
         "fiber": 3
-      }
+      },
+      "submitterName": "初晴",
+      "submittedAt": "2026-10-21T04:00:00.000Z"
     },
     {
       "id": "FS8003",
@@ -84670,7 +84716,9 @@
         "protein": 12,
         "fat": 6,
         "fiber": 4
-      }
+      },
+      "submitterName": "小悠",
+      "submittedAt": "2026-10-20T04:00:00.000Z"
     },
     {
       "id": "FS8004",
@@ -84690,7 +84738,9 @@
         "protein": 13,
         "fat": 7,
         "fiber": 5
-      }
+      },
+      "submitterName": "小禾",
+      "submittedAt": "2026-10-19T04:00:00.000Z"
     },
     {
       "id": "FS8005",
@@ -84710,7 +84760,9 @@
         "protein": 14,
         "fat": 8,
         "fiber": 6
-      }
+      },
+      "submitterName": "小满",
+      "submittedAt": "2026-10-18T04:00:00.000Z"
     },
     {
       "id": "FS8006",
@@ -84730,7 +84782,9 @@
         "protein": 15,
         "fat": 9,
         "fiber": 2
-      }
+      },
+      "submitterName": "小青",
+      "submittedAt": "2026-10-17T04:00:00.000Z"
     },
     {
       "id": "FS8007",
@@ -84750,7 +84804,9 @@
         "protein": 16,
         "fat": 4,
         "fiber": 3
-      }
+      },
+      "submitterName": "小谷",
+      "submittedAt": "2026-10-16T04:00:00.000Z"
     },
     {
       "id": "FS8008",
@@ -84770,7 +84826,14 @@
         "protein": 17,
         "fat": 5,
         "fiber": 4
-      }
+      },
+      "submitterName": "线下奖励 · 小茶",
+      "submittedAt": "2026-10-15T04:00:00.000Z",
+      "foodId": "",
+      "categoryId": "",
+      "categoryName": "",
+      "reviewedAt": "2026-10-15T04:00:00.000Z",
+      "reviewedBy": "admin"
     },
     {
       "id": "FS8009",
@@ -84790,7 +84853,9 @@
         "protein": 18,
         "fat": 6,
         "fiber": 5
-      }
+      },
+      "submitterName": "许清欢",
+      "submittedAt": "2026-10-14T04:00:00.000Z"
     },
     {
       "id": "FS8010",
@@ -84810,7 +84875,11 @@
         "protein": 19,
         "fat": 7,
         "fiber": 6
-      }
+      },
+      "submitterName": "宋予川",
+      "submittedAt": "2026-10-13T04:00:00.000Z",
+      "reviewedAt": "2026-10-13T04:00:00.000Z",
+      "reviewedBy": "admin"
     },
     {
       "id": "FS8011",
@@ -84830,7 +84899,9 @@
         "protein": 20,
         "fat": 8,
         "fiber": 2
-      }
+      },
+      "submitterName": "唐小满",
+      "submittedAt": "2026-10-12T04:00:00.000Z"
     },
     {
       "id": "FS8012",
@@ -84850,7 +84921,9 @@
         "protein": 21,
         "fat": 9,
         "fiber": 3
-      }
+      },
+      "submitterName": "苏晚晴",
+      "submittedAt": "2026-10-11T04:00:00.000Z"
     },
     {
       "id": "FS8013",
@@ -84870,7 +84943,9 @@
         "protein": 10,
         "fat": 4,
         "fiber": 4
-      }
+      },
+      "submitterName": "叶青禾",
+      "submittedAt": "2026-10-10T04:00:00.000Z"
     },
     {
       "id": "FS8014",
@@ -84890,7 +84965,9 @@
         "protein": 11,
         "fat": 5,
         "fiber": 5
-      }
+      },
+      "submitterName": "陆知遥",
+      "submittedAt": "2026-10-09T04:00:00.000Z"
     },
     {
       "id": "FS8015",
@@ -84910,7 +84987,14 @@
         "protein": 12,
         "fat": 6,
         "fiber": 6
-      }
+      },
+      "submitterName": "江晚舟",
+      "submittedAt": "2026-10-08T04:00:00.000Z",
+      "foodId": "",
+      "categoryId": "",
+      "categoryName": "",
+      "reviewedAt": "2026-10-08T04:00:00.000Z",
+      "reviewedBy": "admin"
     },
     {
       "id": "FS8016",
@@ -84930,7 +85014,9 @@
         "protein": 13,
         "fat": 7,
         "fiber": 2
-      }
+      },
+      "submitterName": "程以南",
+      "submittedAt": "2026-10-07T04:00:00.000Z"
     },
     {
       "id": "FS8017",
@@ -84950,7 +85036,9 @@
         "protein": 14,
         "fat": 8,
         "fiber": 3
-      }
+      },
+      "submitterName": "温言",
+      "submittedAt": "2026-10-06T04:00:00.000Z"
     },
     {
       "id": "FS8018",
@@ -84970,7 +85058,9 @@
         "protein": 15,
         "fat": 9,
         "fiber": 4
-      }
+      },
+      "submitterName": "谢南乔",
+      "submittedAt": "2026-10-05T04:00:00.000Z"
     },
     {
       "id": "FS8019",
@@ -84990,7 +85080,11 @@
         "protein": 16,
         "fat": 4,
         "fiber": 5
-      }
+      },
+      "submitterName": "罗一宁",
+      "submittedAt": "2026-10-04T04:00:00.000Z",
+      "reviewedAt": "2026-10-04T04:00:00.000Z",
+      "reviewedBy": "admin"
     },
     {
       "id": "FS8020",
@@ -85010,7 +85104,9 @@
         "protein": 17,
         "fat": 5,
         "fiber": 6
-      }
+      },
+      "submitterName": "韩沐晨",
+      "submittedAt": "2026-10-03T04:00:00.000Z"
     },
     {
       "id": "FS8021",
@@ -85030,7 +85126,9 @@
         "protein": 18,
         "fat": 6,
         "fiber": 2
-      }
+      },
+      "submitterName": "白知夏",
+      "submittedAt": "2026-10-02T04:00:00.000Z"
     },
     {
       "id": "FS8022",
@@ -85050,7 +85148,14 @@
         "protein": 19,
         "fat": 7,
         "fiber": 3
-      }
+      },
+      "submitterName": "何星遥",
+      "submittedAt": "2026-10-01T04:00:00.000Z",
+      "foodId": "",
+      "categoryId": "",
+      "categoryName": "",
+      "reviewedAt": "2026-10-01T04:00:00.000Z",
+      "reviewedBy": "admin"
     },
     {
       "id": "FS8023",
@@ -85070,7 +85175,9 @@
         "protein": 20,
         "fat": 8,
         "fiber": 4
-      }
+      },
+      "submitterName": "梁清和",
+      "submittedAt": "2026-09-30T04:00:00.000Z"
     },
     {
       "id": "FS8024",
@@ -85090,7 +85197,9 @@
         "protein": 21,
         "fat": 9,
         "fiber": 5
-      }
+      },
+      "submitterName": "秦予安",
+      "submittedAt": "2026-09-29T04:00:00.000Z"
     },
     {
       "id": "FS8025",
@@ -85110,7 +85219,9 @@
         "protein": 10,
         "fat": 4,
         "fiber": 6
-      }
+      },
+      "submitterName": "杜若",
+      "submittedAt": "2026-09-28T04:00:00.000Z"
     },
     {
       "id": "FS8026",
@@ -85130,7 +85241,9 @@
         "protein": 11,
         "fat": 5,
         "fiber": 2
-      }
+      },
+      "submitterName": "夏知微",
+      "submittedAt": "2026-09-27T04:00:00.000Z"
     },
     {
       "id": "FS8027",
@@ -85150,7 +85263,9 @@
         "protein": 12,
         "fat": 6,
         "fiber": 3
-      }
+      },
+      "submitterName": "邵景行",
+      "submittedAt": "2026-09-26T04:00:00.000Z"
     },
     {
       "id": "FS8028",
@@ -85170,7 +85285,11 @@
         "protein": 13,
         "fat": 7,
         "fiber": 4
-      }
+      },
+      "submitterName": "乔安然",
+      "submittedAt": "2026-09-25T04:00:00.000Z",
+      "reviewedAt": "2026-09-25T04:00:00.000Z",
+      "reviewedBy": "admin"
     },
     {
       "id": "FS8029",
@@ -85190,7 +85309,14 @@
         "protein": 14,
         "fat": 8,
         "fiber": 5
-      }
+      },
+      "submitterName": "方以宁",
+      "submittedAt": "2026-09-24T04:00:00.000Z",
+      "foodId": "",
+      "categoryId": "",
+      "categoryName": "",
+      "reviewedAt": "2026-09-24T04:00:00.000Z",
+      "reviewedBy": "admin"
     },
     {
       "id": "FS8030",
@@ -85210,7 +85336,9 @@
         "protein": 15,
         "fat": 9,
         "fiber": 6
-      }
+      },
+      "submitterName": "孟秋",
+      "submittedAt": "2026-09-23T04:00:00.000Z"
     },
     {
       "id": "FS8031",
@@ -85230,7 +85358,9 @@
         "protein": 16,
         "fat": 4,
         "fiber": 2
-      }
+      },
+      "submitterName": "袁小满",
+      "submittedAt": "2026-09-22T04:00:00.000Z"
     },
     {
       "id": "FS8032",
@@ -85250,7 +85380,9 @@
         "protein": 17,
         "fat": 5,
         "fiber": 3
-      }
+      },
+      "submitterName": "彭一川",
+      "submittedAt": "2026-09-21T04:00:00.000Z"
     },
     {
       "id": "FS8033",
@@ -85270,7 +85402,9 @@
         "protein": 18,
         "fat": 6,
         "fiber": 4
-      }
+      },
+      "submitterName": "魏清妍",
+      "submittedAt": "2026-09-20T04:00:00.000Z"
     },
     {
       "id": "FS8034",
@@ -85290,7 +85424,9 @@
         "protein": 19,
         "fat": 7,
         "fiber": 5
-      }
+      },
+      "submitterName": "沈知夏",
+      "submittedAt": "2026-09-19T04:00:00.000Z"
     },
     {
       "id": "FS8035",
@@ -85310,7 +85446,9 @@
         "protein": 20,
         "fat": 8,
         "fiber": 6
-      }
+      },
+      "submitterName": "陈一禾",
+      "submittedAt": "2026-09-18T04:00:00.000Z"
     },
     {
       "id": "FS8036",
@@ -85330,7 +85468,14 @@
         "protein": 21,
         "fat": 9,
         "fiber": 2
-      }
+      },
+      "submitterName": "周清越",
+      "submittedAt": "2026-09-17T04:00:00.000Z",
+      "foodId": "",
+      "categoryId": "",
+      "categoryName": "",
+      "reviewedAt": "2026-09-17T04:00:00.000Z",
+      "reviewedBy": "admin"
     }
   ],
   "usage": {},
@@ -98989,5 +99134,13 @@
     "at": "2026-10-30T08:40:24.502Z",
     "restored": 0,
     "skipped": 0
+  },
+  "r39FoodAuditMigration": {
+    "version": 1,
+    "at": "2026-10-22T02:00:00.000Z",
+    "sources": [
+      "后台-admin",
+      "小程序-用户名称"
+    ]
   }
 }

@@ -30,6 +30,7 @@
       const ids=Array.isArray(rules.eligiblePackages?.[brand.id])?rules.eligiblePackages[brand.id]:fallback[brand.id]||[];
       selected[brand.id]=ids.filter(id=>(data.packages||[]).some(item=>item.id===id));
     }
+    selected.self39=(rules.eligiblePackages?.self39||[]).filter(id=>(data.selfPackages39||[]).some(item=>item.id===id));
     return {validityDays:Number.isInteger(validity)&&validity>=1&&validity<=365?validity:DEFAULT_DAYS,eligiblePackages:selected};
   }
   function canUse(credit,brandId,packageId,now=Date.now()){
@@ -205,6 +206,8 @@
       claimedAt:null,
       image:chosen.image||''
     };
+    if(event.type==='coupon')event.selfPackage39=template?.selfPackage39===true;
+    if(event.type==='meal')event.selfPackages39=clone(effectiveRules(this.data).eligiblePackages.self39);
     if(['coupon','meal'].includes(event.type)){
       event.claimValidityDays=rewardRules(this.data)[event.type==='coupon'?'couponClaimDays':'mealClaimDays'];
       event.claimExpiresAt=new Date(this.now()+event.claimValidityDays*86400000).toISOString();
@@ -225,6 +228,7 @@
     ok(!claimExpired(event,now),'奖励已过期，无法领取');
     if(event.type==='coupon'){
       const wallet=this.issue(owner,event.config.couponId,event.id,event.source);
+      wallet.selfPackage39=(event.couponSnapshot?.selfPackage39??event.selfPackage39)===true;
       event.walletId=wallet.id;
       event.claimedAt=new Date(now).toISOString();
       event.expiresAt=wallet.expire;
@@ -240,7 +244,7 @@
       remaining:count,
       claimedAt:new Date(now).toISOString(),
       expiresAt:day(now+rules.validityDays*86400000),
-      eligiblePackages:clone(rules.eligiblePackages)
+      eligiblePackages:{...clone(rules.eligiblePackages),self39:clone(event.selfPackages39||[])}
     };
     owner.mealCredits=owner.mealCredits||[];
     owner.mealCredits.push(credit);
@@ -271,6 +275,7 @@
         const ids=Array.isArray(rules.eligiblePackages?.[brand.id])?rules.eligiblePackages[brand.id]:[];
         eligible[brand.id]=[...new Set(ids.filter(id=>this.data.packages.some(item=>item.id===id)))];
       }
+      eligible.self39=(rules.eligiblePackages?.self39||[]).filter(id=>(this.data.selfPackages39||[]).some(item=>item.id===id));
       payload={...payload,appRules:{...payload.appRules,mealRewardRules:{validityDays:Number(rules.validityDays),eligiblePackages:eligible}}};
     }
     if(type!=='PAY')return runBase.call(this,type,user,payload);

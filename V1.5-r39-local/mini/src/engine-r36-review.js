@@ -14,7 +14,7 @@
   if(event.revokedAt||wallet?.status==='已撤回')return {label:'已撤回',revoked:true,claimed:!!wallet};
   if(event.type==='custom')return {label:event.status==='已发放'?'已发放':'未发放',claimed:event.status==='已发放',expired:false};
   const claimed=!!(wallet||credit||event.claimedAt||event.status==='已领取'||event.status==='已发放'),expiry=wallet?.expire||credit?.expiresAt||event.expiresAt,expired=claimed?!!expiry&&expiry<day(now):Number.isFinite(stamp(event.claimExpiresAt))&&now>=stamp(event.claimExpiresAt);
-  const orderUsed=credit?(owner?.orders||[]).reduce((sum,o)=>sum+(o.mealUses||[]).filter(x=>x.creditId===credit.id).reduce((n,x)=>n+Number(x.count||0),0),0):0,usedCount=credit?Math.max(orderUsed,!expired?Number(credit.total)-Number(credit.remaining):0):0;
+  const orderUsed=credit?(owner?.orders||[]).reduce((sum,o)=>sum+(o.orderType==='self39'&&o.status==='已退款'?[]:o.mealUses||[]).filter(x=>x.creditId===credit.id).reduce((n,x)=>n+Number(x.count||0),0),0):0,usedCount=credit?Math.max(orderUsed,!expired?Number(credit.total)-Number(credit.remaining):0):0;
   const used=event.type==='coupon'?wallet?.status==='已使用':!!credit&&Number(credit.total)>0&&usedCount>=Number(credit.total);
   return {label:used?'已使用':expired?(claimed?'已领取过期':'未领取过期'):claimed?'已领取未使用':'未领取',claimed,expired:!used&&expired,used,usedCount,orderId:wallet?.orderId||'',start:wallet?.start||'',expiry,remaining:credit?.remaining,total:credit?.total,wallet,credit};
  }

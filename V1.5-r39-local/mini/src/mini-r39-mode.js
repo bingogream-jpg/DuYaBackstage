@@ -1,8 +1,9 @@
 // r39 plan version switch, guided/manual generation, reports and execution hand-off.
 (()=>{
- const P=window.R39PlanMode,e=esc,baseMenu=SCREENS.menu.render;
+ const P=window.R39PlanMode,e=esc;
  const N=x=>Math.round(Number(x||0)*10)/10;
- let modeDraft=null,customDraft=null,manualFlow=false,saving=false,safetyPending=null,reportId='current';
+ let modeDraft=null,customDraft=null,manualDraft=null,manualMode='percent',targetChoice='customized',targetOrigin='menu';
+ let saving=false,safetyPending=null,reportId='current',reportOrigin='planResult39';
  const user=()=>r3Me(),plan=()=>P.read(user()).current;
  const fmtDate=value=>value?new Date(value).toLocaleDateString('zh-CN'):'—';
  const addDays=days=>{const date=new Date(Date.parse(r3.state.now)+days*86400000),key=window.__DUYA_LOCAL_ENGINE.dateKey(date.getTime());return key};
@@ -46,43 +47,78 @@
   try{
    await r3.cmd('PLAN_MODE_SAVE',{mode:version});
    modeDraft=null;closeAllLayers();
-   manualFlow=false;go('menu',{replace:true,root:true,tab:'menu'});toast(version==='advanced'?'已切换到进阶版':'已切换为基础版');
+   go('menu',{replace:true,root:true,tab:'menu'});toast(version==='advanced'?'已切换到进阶版':'已切换为基础版');
   }finally{saving=false;}
  }
  ACTIONS['goal-chip']=()=>openMode(false);
  ACTIONS['r3-plan-create']=()=>openMode(P.read(user()).pending);
- ACTIONS['goal-edit']=()=>{const current=plan();if(current)editPlan();else openMode(false);};
- ACTIONS['m39-target-open']=()=>openMode(false);
+ ACTIONS['goal-edit']=()=>openTarget();
+ ACTIONS['m39-target-open']=()=>openTarget();
  r3Act('m39-version-pick',node=>{ensureModeDraft().version=node.dataset.version;render();});
  r3Act('m39-mode-confirm',()=>activateVersion(ensureModeDraft().version));
-
- function advancedModeSheet(){
-  const selected=P.read(user()).type;
-  sheet({title:'选择进阶模式',body:'<div class="m39-version-sheet"><button data-act="p39-mode-set" data-type="customized" class="'+(selected==='customized'?'on':'')+'"><span><b>定制化</b><small>填写减脂目标，由系统计算热量并生成午晚餐</small></span><i>'+(selected==='customized'?'✓':'›')+'</i></button><button data-act="p39-mode-set" data-type="manual" class="'+(selected==='manual'?'on':'')+'"><span><b>自定义</b><small>自行填写每日热量与三大营养素</small></span><i>'+(selected==='manual'?'✓':'›')+'</i></button></div>',dismissible:true});
- }
- async function chooseAdvancedMode(type){
-  if(saving)return;saving=true;
-  try{
-   await r3.cmd('PLAN_MODE_SAVE',{mode:'advanced',advancedPlanType:type});
-   closeAllLayers();
-   if(type==='customized')openCustomTarget();
-   else openManual();
-  }finally{saving=false;}
- }
- r3Act('p39-mode-open',advancedModeSheet);
- r3Act('p39-mode-set',node=>chooseAdvancedMode(node.dataset.type));
 
  function defaultCustomDraft(){
   const current=plan(),weight=Number(user()?.profile?.weight)||60;
   if(current?.mode==='customized')return JSON.parse(JSON.stringify(current.input));
   return {mode:'customized',goal:'减脂',planKey:'stable',targetWeight:Math.max(35,Math.round((weight-2)*10)/10),targetDate:addDays(90),taboos:['无'],tabooText:''};
  }
- function openCustomTarget(input){
-  customDraft=input?JSON.parse(JSON.stringify(input)):defaultCustomDraft();
+ function openTarget(preferred){
+  if(saving)return;
+  const current=plan(),nutrition=window.R25Nutrition;
+  customDraft=defaultCustomDraft();
+  manualDraft=JSON.parse(JSON.stringify(current?.mode==='manual'?current.target:nutrition.getTarget(user())));
+  manualMode='percent';
+  targetChoice=preferred||current?.mode||'customized';
+  targetOrigin=['track','planResult39'].includes(state.route)?state.route:'menu';
   closeAllLayers();go('planTarget39',{replace:true});
  }
+ function backFromTarget(){
+  if(saving)return;
+  customDraft=manualDraft=null;
+  go(targetOrigin,{replace:true,tab:targetOrigin==='track'?'track':'menu'});
+ }
+ function renderTarget(){
+  const top=document.querySelector('.m39-target-scroll')?.scrollTop||0;
+  render();
+  const scroll=document.querySelector('.m39-target-scroll');
+  if(scroll)scroll.scrollTop=top;
+ }
+ const targetMacros=[['carb','碳水化合物'],['protein','蛋白质'],['fat','脂肪']];
+ function manualFields(){
+  const percent=manualMode==='percent';
+  const row=([key,label])=>{
+   const field=(percent?'pct-':'gram-')+key,other=(percent?'gram-':'pct-')+key;
+   return '<label class="m39-manual-row"><span>'+label+'</span><span><input type="number" inputmode="decimal" min="0" max="'+(percent?100:1500)+'" step="0.1" required data-p39-nutrition="'+field+'" value="'+e(percent?manualDraft.percentages[key]:manualDraft.grams[key])+'"><em>'+(percent?'%':'克')+'</em></span><small data-p39-output="'+other+'">'+(percent?N(manualDraft.grams[key])+' 克':N(manualDraft.percentages[key])+'%')+'</small></label>';
+  };
+  return '<section class="m39-target-card"><h2><i>2</i>自定义营养目标</h2><div class="r25-mode-tabs" role="group" aria-label="营养录入方式">'+[['percent','按比例'],['grams','按克重']].map(([mode,label])=>'<button class="'+(mode===manualMode?'on':'')+'" aria-pressed="'+(mode===manualMode)+'" data-act="p39-nutrition-mode" data-mode="'+mode+'">'+label+'</button>').join('')+'</div>'+
+   '<div class="m39-target-fields"><label><span>每日热量</span><div><input type="number" inputmode="decimal" min="500" max="6000" step="1" required data-p39-nutrition="kcal" '+(percent?'':'readonly')+' value="'+e(manualDraft.kcal)+'"><em>kcal</em></div></label>'+
+   targetMacros.map(row).join('')+'</div><button class="m39-outline m39-recommend" data-act="p39-nutrition-reset">恢复推荐值</button></section>';
+ }
+ function updateManual(event){
+  const node=event.target,key=node.dataset.p39Nutrition;
+  if(state.route!=='planTarget39'||targetChoice!=='manual'||!key||!node.validity.valid)return;
+  const nutrition=window.R25Nutrition;
+  if(key==='kcal')manualDraft=nutrition.targetFromPercent(node.value,manualDraft.percentages);
+  else if(key.startsWith('pct-'))manualDraft=nutrition.spreadPercentage(manualDraft,key.slice(4),node.value);
+  else manualDraft=nutrition.targetFromGrams({...manualDraft.grams,[key.slice(5)]:node.value});
+  const values={kcal:manualDraft.kcal};
+  for(const [macro] of targetMacros){
+   values['pct-'+macro]=manualDraft.percentages[macro];
+   values['gram-'+macro]=manualDraft.grams[macro];
+  }
+  for(const input of document.querySelectorAll('[data-p39-nutrition]')){
+   if(input!==node&&input.validity.valid)input.value=values[input.dataset.p39Nutrition];
+  }
+  for(const output of document.querySelectorAll('[data-p39-output]')){
+   const field=output.dataset.p39Output;
+   output.textContent=N(values[field])+(field.startsWith('pct-')?'%':' 克');
+  }
+ }
+ document.addEventListener('input',updateManual);
+ r3Act('p39-nutrition-mode',node=>{manualMode=node.dataset.mode;renderTarget();});
+ r3Act('p39-nutrition-reset',()=>{manualDraft=window.R25Nutrition.recommended(user());renderTarget();});
  function goalCard(goal,description,locked){
-  const selected=!locked&&goal==='减脂';
+  const selected=!locked&&(goal==='自定义'?'manual':'customized')===targetChoice;
   return '<button type="button" class="m39-goal-card '+(selected?'on':'')+' '+(locked?'locked':'')+'" '+(locked?'aria-disabled="true" data-locked="yes"':'data-act="p39-goal"')+' data-goal="'+e(goal)+'"><b>'+e(goal)+'</b><small>'+e(description)+'</small><i>'+(locked?'🔒':selected?'✓':'')+'</i></button>';
  }
  function planOption(key){
@@ -93,64 +129,32 @@
   const selected=customDraft.taboos||['无'];
   return P.taboos.map(tag=>'<button type="button" class="'+(selected.includes(tag)?'on':'')+'" data-act="p39-taboo" data-tag="'+e(tag)+'">'+e(tag)+'</button>').join('');
  }
- SCREENS.planTarget39={title:'设置减脂目标',noTab:true,navStyle:{bg:'#f6faf7',ink:'#164534'},render(){
-  if(!customDraft)customDraft=defaultCustomDraft();
+ SCREENS.planTarget39={title:'设置进阶目标',noTab:true,navStyle:{bg:'#f6faf7',ink:'#164534'},render(){
+  if(!customDraft){
+   customDraft=defaultCustomDraft();
+   manualDraft=JSON.parse(JSON.stringify(plan()?.mode==='manual'?plan().target:window.R25Nutrition.getTarget(user())));
+   manualMode='percent';targetChoice=plan()?.mode||'customized';
+  }
   const profile=user()?.profile||{},weight=Number(profile.weight)||0;
   return '<div class="m39-target-page"><header class="m39-flow-head"><small>ADVANCED GOAL</small><h1>选择方案模式</h1><p>先明确目标和节奏，再生成适合你的午餐晚餐方案。</p></header>'+
-   '<section class="m39-target-card"><h2><i>1</i>你的主要目标是什么？</h2><div class="m39-goal-grid">'+goalCard('减脂','降低体脂，管理体重',false)+goalCard('增肌','支持肌肉增长和训练',true)+goalCard('塑形/维持','维持体重，优化体型',true)+'</div>'+
-   '<h2><i>2</i>选择具体方案</h2><div class="m39-plan-list">'+Object.keys(P.plans).map(planOption).join('')+'</div>'+
-   '<h2><i>3</i>目标体重和达成日期</h2><div class="m39-target-fields"><label class="readonly"><span>当前体重</span><b>'+N(weight)+' kg</b></label><label><span>目标体重</span><div><input data-p39="targetWeight" type="number" min="25" max="'+(weight?weight-.1:200)+'" step="0.1" value="'+e(customDraft.targetWeight||'')+'"><em>kg</em></div></label><label><span>目标达成日期</span><input data-p39="targetDate" type="date" min="'+addDays(1)+'" value="'+e(customDraft.targetDate||'')+'"></label></div>'+
-   '<h2><i>4</i>食物忌口</h2><p class="m39-field-note">可多选；选择具体忌口会自动取消“无”。</p><div class="m39-taboos">'+tabooHTML()+'</div><label class="m39-custom-taboo"><span>其他忌口</span><input data-p39="tabooText" maxlength="120" value="'+e(customDraft.tabooText||'')+'" placeholder="如：不吃羊肉、少油"></label>'+
-   '</section><footer class="m39-sticky-actions"><button class="m39-outline" data-act="p39-target-back">返回</button><button class="m39-confirm" data-act="p39-generate">'+(plan()?.mode==='customized'?'修改并生成方案':'确认并生成方案')+'</button></footer></div>';
+   '<div class="m39-target-scroll"><section class="m39-target-card"><h2><i>1</i>你的主要目标是什么？</h2><div class="m39-goal-grid">'+goalCard('减脂','降低体脂，管理体重',false)+goalCard('自定义','设置每日热量和三大营养素',false)+goalCard('增肌','支持肌肉增长和训练',true)+goalCard('塑形/维持','维持体重，优化体型',true)+'</div>'+
+   '</section>'+(targetChoice==='manual'?manualFields():'<section class="m39-target-card"><h2><i>2</i>选择具体方案</h2><div class="m39-plan-list">'+Object.keys(P.plans).map(planOption).join('')+'</div>'+
+   '</section><section class="m39-target-card"><h2><i>3</i>目标体重和达成日期</h2><div class="m39-target-fields"><label><span>目标体重</span><div><input data-p39="targetWeight" type="number" min="25" max="'+(weight?weight-.1:200)+'" step="0.1" value="'+e(customDraft.targetWeight||'')+'"><em>kg</em></div></label><label><span>目标达成日期</span><input data-p39="targetDate" type="date" min="'+addDays(1)+'" value="'+e(customDraft.targetDate||'')+'"></label></div>'+
+   '</section><section class="m39-target-card"><h2><i>4</i>食物忌口</h2><p class="m39-field-note">可多选；选择具体忌口会自动取消“无”。</p><div class="m39-taboos">'+tabooHTML()+'</div><label class="m39-custom-taboo"><span>其他忌口</span><input data-p39="tabooText" maxlength="120" value="'+e(customDraft.tabooText||'')+'" placeholder="如：不吃羊肉、少油"></label>'+
+   '</section>')+'</div><footer class="m39-sticky-actions"><button class="m39-outline" data-act="p39-target-back">返回</button><button class="m39-confirm" data-act="p39-generate">'+(plan()?'修改并生成方案':'确认并生成方案')+'</button></footer></div>';
  }};
  document.addEventListener('input',event=>{const key=event.target.dataset.p39;if(!key||state.route!=='planTarget39'||!customDraft)return;customDraft[key]=event.target.value;r3SaveDraft();});
  document.addEventListener('change',event=>{const key=event.target.dataset.p39;if(!key||state.route!=='planTarget39'||!customDraft)return;customDraft[key]=event.target.value;r3SaveDraft();});
- r3Act('p39-goal',node=>{if(node.dataset.locked)return;customDraft.goal=node.dataset.goal;render();});
- r3Act('p39-plan',node=>{customDraft.planKey=node.dataset.plan;render();});
+ r3Act('p39-goal',node=>{if(node.dataset.locked)return;targetChoice=node.dataset.goal==='自定义'?'manual':'customized';renderTarget();});
+ r3Act('p39-plan',node=>{customDraft.planKey=node.dataset.plan;renderTarget();});
  r3Act('p39-taboo',node=>{
   const tag=node.dataset.tag,selected=new Set(customDraft.taboos||['无']);
   if(tag==='无')customDraft.taboos=['无'];
   else{selected.delete('无');selected.has(tag)?selected.delete(tag):selected.add(tag);customDraft.taboos=selected.size?[...selected]:['无'];}
-  render();
+  renderTarget();
  });
- r3Act('p39-target-back',()=>{manualFlow=false;go('menu',{replace:true,tab:'menu'});});
+ r3Act('p39-target-back',backFromTarget);
 
- function targetPage(){
-  const target=r3UI.r25?.targetDraft||window.R25Nutrition.getTarget(user()),mode=r3UI.r25?.targetMode||'percent';
-  const row=(key,label)=>'<div class="r25-target-row"><span>'+label+'</span>'+(mode==='percent'?'<label><input data-r25-target="pct-'+key+'" type="number" min="0" max="100" step="0.1" value="'+target.percentages[key]+'"><em>%</em></label><small>'+v15Num(target.grams[key],1)+' 克</small>':'<label><input data-r25-target="gram-'+key+'" type="number" min="0" max="1500" step="0.1" value="'+target.grams[key]+'"><em>克</em></label><small>'+v15Num(target.percentages[key],1)+'%</small>')+'</div>';
-  return '<div class="v15-page r25-target-page m39-manual-target"><header class="m39-flow-head"><small>CUSTOM TARGET</small><h1>自定义营养数值</h1><p>填写每日热量和三大营养素，系统将据此生成午餐晚餐方案。</p></header><section class="card r25-target-form"><div class="r25-mode-tabs"><button class="'+(mode==='percent'?'on':'')+'" data-act="r25-target-mode" data-mode="percent">按比例</button><button class="'+(mode==='grams'?'on':'')+'" data-act="r25-target-mode" data-mode="grams">按克重</button></div><label class="r25-kcal-input"><span>每日热量</span><input data-r25-target="kcal" type="number" min="500" max="6000" value="'+target.kcal+'"><em>kcal</em></label><div class="r25-target-list">'+['carb','protein','fat'].map((key,i)=>row(key,['碳水','蛋白质','脂肪'][i])).join('')+'</div><p class="r25-total-meter '+(Math.abs(Object.values(target.percentages).reduce((a,b)=>a+b,0)-100)<.2?'ok':'warn')+'">比例合计 '+v15Num(Object.values(target.percentages).reduce((a,b)=>a+b,0),1)+'%</p><div class="r25-target-actions"><button class="v15-btn ghost" data-act="r25-target-reset">恢复推荐值</button><button class="v15-btn" data-act="p39-manual-save">确认并生成方案</button></div></section></div>';
- }
- const originalTargetRender=SCREENS.nutritionTarget.render;
- SCREENS.nutritionTarget.render=function(){return manualFlow?targetPage():originalTargetRender.apply(this,arguments)};
- function openManual(){
-  manualFlow=true;
-  const current=plan();
-  r3UI.r25=r3UI.r25||{};
-  if(current?.mode==='manual'&&current.target)r3UI.r25.targetDraft=JSON.parse(JSON.stringify(current.target));
-  else if(!r3UI.r25.targetDraft)r3UI.r25.targetDraft=window.R25Nutrition.getTarget(user());
-  r3UI.r25.targetMode='percent';r3SaveDraft();closeAllLayers();go('nutritionTarget',{replace:true});
- }
- const originalTargetSave=ACTIONS['r25-target-save'];
- document.addEventListener('input',event=>{
-  if(!manualFlow||state.route!=='nutritionTarget'||!event.target.matches('[data-r25-target]'))return;
-  const current=r3UI.r25?.targetDraft||window.R25Nutrition.getTarget(user()),kind=event.target.dataset.r25Target;
-  if(kind==='kcal')r3UI.r25.targetDraft=window.R25Nutrition.targetFromPercent(Number(event.target.value),current.percentages);
-  else if(kind.startsWith('pct-'))r3UI.r25.targetDraft=window.R25Nutrition.spreadPercentage(current,kind.slice(4),event.target.value);
-  else if(kind.startsWith('gram-'))r3UI.r25.targetDraft=window.R25Nutrition.targetFromGrams({...current.grams,[kind.slice(5)]:event.target.value});
-  r3SaveDraft();
- });
- ACTIONS['r25-target-save']=async()=>{
-  if(!manualFlow)return originalTargetSave();
-  const target=r3UI.r25?.targetDraft||window.R25Nutrition.getTarget(user());
-  return generatePlan({mode:'manual',target},()=>render());
- };
- r3Act('p39-manual-save',()=>{const target=r3UI.r25?.targetDraft||window.R25Nutrition.getTarget(user());return generatePlan({mode:'manual',target},()=>render());});
-
- function manualInputFromDraft(){
-  const input=JSON.parse(JSON.stringify(customDraft||{}));
-  input.mode='customized';
-  return input;
- }
  function safetySheet(result,retry){
   safetyPending={result,retry};
   const c=result.calculation;
@@ -166,61 +170,58 @@
   try{preview=P.preview(r3.state,user(),input);}catch(error){toast('请检查填写内容',error.message,'error');return;}
   if(!preview.calculation.safe){safetySheet(preview,retry);return;}
   saving=true;
-  try{await r3.cmd('PLAN_GENERATE39',{input},'plan39-'+Date.now());manualFlow=false;customDraft=null;reportId='current';closeAllLayers();go('menu',{replace:true,root:true,tab:'menu'});toast('餐食方案已生成');}
+  try{await r3.cmd('PLAN_GENERATE39',{input},'plan39-'+Date.now());customDraft=manualDraft=null;reportId='current';closeAllLayers();go('planResult39',{replace:true,tab:'menu'});toast('餐食方案已生成');}
   catch(error){if(error.message==='SAFE_PLAN_REQUIRED')safetySheet(preview,retry);else throw error;}
   finally{saving=false;}
  }
- r3Act('p39-generate',()=>generatePlan(manualInputFromDraft(),()=>go('planTarget39',{replace:true})));
+ r3Act('p39-generate',()=>{
+  if(targetChoice==='manual'){
+   const invalid=document.querySelector('[data-p39-nutrition]:invalid');
+   if(invalid){invalid.focus();invalid.reportValidity();return;}
+  }
+  return generatePlan(targetChoice==='manual'?{mode:'manual',target:manualDraft}:customDraft,renderTarget);
+ });
  r3Act('p39-safe-edit',()=>{const retry=safetyPending?.retry;safetyPending=null;closeLayer();retry?.();});
- r3Act('p39-safe-base',async()=>{saving=true;try{await r3.cmd('PLAN_MODE_SAVE',{mode:'basic'});manualFlow=false;safetyPending=null;closeLayer();go('menu',{replace:true,root:true,tab:'menu'});toast('已切换为基础版');}finally{saving=false;}});
+ r3Act('p39-safe-base',async()=>{saving=true;try{await r3.cmd('PLAN_MODE_SAVE',{mode:'basic'});customDraft=manualDraft=null;safetyPending=null;closeLayer();go('menu',{replace:true,root:true,tab:'menu'});toast('已切换为基础版');}finally{saving=false;}});
 
  function foodRows(meal){
   return '<div class="m39-meal-foods">'+meal.items.map(item=>'<div>'+(item.image?'<img src="'+e(window.__offlineAsset(item.image))+'" alt="">':'<span class="m39-food-placeholder">'+e(({staple:'主',protein:'蛋',vegetable:'蔬'})[item.group]||'食')+'</span>')+'<span><b>'+e(item.name)+'</b><small>'+N(item.grams)+'g</small></span><em>'+N(item.kcal)+' kcal</em></div>').join('')+'</div>';
  }
  function mealCards(current){
-  return '<div class="m39-meal-list">'+current.meals.map(meal=>'<article class="m39-meal-card"><header><div><small>'+mealTitle(meal.meal)+'</small><h3>'+N(meal.total.kcal)+' <em>kcal</em></h3></div><span>目标 '+meal.targetKcal+' kcal</span></header>'+foodRows(meal)+'</article>').join('')+'</div>';
+  return '<div class="m39-meal-list">'+current.meals.map(meal=>{
+   const illustrated=meal.items.find(item=>item.image);
+   const thumbnail=illustrated?'<img src="'+e(window.__offlineAsset(illustrated.image))+'" alt="">':'<span class="m39-food-placeholder" aria-hidden="true">'+I('meal')+'</span>';
+   return '<details class="m39-meal-card"><summary>'+thumbnail+'<span class="m39-meal-title"><b>'+e(meal.title||mealTitle(meal.meal))+'</b><small>'+meal.items.map(item=>e(item.name)).join(' ｜ ')+'</small></span><strong>'+N(meal.total.kcal)+' <small>kcal</small></strong><i aria-hidden="true">›</i></summary>'+foodRows(meal)+'</details>';
+  }).join('')+'</div>';
  }
  function macroRows(current){
   return [['热量','kcal','kcal'],['蛋白质','protein','g'],['碳水','carb','g'],['脂肪','fat','g']].map(([label,key,unit])=>{const target=key==='kcal'?current.target.kcal:current.target.grams[key],actual=current.totals[key]||0,pct=target?Math.round(actual/target*100):0;return '<div class="m39-macro-row"><span>'+label+'</span><b>'+N(actual)+' / '+N(target)+' '+unit+'</b><strong>'+pct+'%</strong><i><em style="width:'+Math.min(100,pct)+'%"></em></i></div>';}).join('');
  }
- function planResultHTML(current,standalone=true){
-  if(!current)return '';
-  const profile=user()?.profile||{},input=current.input||{},calc=current.calculation||{};
-  return '<div class="m39-result-page'+(standalone?'':' m39-result-embedded')+'"><header class="m39-result-head"><div><small>TODAY PLAN · '+e(current.date)+'</small><h1>今日餐食方案</h1><p>'+e(user()?.profile?.gender||'')+' · '+N(profile.height)+'cm · '+N(profile.weight)+'kg · '+(profile.age||'—')+'岁</p></div><button data-act="p39-edit">修改方案</button></header>'+
-   '<section class="m39-summary-card"><div class="m39-goal-chip">目标 · '+e(current.goal)+'</div><h2>今日目标</h2><div class="m39-macro-grid">'+['kcal','protein','carb','fat'].map(key=>'<div><small>'+({kcal:'热量',protein:'蛋白质',carb:'碳水',fat:'脂肪'})[key]+'</small><b>'+N(key==='kcal'?current.target.kcal:current.target.grams[key])+'</b><em>'+(key==='kcal'?'kcal':'g')+'</em></div>').join('')+'</div><div class="m39-activities"><span>活动安排</span><b>'+e(activityText(profile.activity))+'</b></div>'+(input.mode==='customized'?'<div class="m39-target-progress">目标体重 <b>'+N(input.targetWeight)+'kg</b> · 目标日期 <b>'+e(input.targetDate)+'</b></div>':'')+'</section>'+
-   '<section class="m39-plan-section"><header><h2>今日午餐与晚餐</h2><span>合计 '+N(current.totals.kcal)+' kcal</span></header>'+mealCards(current)+'</section>'+
-   '<section class="m39-progress-card"><header><h2>今日营养情况</h2><span class="'+(Math.abs((current.totals.kcal-current.target.kcal)/(current.target.kcal||1))>.1?'warn':'')+'">'+(Math.abs((current.totals.kcal-current.target.kcal)/(current.target.kcal||1))>.1?'与目标有偏差':'接近目标')+'</span></header>'+macroRows(current)+'</section>'+
-   '<p class="m39-plan-note">餐食克重按目标热量自动换算；如与实际执行不同，可在每天的饮食记录中调整。</p><div class="m39-result-actions"><button class="m39-primary" data-act="p39-start">开始今日执行</button><button class="m39-outline" data-act="p39-full-report">查看完整报告</button><button class="m39-text-action" data-act="p39-history">历史方案 ›</button></div></div>';
+ function planResultHTML(current){
+  const input=current.input||{},targetDate=input.targetDate;
+  const dayMs=86400000;
+  const remaining=targetDate?Math.max(0,Math.round((Date.parse(targetDate)-Date.parse(r3Date()))/dayMs)):null;
+  const metrics=[['热量','kcal','kcal'],['蛋白质','protein','g'],['碳水','carb','g'],['脂肪','fat','g']];
+  const deviates=metrics.some(([,key])=>{
+   const target=key==='kcal'?current.target.kcal:current.target.grams[key];
+   return target>0&&Math.abs(current.totals[key]/target-1)>.1;
+  });
+  const stage=current.planKey&&P.plans[current.planKey]?.label||current.goal+'方案';
+  return '<div class="m39-result-page"><header class="m39-result-head"><div><small>当前阶段</small><h1>'+e(stage)+'</h1><p>'+e(typeTitle(current.mode)+' · '+current.goal)+'</p></div><button data-act="p39-edit">调整方案 ›</button>'+(Number.isFinite(remaining)?'<div class="m39-result-days"><b>'+remaining+'</b><small>剩余天数</small></div>':'')+'</header>'+
+   '<section class="m39-plan-section"><header><h2>今日餐食建议</h2><span>已搭配 '+current.meals.length+' 餐</span></header>'+mealCards(current)+'</section>'+
+   '<section class="m39-progress-card"><header><h2>今日营养情况</h2></header><div class="m39-result-metrics">'+macroRows(current)+'</div><p class="m39-plan-note">'+(deviates?'部分餐单营养值与目标有偏差，可调整方案后重新生成。':'进度按午餐和晚餐的合计营养值计算。')+'</p></section>'+
+   '<div class="m39-result-actions"><button class="m39-primary" data-act="p39-start">开始执行</button><button class="m39-outline" data-act="p39-full-report">查看完整报告</button><button class="m39-text-action" data-act="p39-history">历史方案 ›</button></div></div>';
  }
- SCREENS.planResult39={title:'今日餐食方案',noTab:true,navStyle:{bg:'#eff7f5',ink:'#17473b'},render(){
-  const current=plan();if(!current)return '<div class="m39-page"><div class="m39-empty-plan"><h2>还没有进阶方案</h2><p>完成减脂目标或自定义营养值后即可生成午餐晚餐方案。</p><button class="m39-confirm" data-act="r3-plan-create">开始设置</button></div></div>';
-  return planResultHTML(current,true);
+ SCREENS.planResult39={title:'今日餐食方案',noTab:true,navStyle:{bg:'#f4f8ef',ink:'#162117'},render(){
+  const current=plan();if(!current)return '<div class="m39-page"><div class="m39-empty-plan"><h2>还没有进阶方案</h2><p>完成减脂目标或自定义营养值后即可生成午餐晚餐方案。</p><button class="m39-confirm" data-act="m39-target-open">开始设置</button></div></div>';
+  return planResultHTML(current);
  }};
- function editPlan(){
-  const current=plan(),selected=P.read(user());
-  if(!current){
-   if(selected.type==='manual'){openManual();return;}
-   if(selected.type==='customized'){openCustomTarget();return;}
-   advancedModeSheet();return;
-  }
-  if(current.mode==='manual'){openManual();return;}
-  customDraft=JSON.parse(JSON.stringify(current.input));go('planTarget39',{replace:true});
- }
- r3Act('p39-edit',editPlan);
- r3Act('p39-edit-from-food',editPlan);
+ r3Act('p39-edit',()=>openTarget());
  r3Act('p39-start',()=>startExecution());
 
  function startExecution(){
-  const current=plan(),lunch=current?.meals?.find(meal=>meal.meal==='lunch');if(!current||!lunch)return toast('当前没有可执行方案');
-  const today=r3Date(),batch=window.R38DietUI?.batch();
-  if(batch){
-   const keep=batch.rows.filter(row=>!(row.date===today&&row.meal==='午餐'));
-   const rows=lunch.items.map(item=>({custom:true,customId:'PLAN39-'+current.id+'-'+item.foodId,name:item.name,quantity:item.grams,unit:'克',grams:item.grams,kcal:item.kcal,carb:item.carb,protein:item.protein,fat:item.fat,date:today,meal:'午餐',plan39Id:current.id}));
-   batch.rows=[...keep,...rows];batch.expanded=true;batch.token='diet38-'+Date.now();
-  }
-  r3UI.r25=r3UI.r25||{};r3UI.r25.flow={...r3UI.r25.flow,meal:'午餐',date:today,editId:null,added:0,searchScroll:0};
-  V15().dietDate=today;V15().dietDraft={meal:'午餐'};r3SaveDraft();go('dietSearch',{tab:'menu'});
-  toast('已将午餐推荐加入待选');
+  if(!plan())return toast('当前没有可执行方案');
+  go('menu',{root:true,tab:'menu'});
  }
 
  function reportForCurrent(){
@@ -237,11 +238,12 @@
    '<section class="m39-report-effect"><h2>预期效果</h2><div><span><b>'+Math.round(calc.actualDeficit||0)+'</b> kcal<small>每日缺口</small></span><span><b>'+N((calc.actualDeficit||0)*7/7700*2)+'</b> 斤<small>7天约减脂</small></span><span><b>'+N((calc.actualDeficit||0)*30/7700*2)+'</b> 斤<small>30天约减脂</small></span></div>'+(input.mode==='customized'?'<p>按当前节奏预计于 '+e(calc.estimatedDate)+' 接近目标体重。</p>':'')+'</section>'+
    '<footer><b>渡鸦管家 · 轻食计划</b><p>预期效果按当前方案估算，实际受训练、睡眠及执行情况影响。数据仅供一般健康饮食和体型管理参考，不替代医生、营养师或专业诊疗建议。</p></footer></article>'+(readonly?'':'');
  }
- SCREENS.planReport39={title:'完整报告',noTab:true,navStyle:{bg:'#edf6f5',ink:'#17473b'},render(){
+ SCREENS.planReport39={title:'完整报告',noTab:true,navStyle:{bg:'#f4f8ef',ink:'#162117'},render(){
   const snapshot=reportForCurrent();
   return '<div class="m39-report-page">'+reportHTML(snapshot)+'<div class="m39-report-actions"><button class="m39-primary" data-act="p39-report-download">保存到相册</button><button class="m39-outline" data-act="p39-report-back">返回择食页</button><button class="m39-text-action" data-act="p39-report-disclaimer">查看数据说明与免责声明</button></div></div>';
  }};
- r3Act('p39-full-report',()=>{reportId='current';go('planReport39');});
+ r3Act('p39-view-plan',()=>go('planResult39'));
+ r3Act('p39-full-report',()=>{reportId='current';reportOrigin=state.route==='track'?'track':'planResult39';go('planReport39',{replace:true});});
  r3Act('p39-report-back',()=>{reportId='current';go('menu',{replace:true,root:true,tab:'menu'});});
  r3Act('p39-report-disclaimer',()=>sheet({title:'数据说明与免责声明',body:'<div class="m39-disclaimer"><p>方案依据你当前填写的身高、体重、年龄、活动水平和目标，结合后台餐盘配置自动计算。</p><p>营养值按食材每100克基准及实际克重换算，可能因品牌、生熟状态和烹饪用油产生差异。</p><p>本方案仅供一般健康饮食和体重管理参考，不替代医生、营养师或专业诊疗建议。如处于孕期、哺乳期、慢性病治疗期或存在进食障碍，请先咨询专业人员。</p></div>',dismissible:true}));
 
@@ -281,34 +283,37 @@
   return '<div class="m39-history-page"><header class="m39-flow-head"><small>PLAN HISTORY</small><h1>历史方案</h1><p>每次生成的报告都会保留为只读快照。</p></header>'+(history.length?'<div class="m39-history-list">'+history.map(item=>'<button data-act="p39-history-open" data-id="'+e(item.id)+'"><span><b>'+e(item.date+' · '+item.goal)+'</b><small>'+e(typeTitle(item.mode))+' · '+N(item.target.kcal)+' kcal</small></span><em>'+e(item.generatedAt?new Date(item.generatedAt).toLocaleString('zh-CN'):'')+' ›</em></button>').join('')+'</div>':'<div class="m39-empty-plan"><h2>暂无历史方案</h2><p>生成第一份方案后会显示在这里。</p></div>')+'</div>';
  }};
  r3Act('p39-history',()=>go('planHistory39'));
- r3Act('p39-history-open',node=>{reportId=node.dataset.id;go('planReport39');});
+ r3Act('p39-history-open',node=>{reportId=node.dataset.id;reportOrigin='planHistory39';go('planReport39',{replace:true});});
 
- function advancedFoodBar(selected){
-  if(!selected.type)return '<section class="m39-food-planbar"><div><small>进阶模式</small><b>请选择进阶模式</b></div><button data-act="p39-mode-open">选择进阶模式</button></section>';
-  if(!selected.current)return '<section class="m39-food-planbar"><div><small>进阶模式</small><b>'+typeTitle(selected.type)+' · 待生成方案</b></div><button data-act="p39-edit-from-food">继续设置</button></section>';
-  return '<section class="m39-food-planbar"><div><small>当前进阶方案</small><b>'+typeTitle(selected.type)+' · '+e(selected.current.goal)+' · '+N(selected.current.target.kcal)+' kcal</b></div><div class="m39-food-planbar-actions"><button data-act="p39-edit-from-food">修改方案</button><button data-act="p39-full-report">查看报告</button></div></section>';
- }
- SCREENS.menu.render=function(){
-  const selected=P.read(user()),html=baseMenu.apply(this,arguments);
-  if(selected.mode==='basic')return html;
-  const box=document.createElement('div');box.innerHTML=html;const page=box.querySelector('.rp39-page');
-  if(page)page.insertAdjacentHTML('afterbegin',advancedFoodBar(selected));
+ const baseTrack=SCREENS.track.render;
+ SCREENS.track.render=function(){
+  const box=document.createElement('div');box.innerHTML=baseTrack.apply(this,arguments);
+  const card=box.querySelector('.track-goal'),selected=P.read(user());
+  if(selected.mode==='basic'){card?.remove();return box.innerHTML;}
+  if(!card)return box.innerHTML;
+  const heading=card.querySelector('.goal-heading');
+  const current=selected.current;
+  if(heading){
+   heading.outerHTML=current?'<div class="goal-heading m39-track-title">'+e(current.goal)+'</div>':'<div class="goal-heading m39-track-title">待设置目标</div>';
+   card.querySelector('.m39-track-title').insertAdjacentHTML('afterend',current
+    ?'<div class="m39-track-plan"><p>当前进阶方案 · '+e(typeTitle(current.mode))+' · '+N(current.target.kcal)+' kcal</p><div><button data-act="p39-edit">修改方案</button><button class="primary" data-act="p39-full-report">查看报告</button></div></div>'
+    :'<div class="m39-track-plan"><div><button class="primary" data-act="m39-target-open">设置目标</button></div></div>');
+  }
   return box.innerHTML;
  };
  const nav=navMarkup;navMarkup=function(){const box=document.createElement('div');box.innerHTML=nav();const chip=box.querySelector('.nav-goal');if(chip&&user()){const selected=P.read(user());chip.innerHTML=e(modeTitle(selected.mode))+'⌄';chip.setAttribute('aria-label','切换基础版或进阶版');}return box.innerHTML;};
 
  r3Act('r3-setup-submit',async()=>{if(saving)return;saving=true;try{await r3.cmd('PROFILE_COMPLETE',r3UI.setup);r3UI.setup=null;r3SaveDraft();openMode(true);}finally{saving=false;}});
  const loginMounted=SCREENS.login.mounted;
- SCREENS.login.mounted=function(){loginMounted.call(this);$('#login-wechat').onclick=r3Safe(async()=>{if(!$('#login-tick').classList.contains('on'))return toast('请先阅读并同意协议');await r3.ready;r3Apply();if(!r3Me().onboarded)go('onboarding',{root:true,tab:'home'});else if(P.read(r3Me()).pending||!P.read(r3Me()).current&&P.read(r3Me()).mode==='advanced')openMode(true);else go('home',{root:true,tab:'home'});});};
+ SCREENS.login.mounted=function(){loginMounted.call(this);$('#login-wechat').onclick=r3Safe(async()=>{if(!$('#login-tick').classList.contains('on'))return toast('请先阅读并同意协议');await r3.ready;r3Apply();if(!r3Me().onboarded)go('onboarding',{root:true,tab:'home'});else if(P.read(r3Me()).pending)openMode(true);else go('home',{root:true,tab:'home'});});};
  const previousBack=ACTIONS.back;
  ACTIONS.back=node=>{
-  if(manualFlow&&state.route==='nutritionTarget'){manualFlow=false;openMode(false);return;}
-  if(state.route==='planTarget39'){go('menu',{replace:true,tab:'menu'});return;}
+  if(state.route==='planTarget39'){backFromTarget();return;}
   if(state.route==='planMode39'){if(modeDraft?.onboarding)return;go('menu',{replace:true,tab:'menu'});return;}
-  if(state.route==='planReport39'){reportId='current';go('menu',{replace:true,root:true,tab:'menu'});return;}
+  if(state.route==='planReport39'){reportId='current';go(reportOrigin,{replace:true,tab:reportOrigin==='track'?'track':'menu'});return;}
   if(state.route==='planHistory39'){go('menu',{replace:true,root:true,tab:'menu'});return;}
   if(state.route==='planResult39'){go('menu',{replace:true,root:true,tab:'menu'});return;}
   return previousBack(node);
  };
- window.R39PlanUI={open:openMode,openManual,generate:generatePlan,current:plan,reportForCurrent,get draft(){return customDraft;},get manualFlow(){return manualFlow;},get manualTarget(){return r3UI.r25?.targetDraft||null;}};
+ window.R39PlanUI={open:openMode,openManual:()=>openTarget('manual'),generate:generatePlan,current:plan,reportForCurrent,get draft(){return customDraft;},get manualFlow(){return state.route==='planTarget39'&&targetChoice==='manual';},get manualTarget(){return manualDraft;}};
 })();

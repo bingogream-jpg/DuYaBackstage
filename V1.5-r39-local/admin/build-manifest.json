@@ -2,17 +2,17 @@
   "version": "V1.5-r39",
   "role": "admin",
   "storageKey": "duya-local-r39-data",
-  "generatedAt": "2026-11-11T01:27:19.117Z",
+  "generatedAt": "2026-12-04T04:07:51.155Z",
   "artifact": {
     "file": "dist/渡鸦管家-后台.html",
-    "bytes": 40109819,
-    "sha256": "70E1D5A6C86346054819249B8A07E4899537342572AED11410B1E05888141690"
+    "bytes": 40156128,
+    "sha256": "D0B190EC894EA7D105C6DF9144516562D1A3708A51938D3285FA0048BB2E9F7B"
   },
   "sourceFiles": [
     {
       "path": "base/app.js",
-      "bytes": 654248,
-      "sha256": "F19BFE4D98394A5102B9D66107F14378CE0A79C4C17562CC30DC3FD2E8838A33"
+      "bytes": 658892,
+      "sha256": "CE20B8701529D124B86D3981962A24A4F31BEC73DA12A88118B5C944D237584B"
     },
     {
       "path": "base/assets/article-balanced-hydration.jpg",
@@ -101,8 +101,8 @@
     },
     {
       "path": "data/initial-state.json",
-      "bytes": 2801892,
-      "sha256": "8F0D945EF9A2BC9DF663089921A97BD1D561A46A054C3E94CB09B03201E1DA69"
+      "bytes": 2807609,
+      "sha256": "0A6674246F02391A65ED95045600556D2BB853B8CDB9B866753D80B5ECF8E546"
     },
     {
       "path": "data/legacy-initial-state.json",
@@ -116,8 +116,8 @@
     },
     {
       "path": "src/confirm.js",
-      "bytes": 5560,
-      "sha256": "E29A522480F74E9C4E12D51E54B8F5126B918BC4E8A6F3358A8706DBF8E66944"
+      "bytes": 5713,
+      "sha256": "55C153E321CFB3B6BDFDA80892588003C0DA5649E2B8273CCFD855BDEF858298"
     },
     {
       "path": "src/data-r21.js",
@@ -211,8 +211,8 @@
     },
     {
       "path": "src/engine-r36-review.js",
-      "bytes": 11166,
-      "sha256": "47B466B8790AC8469112149729CC8739D5C9C982A0AAC00AB461B66A0D1D109A"
+      "bytes": 11216,
+      "sha256": "98D361257ECA3E73EF28A381339DDCDE080329330E42640C93B27EF48F4564C7"
     },
     {
       "path": "src/engine-r36-units.js",
@@ -221,8 +221,8 @@
     },
     {
       "path": "src/engine-r36.js",
-      "bytes": 15974,
-      "sha256": "5818201DFCCE29F2DBF26F9DFE0DDB0A5BC2FE913F56F49BFE194D3CA7B0231E"
+      "bytes": 16548,
+      "sha256": "6AA24CAF9A1A982E218D54974A0D0794A6937B7FA887910519AE3925A565091C"
     },
     {
       "path": "src/engine-r37-comments.js",
@@ -250,19 +250,29 @@
       "sha256": "DEDC97D5ED3E31ABA5CC6B89E67AA3874A60A71D37E90BF6D2483AF388B36BDE"
     },
     {
+      "path": "src/engine-r39-food-audit.js",
+      "bytes": 7978,
+      "sha256": "EE6541C3D89B09812D638BEBE6B67745216BD758E0D6057C9C31322523A4CE79"
+    },
+    {
       "path": "src/engine-r39-mode.js",
-      "bytes": 13525,
-      "sha256": "5AD4E5876A4B4D712FF76B9DEBE70BB51514F44F08A894C1A20F1D7B257D3EE9"
+      "bytes": 15413,
+      "sha256": "CCA0532786485650A673BF1DBE61FA1855ECD792A892E66D69B5EE4094A555E0"
     },
     {
       "path": "src/engine-r39-recipes.js",
-      "bytes": 10449,
-      "sha256": "5861909D57829EDA9DFF0DF6381313DFB0A273D956F4F3B241E0479A65D4E580"
+      "bytes": 11021,
+      "sha256": "546753110624135B8D71C3798D88634D168A5112C1EE579AB4DB1DDA4D404199"
+    },
+    {
+      "path": "src/engine-r39-week-order.js",
+      "bytes": 10718,
+      "sha256": "369D68B6DBF6CD47D22F9191E7281B333C89283581B5192392AB21C2A5AD3868"
     },
     {
       "path": "src/growth-admin.js",
-      "bytes": 38619,
-      "sha256": "586BF855CDC3D87A195D06502DC6EA7F5AC7FBD9FF1026DF13779D91C571923B"
+      "bytes": 38651,
+      "sha256": "DC8309FF16DDA6545A733A58AB8B44CFB954D9A5029ED6751A16C5FCA87B4C05"
     },
     {
       "path": "src/growth-r10.js",
@@ -336,8 +346,8 @@
     },
     {
       "path": "src/growth-r26.js",
-      "bytes": 50253,
-      "sha256": "FF85C01D58154C128008BAA563D6FD33FB8290223E6B738A03B4311DF67D2935"
+      "bytes": 50701,
+      "sha256": "0BBD6AF72CD5F0C16D8A425C0A95193F4BA30FB05EE81DFBD6C1AFA6A0461BBC"
     },
     {
       "path": "src/growth-r28.js",
@@ -381,8 +391,8 @@
     },
     {
       "path": "src/growth-r36.js",
-      "bytes": 7924,
-      "sha256": "4D3BEA7AE5E89F8EAF9B01EFF94FB60779B113D74852471C39096480BAC964BA"
+      "bytes": 8071,
+      "sha256": "B65E399CD201F00BDA9DE7146E556D46342F5CBEAA8A116D080E47C2B9D714AC"
     },
     {
       "path": "src/growth-r37-comments.js",
@@ -410,9 +420,19 @@
       "sha256": "47B0332216F635612846C4145C0DF383FA566C7A67F407F5FD828DAB40269317"
     },
     {
+      "path": "src/growth-r39-food-audit.js",
+      "bytes": 5898,
+      "sha256": "C1FE0ADFAFC3D0374225FFF6750B622072CABC36743FAADDAC22D69E81D975A6"
+    },
+    {
       "path": "src/growth-r39-recipes.js",
-      "bytes": 16469,
-      "sha256": "FD313C2A64CC390B502BBDBD6CE3960678875EA038E010BCABE2DF8E3AA29434"
+      "bytes": 16585,
+      "sha256": "F68CA92221F42E709CBE57232F4C187BCC86D7890910DA52934759E0B33C69D7"
+    },
+    {
+      "path": "src/growth-r39-week-order.js",
+      "bytes": 4135,
+      "sha256": "02872AB832ABB98F14CE537220FA44D6689FFBA6EE90B12743397B92EB7A3DE0"
     },
     {
       "path": "src/growth-r7.js",
@@ -446,8 +466,8 @@
     },
     {
       "path": "src/local-client.js",
-      "bytes": 13399,
-      "sha256": "F5836F04A1B9F4B8064DD7317FFD8C3DC49521226C59E1D9DFA1CEE38E1D468C"
+      "bytes": 13470,
+      "sha256": "A295141A354C6174ED60AE70C94D067FD854546D3599CC57C7A23E9BE80FAC81"
     },
     {
       "path": "src/local.css",
@@ -615,6 +635,11 @@
       "sha256": "44A35CA5FD6E341449973072D022F0125C85C2728F5936AFDA165024C46FBAE3"
     },
     {
+      "path": "src/r39-food-audit.css",
+      "bytes": 4371,
+      "sha256": "E31F2A228A60B19506490EC221BF1134E6B6AE2EBC20876AC51CE2AB22E837BE"
+    },
+    {
       "path": "src/r39-recipes.css",
       "bytes": 4572,
       "sha256": "9DE138C8858922016C011E1C7B04F6F70CEE5495A6ADF3E5CC13AC4B4B92643C"
@@ -631,8 +656,8 @@
     },
     {
       "path": "tools/build.js",
-      "bytes": 10515,
-      "sha256": "99B9E54E2BEFC4F3A4E0F417597A214308CB5A12682098C4CFB303B5792B3A84"
+      "bytes": 10706,
+      "sha256": "506F27C7B0D05BD91B186F4F72DF9798869CAF77D09D0B69D315B446B208D36E"
     },
     {
       "path": "tools/user-codes.js",

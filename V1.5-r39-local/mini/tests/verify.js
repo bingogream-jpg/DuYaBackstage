@@ -72,7 +72,7 @@ check('目录内无完全重复文件',new Set(hashes).size===hashes.length);
   check('计划页饮食卡移除历史记录入口',await page.locator('.r29-diet .r4-history').count()===0);
   check('计划营养卡显示目标按钮',await page.locator('.x38-met-actions [data-act="r25-open-target"]').count()===1);
   const targetAlign=await page.locator('.x38-met-actions').evaluate(node=>({justify:getComputedStyle(node).justifyContent,display:getComputedStyle(node).display,margin:getComputedStyle(node.querySelector('button')).marginLeft,right:node.getBoundingClientRect().right-node.querySelector('button').getBoundingClientRect().right}));
-  check('计划营养目标按钮右对齐 '+JSON.stringify(targetAlign),targetAlign.justify==='flex-end'&&targetAlign.right<=1);
+  check('计划营养目标按钮右对齐 '+JSON.stringify(targetAlign),['flex-end','flow-end'].includes(targetAlign.justify)&&targetAlign.right<=1);
   check('计划页饮食默认折叠三项',planCardState.rows>3&&planCardState.visible===3);
   await page.locator('[data-r37c-diet-expand]').click();
   await page.waitForTimeout(220);
@@ -276,6 +276,13 @@ check('目录内无完全重复文件',new Set(hashes).size===hashes.length);
   });
   check('结算引擎拒绝多券',multiCouponGuard.includes('最多使用1张优惠券'));
   await page.evaluate(()=>window.__duya.closeLayer());
+  await page.evaluate(async()=>{
+   const key='duya-local-r39-data',raw=localStorage.getItem(key),data=window.R37Storage.decode(raw),user=data.users.find(item=>item.id===window.R3.user),rules=window.R36MealRules.effectiveRules(data);
+   user.mealCredits=(user.mealCredits||[]).filter(item=>item.id!=='R39-CHECKOUT-MEAL-FIXTURE');
+   user.mealCredits.push({id:'R39-CHECKOUT-MEAL-FIXTURE',rewardId:null,source:'r39验证赠餐',total:3,remaining:3,claimedAt:new Date().toISOString(),expiresAt:'2099-12-31',eligiblePackages:rules.eligiblePackages});
+   localStorage.setItem(key,window.R37Storage.encode(data));
+   await window.R3.refresh();
+  });
   await page.evaluate(()=>window.__duya.ACTIONS['v3-package']({dataset:{id:'trial7'}}));
   await page.waitForSelector('.v36-checkout-meal');
   const mealCountBefore=await page.evaluate(()=>window.R36Mini.checkoutMealCount());
@@ -302,6 +309,61 @@ check('目录内无完全重复文件',new Set(hashes).size===hashes.length);
   const mealCheckoutText=await page.locator('.v36-checkout-meal button').innerText();
   check('确认赠餐后结算页回显最大份数 '+JSON.stringify({expected:mealMax,actual:mealCheckoutText}),mealCheckoutText.includes('已选 '+mealMax+' 份'));
   await page.evaluate(original=>{window.__duya.closeLayer();window.__duya.state.checkout=original;},originalCheckout);
+
+  const privateAuditSeed=await page.evaluate(async()=>{
+   const date=window.R3.state.now.slice(0,10),name='r39自定义审核私有食物';
+   const beforeFoods=window.R3.state.foods.length;
+   const result=await window.R3.cmd('DIET_ADD',{date,meal:'午餐',name,grams:200,kcal:160,carb:22,protein:12,fat:4,custom:true});
+   const submission=window.R3.state.foodSubmissions.find(item=>item.id===result.sourceSubmissionId)||window.R3.state.foodSubmissions.find(item=>item.name===name);
+   window.R39FoodAuditMini.sync();
+   const privateFood=window.R39FoodAuditMini.privateFoods().find(item=>item.submissionId===submission.id);
+   const beforeSubmissions=window.R3.state.foodSubmissions.length;
+   await window.R3.cmd('DIET_ADD',{submissionId:submission.id,date,meal:'晚餐',quantity:100,unit:'克'});
+   const afterSubmissions=window.R3.state.foodSubmissions.length;
+   return {id:submission.id,name,submitter:submission.submitterName,beforeFoods,publicBefore:window.R3.state.foods.some(item=>item.name===name),privateFood,privateVisible:Boolean(privateFood),beforeSubmissions,afterSubmissions};
+  });
+  check('小程序自定义食物提交后不直接进入公共库',!privateAuditSeed.publicBefore&&privateAuditSeed.privateVisible&&privateAuditSeed.privateFood?.source===('小程序-'+privateAuditSeed.submitter));
+  check('再次选择本人自定义食物不会生成重复提交',privateAuditSeed.afterSubmissions===privateAuditSeed.beforeSubmissions);
+  await go('dietSearch');
+  await page.locator('.r27-cats button').filter({hasText:'自定义'}).click();
+  const privateCardText=await page.locator('.r27-food-card').filter({hasText:privateAuditSeed.name}).innerText();
+  check('本人自定义食物使用现有自定义分类且不显示审核状态',privateCardText.includes(privateAuditSeed.name)&&!/(待审核|已通过|已驳回)/.test(privateCardText));
+
+  const privateAuditGuards=await page.evaluate(({submissionId,name})=>{
+   const state=window.R3.state,owner=window.R3.user,categoryId=state.foodCategories.find(item=>item.name==='蔬菜').id;
+   window.R39FoodAuditMini.sync();
+   window.R3.setUser('NEW');
+   window.R39FoodAuditMini.sync();
+   const otherUserVisible=window.R39FoodAuditMini.privateFoods().some(item=>item.submissionId===submissionId);
+   window.R3.setUser(owner);
+   const submission=window.R3.state.foodSubmissions.find(item=>item.id===submissionId);
+   submission.status='已驳回';
+   window.R39FoodAuditMini.sync();
+   const rejectedOwnerVisible=Boolean(window.R39FoodAuditMini.privateFoods().find(item=>item.submissionId===submissionId));
+   const store=new window.__DUYA_LOCAL_ENGINE.Store({initial:JSON.parse(JSON.stringify(window.R3.state))});
+   const original=store.data.foodSubmissions.find(item=>item.id===submissionId);
+   original.status='待审核';
+   const approved=store.run('ADMIN_AUDIT_FOOD','admin',{id:submissionId,valid:true,categoryId,note:''});
+   const approvedFood=store.data.foods.find(item=>item.id===approved.food.id);
+   const publicVisibleToAll=store.data.foods.some(item=>item.name===name&&item.id===approved.food.id);
+   store.data.foodSubmissions.push({id:'FS39-MINI-DUP',name:name.toUpperCase(),userId:'NEW',status:'待审核',snapshot:{...original.snapshot,id:'FS39-MINI-DUP',name:name.toUpperCase()}});
+   let duplicate='';
+   try{store.run('ADMIN_AUDIT_FOOD','admin',{id:'FS39-MINI-DUP',valid:true,categoryId,note:''});}catch(error){duplicate=error.message;}
+   store.data.foodSubmissions.push({id:'FS39-MINI-REJECT',name:'r39小程序驳回食物',userId:'NEW',status:'待审核',snapshot:{...original.snapshot,id:'FS39-MINI-REJECT',name:'r39小程序驳回食物'}});
+   const rejected=store.run('ADMIN_AUDIT_FOOD','admin',{id:'FS39-MINI-REJECT',valid:false,categoryId:'',note:'营养信息需重新确认'});
+   return {otherUserVisible,rejectedOwnerVisible,approvedStatus:approved.submission.status,approvedFood,publicVisibleToAll,duplicate,rejectedStatus:rejected.status,rejectedPublic:store.data.foods.some(item=>item.name==='r39小程序驳回食物')};
+  },{submissionId:privateAuditSeed.id,name:privateAuditSeed.name});
+  check('其他用户不能在小程序中看到待审核自定义食物',!privateAuditGuards.otherUserVisible);
+  check('自定义食物被驳回后仍仅由原用户可见',privateAuditGuards.rejectedOwnerVisible);
+  check('后台审核通过后食物进入公共库并记录用户来源',privateAuditGuards.approvedStatus==='已通过'&&privateAuditGuards.publicVisibleToAll&&privateAuditGuards.approvedFood?.source===('小程序-'+privateAuditSeed.submitter));
+  check('公共库同名食物阻止重复审核',privateAuditGuards.duplicate.includes('已存在同名食物'));
+  check('小程序驳回食物不进入公共库',privateAuditGuards.rejectedStatus==='已驳回'&&!privateAuditGuards.rejectedPublic);
+  const publicSuppression=await page.evaluate(({submissionId,name})=>{
+   window.R3.state.foods.push({id:'FS39-PUBLIC-SUPPRESS',name,cat:'蔬菜',status:'启用',source:'小程序-'+window.R3.state.me.name,kcal:80,carb:11,protein:6,fat:2,units:[['克',1],['两',50],['斤',500]],defaultUnit:'克',defaultQuantity:100});
+   window.R39FoodAuditMini.sync();
+   return !window.R39FoodAuditMini.privateFoods().some(item=>item.submissionId===submissionId);
+  },{submissionId:privateAuditSeed.id,name:privateAuditSeed.name});
+  check('已通过食物不再生成重复的私有自定义记录',publicSuppression);
 
   for(const route of ['home','track','coupons','rewardRecords','checkinActivities','invite','dietSearch']){
    await go(route);

@@ -605,7 +605,9 @@
   function patchCouponForm(scope=document){
     if(C.state.page!=='coupon-form')return;
     const form=scope.querySelector('#r3-editor[data-entity="coupon"]');
-    if(!form||form.querySelector('[data-r26-stack-max]'))return;
+    if(!form)return;
+    if(!form.querySelector('[name="selfPackage39"]'))form.querySelector('.form-section')?.insertAdjacentHTML('beforeend','<label class="r3-field"><span>适用自营套餐</span><select name="selfPackage39"><option value="no">不适用</option><option value="yes" '+(ar3Editing?.selfPackage39?'selected':'')+'>适用</option></select></label>');
+    if(form.querySelector('[data-r26-stack-max]'))return;
     const status=form.querySelector('[name="status"]')?.closest('label');
     if(!status)return;
     const current=Number(ar3Editing?.stackMax||1);
@@ -686,7 +688,7 @@
   window.R3.cmd=function(type,payload={},id){
     if(type==='ADMIN_SAVE'&&payload.entity==='coupon'&&C.state?.page==='coupon-form'){
       const stackMax=Number(document.querySelector('[data-r26-stack-max]')?.value||payload.record?.stackMax||1);
-      payload={...payload,record:{...payload.record,stackMax}};
+      payload={...payload,record:{...payload.record,stackMax,selfPackage39:document.querySelector('#r3-editor [name="selfPackage39"]')?.value==='yes'}};
     }
     return cmdBase.call(this,type,payload,id);
   };
