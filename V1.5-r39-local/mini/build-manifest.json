@@ -2,11 +2,11 @@
   "version": "V1.5-r39",
   "role": "mini",
   "storageKey": "duya-local-r39-data",
-  "generatedAt": "2026-12-04T04:24:15.295Z",
+  "generatedAt": "2026-12-04T07:42:21.080Z",
   "artifact": {
     "file": "dist/渡鸦管家-小程序.html",
-    "bytes": 65563947,
-    "sha256": "85E70E9E7BE650938310704C1FB7C83560D960296D76F8C3ADF467B18238F257"
+    "bytes": 65565626,
+    "sha256": "957EC1C6CF4654DD314B316CC83B8511DBCE8BC8FABD5964B2CF6AE65AED9997"
   },
   "sourceFiles": [
     {
@@ -741,8 +741,8 @@
     },
     {
       "path": "src/engine-r39-food-audit.js",
-      "bytes": 7978,
-      "sha256": "EE6541C3D89B09812D638BEBE6B67745216BD758E0D6057C9C31322523A4CE79"
+      "bytes": 9657,
+      "sha256": "37F5651E6E7B393F4C01225299862E283CDEA6D14FA84420359960185AD7DC06"
     },
     {
       "path": "src/engine-r39-mode.js",

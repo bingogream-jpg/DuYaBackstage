@@ -8243,6 +8243,36 @@ P.run=function(type,user,p={}){if(type!=='ADMIN_REWARD_STATUS')return run.call(t
   return next;
  }
 
+ function updateSubmission(data,payload,user){
+  if(user!=='admin')throw Error('仅后台管理员可修改自定义食物');
+  const submission=(data.foodSubmissions||[]).find(item=>item.id===payload.id);
+  if(!submission)throw Error('自定义食物提交记录不存在');
+  if(submission.status!=='待审核')throw Error('已审核记录不能修改');
+  const snapshot=submission.snapshot||{},grams=Number(snapshot.grams),name=String(payload.name||'').trim();
+  if(!name)throw Error('请填写食物名称');
+  if(!(grams>0))throw Error('提交食物重量无效');
+  const duplicate=(data.foods||[]).find(food=>norm(food.name)===norm(name));
+  if(duplicate)throw Error('公共食物库已存在同名食物，请修改名称');
+  const values={};
+  for(const key of ['kcal','carb','protein','fat']){
+   const value=Number(payload.nutrition?.[key]);
+   if(payload.nutrition?.[key]===''||payload.nutrition?.[key]==null||!Number.isFinite(value)||value<0)throw Error('热量、碳水、蛋白质和脂肪必须为非负数字');
+   values[key]=Math.round(value*grams)/100;
+  }
+  const fiberValue=payload.nutrition?.fiber;
+  if(fiberValue===''||fiberValue==null)values.fiber=null;
+  else{
+   const value=Number(fiberValue);
+   if(!Number.isFinite(value)||value<0)throw Error('膳食纤维必须为非负数字');
+   values.fiber=Math.round(value*grams)/100;
+  }
+  submission.name=name;
+  submission.kcal=values.kcal;
+  submission.updatedAt=new Date(data.now??Date.now()).toISOString();
+  submission.snapshot={...snapshot,...values,name};
+  return copy(submission);
+ }
+
  function audit(data,payload,user){
   if(user!=='admin')throw Error('仅后台管理员可审核自定义食物');
   const submission=(data.foodSubmissions||[]).find(item=>item.id===payload.id);
@@ -8280,6 +8310,7 @@ P.run=function(type,user,p={}){if(type!=='ADMIN_REWARD_STATUS')return run.call(t
 
  E.Store.prototype.run=function(type,user,payload={}){
   if(type==='FOOD_AUDIT_MIGRATE39')return {migrated:migrate(this.data)};
+  if(type==='ADMIN_FOOD_SUBMISSION_UPDATE')return updateSubmission(this.data,payload,user);
   if(type==='ADMIN_AUDIT_FOOD')return audit(this.data,payload,user);
   if(type==='DIET_ADD'){
    let next={...payload};
@@ -8329,7 +8360,7 @@ P.run=function(type,user,p={}){if(type!=='ADMIN_REWARD_STATUS')return run.call(t
   return result;
  };
 
- window.R39FoodAudit={migrate,audit,per100,nutrients};
+ window.R39FoodAudit={migrate,audit,updateSubmission,per100,nutrients};
  if(typeof setTimeout==='function')setTimeout(()=>{
   if(window.R3?.ready)window.R3.ready.then(()=>window.R3.cmd('FOOD_AUDIT_MIGRATE39')).catch(()=>{});
  },0);

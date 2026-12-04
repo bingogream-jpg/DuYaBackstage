@@ -73,14 +73,46 @@ function packedInitial(){
    active:[...document.querySelectorAll('.r39-food-section-tab.active')].map(node=>node.innerText.replace(/\s+/g,' ').trim()),
    headers:[...document.querySelectorAll('[data-r39-food-view="audit"] thead th')].map(node=>node.textContent.trim()),
    rows:document.querySelectorAll('[data-r39-food-view="audit"] tbody tr').length,
-   pending:document.querySelectorAll('[data-r39-food-view="audit"] [data-action="r3-audit"][data-valid="yes"]').length
+   pending:document.querySelectorAll('[data-r39-food-view="audit"] [data-action="r3-audit"][data-valid="yes"]').length,
+   filters:[...document.querySelectorAll('.r39-food-audit-filter')].map(node=>({text:node.innerText.replace(/\s+/g,' ').trim(),active:node.classList.contains('active')})),
+   statePending:window.R3.state.foodSubmissions.filter(item=>item.status==='待审核').length
   }));
   check('自定义食物审核进入独立审核视图',auditSurface.active.length===1&&auditSurface.active[0].startsWith('自定义食物审核')&&auditSurface.rows>0);
   check('审核表格展示提交人和每100克营养',auditSurface.headers.includes('提交用户')&&auditSurface.headers.includes('每100克营养')&&auditSurface.headers.includes('公共分类')&&auditSurface.pending>0);
+  check('审核筛选默认未审核',auditSurface.filters.length===4&&auditSurface.filters.filter(item=>item.active).length===1&&auditSurface.filters.find(item=>item.active)?.text.startsWith('未审核')&&auditSurface.rows===auditSurface.statePending);
+  await page.locator('[data-action="r39-food-audit-filter"][data-filter="all"]').click();
+  await page.waitForTimeout(100);
+  check('审核筛选全部显示所有提交',await page.locator('[data-r39-food-view="audit"] tbody tr').count()===await page.evaluate(()=>window.R3.state.foodSubmissions.length));
+  await page.locator('[data-action="r39-food-audit-filter"][data-filter="approved"]').click();
+  await page.waitForTimeout(100);
+  check('已审核已通过筛选只显示通过记录',await page.locator('[data-r39-food-view="audit"] tbody tr').evaluateAll(rows=>rows.length>0&&rows.every(row=>row.cells[5]?.textContent.includes('已通过'))));
+  await page.locator('[data-action="r39-food-audit-filter"][data-filter="rejected"]').click();
+  await page.waitForTimeout(100);
+  check('已审核未通过筛选只显示驳回记录',await page.locator('[data-r39-food-view="audit"] tbody tr').evaluateAll(rows=>rows.length>0&&rows.every(row=>row.cells[5]?.textContent.includes('已驳回'))));
+  await page.locator('[data-action="r39-food-audit-filter"][data-filter="pending"]').click();
+  await page.waitForTimeout(100);
   const approvalTarget=await page.locator('[data-r39-food-view="audit"] [data-action="r3-audit"][data-valid="yes"]').first().evaluate(node=>{
    const id=node.dataset.id,submission=window.R3.state.foodSubmissions.find(item=>item.id===id),snapshot=submission.snapshot||{};
    return {id,name:submission.name,submitter:submission.submitterName,expectedKcal:window.R39FoodAudit.per100(snapshot,'kcal'),foods:window.R3.state.foods.length};
   });
+  const editedName='r39审核修改后食物-'+approvalTarget.id;
+  await page.locator('[data-action="r39-food-audit-edit"][data-id="'+approvalTarget.id+'"]').click();
+  await page.waitForSelector('#r39-food-audit-edit-form');
+  check('未审核自定义食物可打开修改表单',await page.locator('#r39-food-audit-edit-form').count()===1&&await page.locator('#r39-food-audit-edit-form [name="foodKcal"]').count()===1&&await page.locator('#r39-food-audit-edit-form [name="foodFiber"]').count()===1);
+  await page.locator('#r39-food-audit-edit-form [name="foodName"]').fill(editedName);
+  await page.locator('#r39-food-audit-edit-form [name="foodKcal"]').fill('88.8');
+  await page.locator('#r39-food-audit-edit-form [name="foodCarb"]').fill('12.3');
+  await page.locator('#r39-food-audit-edit-form [name="foodProtein"]').fill('7.6');
+  await page.locator('#r39-food-audit-edit-form [name="foodFat"]').fill('2.4');
+  await page.locator('#r39-food-audit-edit-form [name="foodFiber"]').fill('1.8');
+  await page.locator('[data-action="r39-food-audit-edit-save"]').click();
+  await page.waitForSelector('.g6-confirm');
+  await page.locator('.g6-confirm [data-g6-confirm]').click();
+  await page.waitForFunction(({id,name})=>window.R3.state.foodSubmissions.find(item=>item.id===id)?.name===name,{id:approvalTarget.id,name:editedName});
+  const editedSubmission=await page.evaluate(id=>{const item=window.R3.state.foodSubmissions.find(submission=>submission.id===id);return {name:item.name,status:item.status,kcal:window.R39FoodAudit.per100(item.snapshot,'kcal'),carb:window.R39FoodAudit.per100(item.snapshot,'carb'),protein:window.R39FoodAudit.per100(item.snapshot,'protein'),fat:window.R39FoodAudit.per100(item.snapshot,'fat'),fiber:window.R39FoodAudit.per100(item.snapshot,'fiber')};},approvalTarget.id);
+  check('审核前修改保存名称和每100克营养',editedSubmission.name===editedName&&editedSubmission.status==='待审核'&&editedSubmission.kcal===88.8&&editedSubmission.carb===12.3&&editedSubmission.protein===7.6&&editedSubmission.fat===2.4&&editedSubmission.fiber===1.8);
+  approvalTarget.name=editedName;
+  approvalTarget.expectedKcal=88.8;
   await page.locator('[data-r39-food-view="audit"] [data-action="r3-audit"][data-valid="yes"][data-id="'+approvalTarget.id+'"]').click();
   await page.waitForSelector('#r3-audit-form');
   check('审核通过表单使用明确的yes契约',await page.locator('#r3-audit-form').getAttribute('data-valid')==='yes');

@@ -3685,6 +3685,68 @@ html[data-local-role=admin] .r39-food-audit-counts b{
   color:#173f30;
   font-size:18px;
 }
+html[data-local-role=admin] .r39-food-audit-filters{
+  display:flex;
+  gap:2px;
+  margin:2px 0 16px;
+  border-bottom:1px solid #e2ebe6;
+  overflow-x:auto;
+  scrollbar-width:none;
+}
+html[data-local-role=admin] .r39-food-audit-filters::-webkit-scrollbar{
+  display:none;
+}
+html[data-local-role=admin] .r39-food-audit-filter{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  flex:none;
+  min-height:39px;
+  padding:0 15px 10px;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+  color:#6d8178;
+  font:inherit;
+  font-size:12px;
+  font-weight:650;
+  cursor:pointer;
+}
+html[data-local-role=admin] .r39-food-audit-filter::after{
+  content:"";
+  position:absolute;
+  right:13px;
+  bottom:-1px;
+  left:13px;
+  height:2px;
+  border-radius:2px;
+  background:transparent;
+}
+html[data-local-role=admin] .r39-food-audit-filter.active{
+  color:#0d3b32;
+}
+html[data-local-role=admin] .r39-food-audit-filter.active::after{
+  background:#0d3b32;
+}
+html[data-local-role=admin] .r39-food-audit-filter em{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-width:18px;
+  height:18px;
+  padding:0 5px;
+  border-radius:999px;
+  background:#f0f5f2;
+  color:#668077;
+  font-size:10px;
+  font-style:normal;
+}
+html[data-local-role=admin] .r39-food-audit-filter.active em{
+  background:#e4f1ec;
+  color:#0d3b32;
+}
 html[data-local-role=admin] .r39-food-audit-rule{
   display:flex;
   gap:10px;
@@ -3753,10 +3815,13 @@ html[data-local-role=admin] .r39-food-audit-actions{
   display:flex;
   gap:6px;
   flex-wrap:wrap;
-  min-width:162px;
+  min-width:222px;
 }
 html[data-local-role=admin] .r39-food-audit-actions .button{
   margin:0;
+}
+html[data-local-role=admin] .r39-food-audit-edit-name{
+  grid-column:1/-1;
 }
 @media(max-width:900px){
   html[data-local-role=admin] .r39-food-audit-heading{
@@ -6304,6 +6369,36 @@ P.run=function(type,user,p={}){if(type!=='ADMIN_REWARD_STATUS')return run.call(t
   return next;
  }
 
+ function updateSubmission(data,payload,user){
+  if(user!=='admin')throw Error('仅后台管理员可修改自定义食物');
+  const submission=(data.foodSubmissions||[]).find(item=>item.id===payload.id);
+  if(!submission)throw Error('自定义食物提交记录不存在');
+  if(submission.status!=='待审核')throw Error('已审核记录不能修改');
+  const snapshot=submission.snapshot||{},grams=Number(snapshot.grams),name=String(payload.name||'').trim();
+  if(!name)throw Error('请填写食物名称');
+  if(!(grams>0))throw Error('提交食物重量无效');
+  const duplicate=(data.foods||[]).find(food=>norm(food.name)===norm(name));
+  if(duplicate)throw Error('公共食物库已存在同名食物，请修改名称');
+  const values={};
+  for(const key of ['kcal','carb','protein','fat']){
+   const value=Number(payload.nutrition?.[key]);
+   if(payload.nutrition?.[key]===''||payload.nutrition?.[key]==null||!Number.isFinite(value)||value<0)throw Error('热量、碳水、蛋白质和脂肪必须为非负数字');
+   values[key]=Math.round(value*grams)/100;
+  }
+  const fiberValue=payload.nutrition?.fiber;
+  if(fiberValue===''||fiberValue==null)values.fiber=null;
+  else{
+   const value=Number(fiberValue);
+   if(!Number.isFinite(value)||value<0)throw Error('膳食纤维必须为非负数字');
+   values.fiber=Math.round(value*grams)/100;
+  }
+  submission.name=name;
+  submission.kcal=values.kcal;
+  submission.updatedAt=new Date(data.now??Date.now()).toISOString();
+  submission.snapshot={...snapshot,...values,name};
+  return copy(submission);
+ }
+
  function audit(data,payload,user){
   if(user!=='admin')throw Error('仅后台管理员可审核自定义食物');
   const submission=(data.foodSubmissions||[]).find(item=>item.id===payload.id);
@@ -6341,6 +6436,7 @@ P.run=function(type,user,p={}){if(type!=='ADMIN_REWARD_STATUS')return run.call(t
 
  E.Store.prototype.run=function(type,user,payload={}){
   if(type==='FOOD_AUDIT_MIGRATE39')return {migrated:migrate(this.data)};
+  if(type==='ADMIN_FOOD_SUBMISSION_UPDATE')return updateSubmission(this.data,payload,user);
   if(type==='ADMIN_AUDIT_FOOD')return audit(this.data,payload,user);
   if(type==='DIET_ADD'){
    let next={...payload};
@@ -6390,7 +6486,7 @@ P.run=function(type,user,p={}){if(type!=='ADMIN_REWARD_STATUS')return run.call(t
   return result;
  };
 
- window.R39FoodAudit={migrate,audit,per100,nutrients};
+ window.R39FoodAudit={migrate,audit,updateSubmission,per100,nutrients};
  if(typeof setTimeout==='function')setTimeout(()=>{
   if(window.R3?.ready)window.R3.ready.then(()=>window.R3.cmd('FOOD_AUDIT_MIGRATE39')).catch(()=>{});
  },0);
@@ -16799,7 +16895,7 @@ if(window.R36AdminReview&&!window.R36AdminReview.r38ExportNormalized){
  const esc=value=>C.ae(value);
  const per100=(snapshot,key)=>window.R39FoodAudit?.per100(snapshot,key)??'—';
  const statusOrder={'待审核':0,'已通过':1,'已驳回':2};
- const ui={view:'library'};
+ const ui={view:'library',auditFilter:'pending'};
 
  const statusTone=status=>status==='已通过'?'ok':status==='已驳回'?'danger':'pending';
  const nutrition=submission=>{
@@ -16824,17 +16920,25 @@ if(window.R36AdminReview&&!window.R36AdminReview.r38ExportNormalized){
   return '<button type="button" role="tab" aria-selected="'+(ui.view===id?'true':'false')+'" class="r39-food-section-tab '+(ui.view===id?'active':'')+'" data-action="r39-food-section" data-section="'+id+'"><span>'+esc(label)+'</span>'+(count==null?'':'<em>'+esc(count)+'</em>')+'</button>';
  }
 
+ function filterButton(id,label,count){
+  return '<button type="button" role="tab" aria-selected="'+(ui.auditFilter===id?'true':'false')+'" class="r39-food-audit-filter '+(ui.auditFilter===id?'active':'')+'" data-action="r39-food-audit-filter" data-filter="'+id+'"><span>'+esc(label)+'</span><em>'+count+'</em></button>';
+ }
+
  function auditPanel(){
   const state=S();
-  const rows=auditRows();
-  const pending=rows.filter(item=>item.status==='待审核').length;
-  const approved=rows.filter(item=>item.status==='已通过').length;
-  const rejected=rows.filter(item=>item.status==='已驳回').length;
+  const allRows=auditRows();
+  const pending=allRows.filter(item=>item.status==='待审核').length;
+  const approved=allRows.filter(item=>item.status==='已通过').length;
+  const rejected=allRows.filter(item=>item.status==='已驳回').length;
+  const rows=ui.auditFilter==='pending'?allRows.filter(item=>item.status==='待审核')
+   :ui.auditFilter==='approved'?allRows.filter(item=>item.status==='已通过')
+   :ui.auditFilter==='rejected'?allRows.filter(item=>item.status==='已驳回')
+   :allRows;
   const body=C.atable(
    ['食物名称','提交用户','提交时间','每100克营养','公共分类','状态','操作'],
    rows.map(item=>{
     const submitted=item.submittedAt||item.snapshot?.date||'';
-    const category=item.categoryName||(state.foodCategories||[]).find(category=>category.id===item.categoryId)?.name||'审核通过时选择';
+    const category=item.status==='已驳回'?'—':item.categoryName||(state.foodCategories||[]).find(category=>category.id===item.categoryId)?.name||'审核通过时选择';
     return [
      '<b>'+esc(item.name)+'</b><small class="r39-food-submit-id">提交编号 '+esc(item.id)+'</small>',
      esc(item.submitterName||state.users?.find(user=>user.id===item.userId)?.name||item.userId||'—'),
@@ -16845,7 +16949,8 @@ if(window.R36AdminReview&&!window.R36AdminReview.r38ExportNormalized){
      '<div class="r39-food-audit-actions">'+
       '<button type="button" class="button secondary small" data-action="r3-audit-detail" data-id="'+esc(item.id)+'">详情</button>'+
       (item.status==='待审核'
-       ?'<button type="button" class="button primary small" data-action="r3-audit" data-id="'+esc(item.id)+'" data-valid="yes">通过</button>'+
+       ?'<button type="button" class="button secondary small" data-action="r39-food-audit-edit" data-id="'+esc(item.id)+'">修改</button>'+
+        '<button type="button" class="button primary small" data-action="r3-audit" data-id="'+esc(item.id)+'" data-valid="yes">通过</button>'+
         '<button type="button" class="button secondary small" data-action="r3-audit" data-id="'+esc(item.id)+'">驳回</button>'
        :'')+
      '</div>'
@@ -16858,6 +16963,12 @@ if(window.R36AdminReview&&!window.R36AdminReview.r38ExportNormalized){
     '<span><small>已通过</small><b>'+approved+'</b></span>'+
     '<span><small>已驳回</small><b>'+rejected+'</b></span>'+
    '</div></div>'+
+   '<div class="r39-food-audit-filters" role="tablist" aria-label="自定义食物审核状态">'+
+    filterButton('all','全部',allRows.length)+
+    filterButton('pending','未审核',pending)+
+    filterButton('approved','已审核-已通过',approved)+
+    filterButton('rejected','已审核未通过',rejected)+
+   '</div>'+
    '<div class="r39-food-audit-rule"><b>审核规则</b><span>公共食物名称不可重复；通过时必须选择公共分类；营养值统一按每100克展示。</span></div>'+
    body+
   '</section>';
@@ -16911,6 +17022,46 @@ if(window.R36AdminReview&&!window.R36AdminReview.r38ExportNormalized){
   C.renderApp();
  });
 
+ C.ar3Action('r39-food-audit-filter',node=>{
+  ui.auditFilter=['all','pending','approved','rejected'].includes(node.dataset.filter)?node.dataset.filter:'pending';
+  C.renderApp();
+ });
+
+ C.ar3Action('r39-food-audit-edit',node=>{
+  const state=S();
+  const submission=state?.foodSubmissions?.find(item=>item.id===node.dataset.id);
+  if(!submission||submission.status!=='待审核')throw Error('只有未审核食物可以修改');
+  const snapshot=submission.snapshot||{};
+  const field=(label,name,value,type='text')=>C.af(label,name,value??'',type);
+  C.openModal({
+   title:'修改自定义食物 · '+submission.name,
+   wide:true,
+   body:'<form id="r39-food-audit-edit-form" class="r3-form-grid">'+
+    '<label class="r3-field r39-food-audit-edit-name"><span>食物名称</span><input name="foodName" value="'+esc(submission.name)+'" required></label>'+
+    field('每100克热量（kcal）','foodKcal',per100(snapshot,'kcal'),'number')+
+    field('每100克碳水（g）','foodCarb',per100(snapshot,'carb'),'number')+
+    field('每100克蛋白质（g）','foodProtein',per100(snapshot,'protein'),'number')+
+    field('每100克脂肪（g）','foodFat',per100(snapshot,'fat'),'number')+
+    field('每100克膳食纤维（g，选填）','foodFiber',per100(snapshot,'fiber'),'number')+
+   '</form><p class="r3-help">原提交份量为 '+esc(snapshot.grams||'—')+' 克。保存后会按修改后的每100克营养值更新该用户的私有自定义食物；历史饮食记录保持不变。</p>',
+   footer:'<button type="button" class="button secondary" data-action="close-modal">取消</button><button type="button" class="button primary" data-action="r39-food-audit-edit-save" data-id="'+esc(submission.id)+'">保存修改</button>'
+  });
+ });
+
+ C.ar3Action('r39-food-audit-edit-save',async node=>{
+  const form=document.querySelector('#r39-food-audit-edit-form');
+  if(!form)throw Error('修改表单不存在');
+  const value=name=>form.querySelector('[name="'+name+'"]')?.value.trim()??'';
+  await window.R3.cmd('ADMIN_FOOD_SUBMISSION_UPDATE',{
+   id:node.dataset.id,
+   name:value('foodName'),
+   nutrition:{kcal:value('foodKcal'),carb:value('foodCarb'),protein:value('foodProtein'),fat:value('foodFat'),fiber:value('foodFiber')}
+  });
+  C.closeModal();
+  C.renderApp();
+  window.__g7UI?.toast?.('修改已保存','可直接继续审核该自定义食物');
+ });
+
  const render=C.renderApp;
  C.renderApp=function(){
   const result=render.apply(this,arguments);
@@ -16928,7 +17079,7 @@ if(window.R36AdminReview&&!window.R36AdminReview.r38ExportNormalized){
   });
  }).observe(document.body,{childList:true,subtree:true});
 
- window.R39FoodAuditAdmin={enhance,auditRows};
+ window.R39FoodAuditAdmin={enhance,auditRows,get filter(){return ui.auditFilter;}};
  enhance();
 })();
 </script></body>
