@@ -2,11 +2,11 @@
   "version": "V1.5-r39",
   "role": "admin",
   "storageKey": "duya-local-r39-data",
-  "generatedAt": "2026-12-04T07:42:19.954Z",
+  "generatedAt": "2026-12-04T07:49:33.949Z",
   "artifact": {
     "file": "dist/渡鸦管家-后台.html",
-    "bytes": 40162794,
-    "sha256": "876D5C710C27E0F9C49A444C869578F3384DC735789744BA6634A1E7A41E63DA"
+    "bytes": 40165680,
+    "sha256": "1C7BCBF9597B5AAB3E40DAADD728C5D2C9250F241F938F7A8309C73D62E4D5A2"
   },
   "sourceFiles": [
     {
@@ -421,8 +421,8 @@
     },
     {
       "path": "src/growth-r39-food-audit.js",
-      "bytes": 9438,
-      "sha256": "9475E76205AADECB4B0A1FFADB99DC19DA55EA21B97C5EF874D04668C2D5D3AE"
+      "bytes": 11398,
+      "sha256": "C4D0DF4F4454BB66374AD150579F97F24D4B27B88E7E09EF7C8400B630E20979"
     },
     {
       "path": "src/growth-r39-recipes.js",
@@ -636,8 +636,8 @@
     },
     {
       "path": "src/r39-food-audit.css",
-      "bytes": 5818,
-      "sha256": "F8909BC9B8158994DB33C8D09F60FA5DBDDB908F27F0F509EE18A0C80D65EDC7"
+      "bytes": 6744,
+      "sha256": "5DB46A46C47749334204106DDDE3DBA8B203D0FD9012B6515D9E687A35C2CBBD"
     },
     {
       "path": "src/r39-recipes.css",

@@ -237,6 +237,18 @@ html[data-local-role=admin] .r39-food-audit-status.danger{
   background:#fdebea;
   color:#a54843;
 }
+html[data-local-role=admin] .r39-food-category-tag{
+  display:inline-flex;
+  align-items:center;
+  padding:4px 9px;
+  border:1px solid #dcebe4;
+  border-radius:999px;
+  background:#f1f8f5;
+  color:#275f50;
+  font-size:11px;
+  font-weight:650;
+  white-space:nowrap;
+}
 html[data-local-role=admin] .r39-food-audit-actions{
   display:flex;
   gap:6px;
@@ -249,6 +261,30 @@ html[data-local-role=admin] .r39-food-audit-actions .button{
 html[data-local-role=admin] .r39-food-audit-edit-name{
   grid-column:1/-1;
 }
+html[data-local-role=admin] .r39-food-audit-detail{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px 18px;
+}
+html[data-local-role=admin] .r39-food-audit-detail>div{
+  min-width:0;
+  padding:12px 14px;
+  border:1px solid #e3ebe7;
+  border-radius:10px;
+  background:#fafcfb;
+}
+html[data-local-role=admin] .r39-food-audit-detail span{
+  display:block;
+  margin-bottom:5px;
+  color:#8a9a93;
+  font-size:11px;
+}
+html[data-local-role=admin] .r39-food-audit-detail b{
+  color:#29483e;
+  font-size:13px;
+  line-height:1.55;
+  overflow-wrap:anywhere;
+}
 @media(max-width:900px){
   html[data-local-role=admin] .r39-food-audit-heading{
    flex-direction:column;
@@ -256,5 +292,8 @@ html[data-local-role=admin] .r39-food-audit-edit-name{
   html[data-local-role=admin] .r39-food-audit-rule{
    align-items:flex-start;
    flex-direction:column;
+  }
+  html[data-local-role=admin] .r39-food-audit-detail{
+   grid-template-columns:1fr;
   }
 }

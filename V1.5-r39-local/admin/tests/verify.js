@@ -78,8 +78,9 @@ function packedInitial(){
    statePending:window.R3.state.foodSubmissions.filter(item=>item.status==='待审核').length
   }));
   check('自定义食物审核进入独立审核视图',auditSurface.active.length===1&&auditSurface.active[0].startsWith('自定义食物审核')&&auditSurface.rows>0);
-  check('审核表格展示提交人和每100克营养',auditSurface.headers.includes('提交用户')&&auditSurface.headers.includes('每100克营养')&&auditSurface.headers.includes('公共分类')&&auditSurface.pending>0);
+  check('审核表格展示提交人、每100克营养和分类',auditSurface.headers.includes('提交用户')&&auditSurface.headers.includes('每100克营养')&&auditSurface.headers.includes('分类')&&!auditSurface.headers.includes('公共分类')&&auditSurface.pending>0);
   check('审核筛选默认未审核',auditSurface.filters.length===4&&auditSurface.filters.filter(item=>item.active).length===1&&auditSurface.filters.find(item=>item.active)?.text.startsWith('未审核')&&auditSurface.rows===auditSurface.statePending);
+  check('未审核记录分类列为短横线',await page.locator('[data-r39-food-view="audit"] tbody tr td:nth-child(5)').evaluateAll(cells=>cells.length>0&&cells.every(cell=>cell.textContent.trim()==='-')));
   await page.locator('[data-action="r39-food-audit-filter"][data-filter="all"]').click();
   await page.waitForTimeout(100);
   check('审核筛选全部显示所有提交',await page.locator('[data-r39-food-view="audit"] tbody tr').count()===await page.evaluate(()=>window.R3.state.foodSubmissions.length));
@@ -89,6 +90,12 @@ function packedInitial(){
   await page.locator('[data-action="r39-food-audit-filter"][data-filter="rejected"]').click();
   await page.waitForTimeout(100);
   check('已审核未通过筛选只显示驳回记录',await page.locator('[data-r39-food-view="audit"] tbody tr').evaluateAll(rows=>rows.length>0&&rows.every(row=>row.cells[5]?.textContent.includes('已驳回'))));
+  check('未通过记录分类列为短横线',await page.locator('[data-r39-food-view="audit"] tbody tr td:nth-child(5)').evaluateAll(cells=>cells.length>0&&cells.every(cell=>cell.textContent.trim()==='-')));
+  await page.locator('[data-r39-food-view="audit"] [data-action="r3-audit-detail"]').first().click();
+  await page.waitForSelector('[data-r39-audit-detail]');
+  const rejectedDetail=await page.locator('[data-r39-audit-detail]').innerText();
+  check('未通过详情显示审核人和审核时间',rejectedDetail.includes('审核人')&&rejectedDetail.includes('审核时间'));
+  await page.locator('#modal-root button.button.primary[data-action="close-modal"]').click();
   await page.locator('[data-action="r39-food-audit-filter"][data-filter="pending"]').click();
   await page.waitForTimeout(100);
   const approvalTarget=await page.locator('[data-r39-food-view="audit"] [data-action="r3-audit"][data-valid="yes"]').first().evaluate(node=>{
@@ -128,6 +135,15 @@ function packedInitial(){
   check('审核通过后新增一条公共食物',approvedFood.status==='已通过'&&approvedFood.foodCount===approvedFood.beforeFoods+1&&approvedFood.food?.name===approvedFood.name);
   check('审核通过使用后台选择的公共分类',approvedFood.categoryName==='蔬菜'&&approvedFood.food?.cat==='蔬菜');
   check('审核通过按每100克保存并写入用户来源',approvedFood.food?.kcal===approvedFood.expectedKcal&&approvedFood.food?.source===approvedFood.sourceExpected&&approvedFood.reviewedBy==='admin');
+  await page.locator('[data-action="r39-food-audit-filter"][data-filter="approved"]').click();
+  await page.waitForTimeout(100);
+  const approvedAuditRow=page.locator('[data-r39-food-view="audit"] tbody tr').filter({hasText:approvalTarget.name});
+  check('已通过记录分类以标签显示',await approvedAuditRow.locator('.r39-food-category-tag').count()===1&&await approvedAuditRow.locator('.r39-food-category-tag').innerText()==='蔬菜');
+  await approvedAuditRow.locator('[data-action="r3-audit-detail"]').click();
+  await page.waitForSelector('[data-r39-audit-detail]');
+  const approvedDetail=await page.locator('[data-r39-audit-detail]').innerText();
+  check('已通过详情显示审核人和审核时间',approvedDetail.includes('审核人')&&approvedDetail.includes('admin')&&approvedDetail.includes('审核时间'));
+  await page.locator('#modal-root button.button.primary[data-action="close-modal"]').click();
   const auditGuards=await page.evaluate(async({approvedId,categoryId,snapshot,duplicateName})=>{
    const state=window.R3.state;
    const store=new window.__DUYA_LOCAL_ENGINE.Store({initial:state});

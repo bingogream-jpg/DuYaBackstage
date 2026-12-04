@@ -36,6 +36,14 @@
   return '<button type="button" role="tab" aria-selected="'+(ui.auditFilter===id?'true':'false')+'" class="r39-food-audit-filter '+(ui.auditFilter===id?'active':'')+'" data-action="r39-food-audit-filter" data-filter="'+id+'"><span>'+esc(label)+'</span><em>'+count+'</em></button>';
  }
 
+ function categoryName(state,submission){
+  if(submission.status!=='已通过')return '';
+  return submission.categoryName
+   ||(state.foodCategories||[]).find(category=>category.id===submission.categoryId)?.name
+   ||(state.foods||[]).find(food=>food.id===submission.foodId)?.cat
+   ||'';
+ }
+
  function auditPanel(){
   const state=S();
   const allRows=auditRows();
@@ -47,16 +55,16 @@
    :ui.auditFilter==='rejected'?allRows.filter(item=>item.status==='已驳回')
    :allRows;
   const body=C.atable(
-   ['食物名称','提交用户','提交时间','每100克营养','公共分类','状态','操作'],
+   ['食物名称','提交用户','提交时间','每100克营养','分类','状态','操作'],
    rows.map(item=>{
     const submitted=item.submittedAt||item.snapshot?.date||'';
-    const category=item.status==='已驳回'?'—':item.categoryName||(state.foodCategories||[]).find(category=>category.id===item.categoryId)?.name||'审核通过时选择';
+    const category=categoryName(state,item);
     return [
      '<b>'+esc(item.name)+'</b><small class="r39-food-submit-id">提交编号 '+esc(item.id)+'</small>',
      esc(item.submitterName||state.users?.find(user=>user.id===item.userId)?.name||item.userId||'—'),
      esc(submitted?C.dateTime(submitted):'—'),
      '<div class="r39-food-audit-nutrition">'+nutrition(item)+'</div>',
-     esc(category),
+     item.status==='已通过'&&category?'<span class="r39-food-category-tag">'+esc(category)+'</span>':'-',
      '<span class="r39-food-audit-status '+statusTone(item.status)+'">'+esc(item.status)+'</span>',
      '<div class="r39-food-audit-actions">'+
       '<button type="button" class="button secondary small" data-action="r3-audit-detail" data-id="'+esc(item.id)+'">详情</button>'+
@@ -137,6 +145,39 @@
  C.ar3Action('r39-food-audit-filter',node=>{
   ui.auditFilter=['all','pending','approved','rejected'].includes(node.dataset.filter)?node.dataset.filter:'pending';
   C.renderApp();
+ });
+
+ C.ar3Action('r3-audit-detail',node=>{
+  const state=S();
+  const submission=state?.foodSubmissions?.find(item=>item.id===node.dataset.id);
+  if(!submission)return;
+  const snapshot=submission.snapshot||{},category=categoryName(state,submission);
+  const details=[
+   ['食物名称',submission.name],
+   ['提交用户',submission.submitterName||state.users?.find(user=>user.id===submission.userId)?.name||submission.userId||'—'],
+   ['提交时间',submission.submittedAt||snapshot.date?C.dateTime(submission.submittedAt||snapshot.date):'—'],
+   ['提交份量',snapshot.grams==null?'—':snapshot.grams+' 克'],
+   ['每100克热量',per100(snapshot,'kcal')+' kcal'],
+   ['每100克碳水',per100(snapshot,'carb')+' g'],
+   ['每100克蛋白质',per100(snapshot,'protein')+' g'],
+   ['每100克脂肪',per100(snapshot,'fat')+' g'],
+   ['每100克膳食纤维',(per100(snapshot,'fiber')||per100(snapshot,'fiber')===0?per100(snapshot,'fiber')+' g':'—')],
+   ['审核状态',submission.status],
+   ['分类',category||'-']
+  ];
+  if(submission.status!=='待审核'){
+   details.push(
+    ['审核人',submission.reviewedBy||'admin'],
+    ['审核时间',submission.reviewedAt?C.dateTime(submission.reviewedAt):'—']
+   );
+  }
+  if(submission.reviewNote)details.push(['审核意见',submission.reviewNote]);
+  C.openModal({
+   title:'自定义食物详情 · '+submission.name,
+   wide:true,
+   body:'<div class="r39-food-audit-detail" data-r39-audit-detail="'+esc(submission.id)+'">'+details.map(([label,value])=>'<div><span>'+esc(label)+'</span><b>'+esc(value)+'</b></div>').join('')+'</div>',
+   footer:'<button type="button" class="button primary" data-action="close-modal">关闭</button>'
+  });
  });
 
  C.ar3Action('r39-food-audit-edit',node=>{
