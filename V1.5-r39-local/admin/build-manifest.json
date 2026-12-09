@@ -2,11 +2,11 @@
   "version": "V1.5-r39",
   "role": "admin",
   "storageKey": "duya-local-r39-data",
-  "generatedAt": "2026-12-09T04:10:26.899Z",
+  "generatedAt": "2026-12-09T04:20:21.447Z",
   "artifact": {
     "file": "dist/渡鸦管家-后台.html",
-    "bytes": 40287137,
-    "sha256": "C3D50884DD089879CF0A1C6A8F4B36EC4D669443B665DAE0A0E1DA612EBA1408"
+    "bytes": 40287531,
+    "sha256": "F63BFAFE3E15737E6CE050F3E0F3B752C84C1B9A545B41546CEFB19DFA85D738"
   },
   "sourceFiles": [
     {
@@ -421,8 +421,8 @@
     },
     {
       "path": "src/growth-r38-admin.js",
-      "bytes": 12583,
-      "sha256": "47B0332216F635612846C4145C0DF383FA566C7A67F407F5FD828DAB40269317"
+      "bytes": 12977,
+      "sha256": "43C5D881CD5AEA8DF2830E674FAE5D88E1186D0670B2D8412BF4DC7BDA5A459A"
     },
     {
       "path": "src/growth-r39-food-audit.js",

@@ -17156,7 +17156,17 @@ if(window.R36AdminReview&&!window.R36AdminReview.r38ExportNormalized){
   // enumerations get a presentation group; dynamic users, coupons and brands stay searchable.
   const allow=/^(r37Growth(Tag|Status|Range|Audience)|audienceMode|validityMode|rewardMode|limitMode|conditionChoice|includeBefore|tierType\d*|status|type|validMode|stackMode|enabled|gender)$/i;
   for(const select of root.querySelectorAll('select')){
-   if(select.multiple||select.parentElement?.closest('[hidden],.g16-audience-store')||(!select.classList.contains('x38-choice-native')&&select.hidden)||!select.options.length)continue;
+   if(select.multiple||select.parentElement?.closest('[hidden],.g16-audience-store')||!select.options.length)continue;
+   const activityFilter=select.closest('.a37-filters,.r37-filter-grid,.r37-record-filters,.r37-checkin-filters');
+   if(activityFilter){
+    select.hidden=false;
+    select.style.removeProperty('display');
+    select.classList.remove('x38-choice-native');
+    const sibling=select.nextElementSibling;
+    if(sibling?.classList.contains('x38-options'))sibling.remove();
+    continue;
+   }
+   if(!select.classList.contains('x38-choice-native')&&select.hidden)continue;
    const options=[...select.options];
    const labels=options.map(o=>o.textContent.trim());
    const fixed=allow.test(select.name)||select.matches('[data-g16-audience-activity],[data-g16-audience-order],[data-g16-audience-status],[data-picker-order],[data-bind37="target"],[data-bind37="mode"],[data-bind37="type"]')||labels.every(t=>/^(全部.*|启用|停用|已.*|未.*|待.*|可使用|已撤回|高活跃|中活跃|低活跃|不活跃|订购中|过往订购|0订购|线上|线下|长期|有效期|固定有效期|相对有效期|优惠券|赠餐|自定义奖励|用户邀请|商户邀请|用户活动|打卡活动|后台)$/.test(t));
@@ -17168,7 +17178,7 @@ if(window.R36AdminReview&&!window.R36AdminReview.r38ExportNormalized){
    select.hidden=true;select.style.setProperty('display','none','important');
    let group=select.nextElementSibling;
    if(!group?.classList.contains('x38-options')){group=document.createElement('div');group.className='x38-options';group.setAttribute('role','radiogroup');select.after(group);}
-   const isFilter=!!select.closest('.g6-filters,.toolbar,.r31-filter-grid,.r37-filter-grid,.g16-picker-filters,.g8-picker-filters,.r6-filters,.rev-modal-filters');group.classList.toggle('x38-filter-options',isFilter);group.classList.toggle('x38-field-options',!isFilter);
+   const isFilter=!!select.closest('.g6-filters,.toolbar,.r31-filter-grid,.g16-picker-filters,.g8-picker-filters,.r6-filters,.rev-modal-filters');group.classList.toggle('x38-filter-options',isFilter);group.classList.toggle('x38-field-options',!isFilter);
    const signature=options.map(o=>o.value+'|'+o.textContent+'|'+o.disabled).join('::');
    if(group.dataset.signature!==signature){
     group.replaceChildren(...options.map(option=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','radio');b.dataset.value=option.value;b.textContent=option.textContent;b.disabled=option.disabled||select.disabled;b.onclick=()=>{select.value=option.value;select.dispatchEvent(new Event('input',{bubbles:true}));select.dispatchEvent(new Event('change',{bubbles:true}));fixedOptions(root);};return b;}));group.dataset.signature=signature;
