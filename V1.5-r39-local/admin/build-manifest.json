@@ -2,11 +2,11 @@
   "version": "V1.5-r39",
   "role": "admin",
   "storageKey": "duya-local-r39-data",
-  "generatedAt": "2026-12-09T04:23:57.673Z",
+  "generatedAt": "2026-12-09T04:28:47.667Z",
   "artifact": {
     "file": "dist/渡鸦管家-后台.html",
-    "bytes": 40287402,
-    "sha256": "39F4E4C933D9A614D79551659EACE2541C52965898A8240A68CFE1E3F19256E8"
+    "bytes": 40287678,
+    "sha256": "21088EAD1A7FDB31A35E68F6CAB7872367955E156AB1671DBFB30E1EB3052055"
   },
   "sourceFiles": [
     {
@@ -636,8 +636,8 @@
     },
     {
       "path": "src/r39-activity.css",
-      "bytes": 4338,
-      "sha256": "6A8D13C76F9BE898458AAA0298AEDE269F6ECF29E338DF403268EEF0239E7C49"
+      "bytes": 4614,
+      "sha256": "58492F533FF41D22CAC6CFF38B0C47B61E805D475A8D38547BF1091D494A0B63"
     },
     {
       "path": "src/r39-admin.css",

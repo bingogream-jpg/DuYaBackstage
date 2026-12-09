@@ -30,18 +30,28 @@ html[data-local-role=admin] :is(.r37-growth-filters,.r37-record-filters,.r37-fil
   padding:0 10px!important;
   box-sizing:border-box!important;
 }
-html[data-local-role=admin] :is(.r37-growth-filters,.r37-record-filters,.r37-filter-grid,.r37-checkin-filters)>label:has(>.x38-options){
+html[data-local-role=admin] :is(.r37-growth-filters,.r37-record-filters,.r37-filter-grid,.r37-checkin-filters) label:has(>.x38-options){
   flex:0 1 auto!important;
-  min-width:max-content!important;
+  flex-direction:row!important;
+  align-items:center!important;
+  gap:8px!important;
+  width:max-content!important;
+  min-width:0!important;
   max-width:100%!important;
+  white-space:nowrap!important;
 }
 html[data-local-role=admin] :is(.r37-growth-filters,.r37-record-filters,.r37-filter-grid,.r37-checkin-filters) .x38-options{
   display:flex!important;
-  flex-wrap:wrap!important;
+  flex:1 1 auto!important;
+  flex-wrap:nowrap!important;
   width:max-content!important;
   max-width:100%!important;
+  min-width:0!important;
   min-height:36px!important;
   box-sizing:border-box!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  scrollbar-width:thin;
 }
 html[data-local-role=admin] :is(.r37-growth-filters,.r37-record-filters,.r37-filter-grid,.r37-checkin-filters) select.x38-choice-native{
   display:none!important;

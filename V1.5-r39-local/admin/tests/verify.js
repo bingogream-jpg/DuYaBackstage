@@ -399,9 +399,9 @@ function packedInitial(){
     await page.setViewportSize({width,height:900});
     const filterState=await page.locator('#workspace .g6-filters label,#workspace .r37-filter-grid label,#workspace .r37-record-filters label,#workspace .r37-checkin-filters label').evaluateAll(nodes=>nodes.map(node=>{
      const select=node.querySelector('select'),options=node.querySelector('.x38-options');
-     return {select:Boolean(select),nativeHidden:!select||getComputedStyle(select).display==='none',optionsVisible:!select||Boolean(options&&getComputedStyle(options).display!=='none'&&options.querySelectorAll('button').length>1),fits:node.getBoundingClientRect().right<=innerWidth+1};
+     return {select:Boolean(select),nativeHidden:!select||getComputedStyle(select).display==='none',optionsVisible:!select||Boolean(options&&getComputedStyle(options).display!=='none'&&options.querySelectorAll('button').length>1),compact:!select||node.getBoundingClientRect().height<=45,fits:node.getBoundingClientRect().right<=innerWidth+1};
     }));
-    check(width+'px '+route+'筛选选项展开为Tab',filterState.length>0&&filterState.every(item=>item.fits&&item.nativeHidden&&item.optionsVisible));
+    check(width+'px '+route+'筛选选项单行展开为Tab',filterState.length>0&&filterState.every(item=>item.fits&&item.nativeHidden&&item.optionsVisible&&item.compact));
    }
   }
   await page.setViewportSize({width:1384,height:820});
