@@ -2,11 +2,11 @@
   "version": "V1.5-r39",
   "role": "admin",
   "storageKey": "duya-local-r39-data",
-  "generatedAt": "2026-12-09T04:20:21.447Z",
+  "generatedAt": "2026-12-09T04:23:57.673Z",
   "artifact": {
     "file": "dist/渡鸦管家-后台.html",
-    "bytes": 40287531,
-    "sha256": "F63BFAFE3E15737E6CE050F3E0F3B752C84C1B9A545B41546CEFB19DFA85D738"
+    "bytes": 40287402,
+    "sha256": "39F4E4C933D9A614D79551659EACE2541C52965898A8240A68CFE1E3F19256E8"
   },
   "sourceFiles": [
     {
@@ -421,8 +421,8 @@
     },
     {
       "path": "src/growth-r38-admin.js",
-      "bytes": 12977,
-      "sha256": "43C5D881CD5AEA8DF2830E674FAE5D88E1186D0670B2D8412BF4DC7BDA5A459A"
+      "bytes": 12719,
+      "sha256": "7523BC564A23DC13FAE4A0433C173436625996D9439501A7C865A6E7E25C7806"
     },
     {
       "path": "src/growth-r39-food-audit.js",
@@ -636,8 +636,8 @@
     },
     {
       "path": "src/r39-activity.css",
-      "bytes": 4209,
-      "sha256": "822858E22AC4C6DDB4AD99422C4C341B6B73619C9DE9EADD9B196109A72C4F09"
+      "bytes": 4338,
+      "sha256": "6A8D13C76F9BE898458AAA0298AEDE269F6ECF29E338DF403268EEF0239E7C49"
     },
     {
       "path": "src/r39-admin.css",

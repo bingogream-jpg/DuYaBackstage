@@ -21,9 +21,7 @@ html[data-local-role=admin] :is(.r37-growth-filters,.r37-record-filters,.r37-fil
   flex:1 1 230px!important;
   min-width:210px!important;
 }
-html[data-local-role=admin] :is(.r37-growth-filters,.r37-record-filters,.r37-filter-grid,.r37-checkin-filters)>label>input,
-html[data-local-role=admin] :is(.r37-growth-filters,.r37-record-filters,.r37-filter-grid,.r37-checkin-filters)>label>select,
-html[data-local-role=admin] :is(.r37-growth-filters,.r37-record-filters,.r37-filter-grid,.r37-checkin-filters)>label select[data-r28-flat=native]{
+html[data-local-role=admin] :is(.r37-growth-filters,.r37-record-filters,.r37-filter-grid,.r37-checkin-filters)>label>input{
   display:block!important;
   visibility:visible!important;
   width:100%!important;
@@ -32,8 +30,20 @@ html[data-local-role=admin] :is(.r37-growth-filters,.r37-record-filters,.r37-fil
   padding:0 10px!important;
   box-sizing:border-box!important;
 }
-html[data-local-role=admin] :is(.r37-growth-filters,.r37-record-filters,.r37-filter-grid,.r37-checkin-filters) .x38-options,
-html[data-local-role=admin] :is(.r37-growth-filters,.r37-record-filters,.r37-filter-grid,.r37-checkin-filters) .x38-choice-native+.x38-options{
+html[data-local-role=admin] :is(.r37-growth-filters,.r37-record-filters,.r37-filter-grid,.r37-checkin-filters)>label:has(>.x38-options){
+  flex:0 1 auto!important;
+  min-width:max-content!important;
+  max-width:100%!important;
+}
+html[data-local-role=admin] :is(.r37-growth-filters,.r37-record-filters,.r37-filter-grid,.r37-checkin-filters) .x38-options{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  width:max-content!important;
+  max-width:100%!important;
+  min-height:36px!important;
+  box-sizing:border-box!important;
+}
+html[data-local-role=admin] :is(.r37-growth-filters,.r37-record-filters,.r37-filter-grid,.r37-checkin-filters) select.x38-choice-native{
   display:none!important;
 }
 html[data-local-role=admin] :is(.r37-growth-filters,.r37-record-filters,.r37-filter-grid,.r37-checkin-filters) .g19-filter-actions{
