@@ -196,8 +196,10 @@ if(window.R36AdminReview&&!window.R36AdminReview.r38ExportNormalized){
    row.classList.add('r39-grouped-filter-row');
    let plain=row.querySelector(':scope>.r39-filter-plain-row');
    let tabs=row.querySelector(':scope>.r39-filter-tab-row');
+   let divider=row.querySelector(':scope>.r39-filter-divider');
    if(!plain){plain=document.createElement('div');plain.className='r39-filter-plain-row';row.append(plain);}
    if(!tabs){tabs=document.createElement('div');tabs.className='r39-filter-tab-row';row.append(tabs);}
+   if(!divider){divider=document.createElement('div');divider.className='r39-filter-divider';divider.setAttribute('aria-hidden','true');row.append(divider);}
    for(const node of [...row.children]){
     if(node===plain||node===tabs)continue;
     if(node.matches('label')){
@@ -205,6 +207,9 @@ if(window.R36AdminReview&&!window.R36AdminReview.r38ExportNormalized){
     }else if(node.matches('.g19-filter-actions,button'))plain.append(node);
    }
    tabs.hidden=!tabs.querySelector('label');
+   divider.hidden=tabs.hidden;
+   const expected=[plain,divider,tabs];
+   if(row.children.length!==expected.length||expected.some((node,index)=>row.children[index]!==node))row.append(plain,divider,tabs);
   }
  }
  function enhance(root=document){
