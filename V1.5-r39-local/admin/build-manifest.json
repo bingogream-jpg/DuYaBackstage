@@ -2,11 +2,11 @@
   "version": "V1.5-r39",
   "role": "admin",
   "storageKey": "duya-local-r39-data",
-  "generatedAt": "2026-12-04T07:49:33.949Z",
+  "generatedAt": "2026-12-09T04:10:26.899Z",
   "artifact": {
     "file": "dist/渡鸦管家-后台.html",
-    "bytes": 40165680,
-    "sha256": "1C7BCBF9597B5AAB3E40DAADD728C5D2C9250F241F938F7A8309C73D62E4D5A2"
+    "bytes": 40287137,
+    "sha256": "C3D50884DD089879CF0A1C6A8F4B36EC4D669443B665DAE0A0E1DA612EBA1408"
   },
   "sourceFiles": [
     {
@@ -101,8 +101,8 @@
     },
     {
       "path": "data/initial-state.json",
-      "bytes": 2807609,
-      "sha256": "0A6674246F02391A65ED95045600556D2BB853B8CDB9B866753D80B5ECF8E546"
+      "bytes": 2999766,
+      "sha256": "B6919BF6D74E421BFD241AC8D39A19079C21CE6F22E8C2A1F1001790B1C3F377"
     },
     {
       "path": "data/legacy-initial-state.json",
@@ -236,8 +236,8 @@
     },
     {
       "path": "src/engine-r37.js",
-      "bytes": 20078,
-      "sha256": "C4BA390233859E72AD50294836EF951773735BB59D32EDAFE5DAC1EE21B01949"
+      "bytes": 20279,
+      "sha256": "FEE949D0E2373BD335AA0B09A1EB8ABA868D0F67752749BD8ABD1D08936DA2E3"
     },
     {
       "path": "src/engine-r38-diet.js",
@@ -248,6 +248,11 @@
       "path": "src/engine-r38.js",
       "bytes": 6180,
       "sha256": "DEDC97D5ED3E31ABA5CC6B89E67AA3874A60A71D37E90BF6D2483AF388B36BDE"
+    },
+    {
+      "path": "src/engine-r39-activity-cycle.js",
+      "bytes": 8053,
+      "sha256": "6C1549B527A17871AA6DF804219AC0C66DFBD6354A5A8F8FF6DB9EDB9EC7F991"
     },
     {
       "path": "src/engine-r39-food-audit.js",
@@ -306,8 +311,8 @@
     },
     {
       "path": "src/growth-r16.js",
-      "bytes": 28125,
-      "sha256": "2F25F6B5E16FF0C807FA8683ADCD0F55F2214F113AFF81C1C3AB3ACF6A0B8BAF"
+      "bytes": 28735,
+      "sha256": "4E6928F6B220F5B0BEC80A5B817BD7CF36A41FE090190137F772156FD5F9C4FC"
     },
     {
       "path": "src/growth-r17.js",
@@ -406,13 +411,13 @@
     },
     {
       "path": "src/growth-r37-refine.js",
-      "bytes": 34020,
-      "sha256": "78447A69E93C28D941F7966137641A87495BA263313E7EAA69BF4ACC3B93A9E1"
+      "bytes": 36831,
+      "sha256": "E4098A2D9557568AF568C4AB165CA5B4828761E65D9BA7EC063374F8005AF5BC"
     },
     {
       "path": "src/growth-r37.js",
-      "bytes": 36974,
-      "sha256": "3FF369499D98944243BB9EDA59940BA79347AB58B61B20AD9BC5CAE101C782AA"
+      "bytes": 38203,
+      "sha256": "3C801F31952E3A9507948D5AFEE73FD454C185AD5149F45F42791BE60B0F1484"
     },
     {
       "path": "src/growth-r38-admin.js",
@@ -466,8 +471,8 @@
     },
     {
       "path": "src/local-client.js",
-      "bytes": 13470,
-      "sha256": "A295141A354C6174ED60AE70C94D067FD854546D3599CC57C7A23E9BE80FAC81"
+      "bytes": 13545,
+      "sha256": "AE48B168343AFC926CBE2E87F8CED009B28033DF3492E99FC3840581B708DD9D"
     },
     {
       "path": "src/local.css",
@@ -630,6 +635,11 @@
       "sha256": "6002E72019E6479E8F9C4B8644EEC91962E41265E0EC0137C9244507FBE1EFC9"
     },
     {
+      "path": "src/r39-activity.css",
+      "bytes": 4209,
+      "sha256": "822858E22AC4C6DDB4AD99422C4C341B6B73619C9DE9EADD9B196109A72C4F09"
+    },
+    {
       "path": "src/r39-admin.css",
       "bytes": 1884,
       "sha256": "44A35CA5FD6E341449973072D022F0125C85C2728F5936AFDA165024C46FBAE3"
@@ -656,8 +666,8 @@
     },
     {
       "path": "tools/build.js",
-      "bytes": 10706,
-      "sha256": "506F27C7B0D05BD91B186F4F72DF9798869CAF77D09D0B69D315B446B208D36E"
+      "bytes": 10808,
+      "sha256": "11E13DBFD404D597FE162D6726CD394E52E08170F6814A6D4727EB69528259C2"
     },
     {
       "path": "tools/user-codes.js",

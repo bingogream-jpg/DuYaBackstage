@@ -2,11 +2,11 @@
   "version": "V1.5-r39",
   "role": "mini",
   "storageKey": "duya-local-r39-data",
-  "generatedAt": "2026-12-04T07:42:21.080Z",
+  "generatedAt": "2026-12-09T04:10:27.490Z",
   "artifact": {
     "file": "dist/渡鸦管家-小程序.html",
-    "bytes": 65565626,
-    "sha256": "957EC1C6CF4654DD314B316CC83B8511DBCE8BC8FABD5964B2CF6AE65AED9997"
+    "bytes": 65678231,
+    "sha256": "180F38E4F49612C675B3E7FCEA2DDB528E5F8B4C6B57767D789B6EF01FA8CCE7"
   },
   "sourceFiles": [
     {
@@ -421,8 +421,8 @@
     },
     {
       "path": "data/initial-state.json",
-      "bytes": 2807609,
-      "sha256": "0A6674246F02391A65ED95045600556D2BB853B8CDB9B866753D80B5ECF8E546"
+      "bytes": 2999766,
+      "sha256": "B6919BF6D74E421BFD241AC8D39A19079C21CE6F22E8C2A1F1001790B1C3F377"
     },
     {
       "path": "data/legacy-initial-state.json",
@@ -726,8 +726,8 @@
     },
     {
       "path": "src/engine-r37.js",
-      "bytes": 20078,
-      "sha256": "C4BA390233859E72AD50294836EF951773735BB59D32EDAFE5DAC1EE21B01949"
+      "bytes": 20287,
+      "sha256": "32E039E068B72C66234D3D0D665B045CD79CF22DD663604370798AD6C133BD60"
     },
     {
       "path": "src/engine-r38-diet.js",
@@ -738,6 +738,11 @@
       "path": "src/engine-r38.js",
       "bytes": 6180,
       "sha256": "DEDC97D5ED3E31ABA5CC6B89E67AA3874A60A71D37E90BF6D2483AF388B36BDE"
+    },
+    {
+      "path": "src/engine-r39-activity-cycle.js",
+      "bytes": 8053,
+      "sha256": "6C1549B527A17871AA6DF804219AC0C66DFBD6354A5A8F8FF6DB9EDB9EC7F991"
     },
     {
       "path": "src/engine-r39-food-audit.js",
@@ -781,8 +786,8 @@
     },
     {
       "path": "src/local-client.js",
-      "bytes": 13887,
-      "sha256": "73ED409556CAC818A338D01BA908DC34467B8AC27164AC91317B846952440933"
+      "bytes": 13962,
+      "sha256": "647BCB78F1370A160EACCE24CCD127525E23A2324E908E69598D12C156F4C0EE"
     },
     {
       "path": "src/local.css",
@@ -1131,8 +1136,8 @@
     },
     {
       "path": "tools/build.js",
-      "bytes": 10871,
-      "sha256": "AD299372219D123452205401AAB5C6DB7F9919EE5D3352EC47E762082B3EEDE0"
+      "bytes": 10954,
+      "sha256": "306192B46137D438367BE6AEE044F1751F191D479AA379DF0C536F57B882EC7C"
     }
   ]
 }

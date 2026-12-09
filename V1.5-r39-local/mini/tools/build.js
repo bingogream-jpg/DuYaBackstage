@@ -25,7 +25,7 @@ const commonJs=[
  'engine-r18.js','metrics-r19.js','engine-r20.js','data-r21.js',
  'invite-r23-data.js','engine-r25.js','engine-r26.js','engine-r28.js','engine-r31.js',
  'engine-r36.js','engine-r36-units.js','engine-r36-review.js','engine-r37.js',
- 'engine-r37-comments.js','engine-r37-followup.js','engine-r38.js','engine-r38-diet.js','engine-r39-mode.js','engine-r39-recipes.js','engine-r39-week-order.js','engine-r39-food-audit.js'
+ 'engine-r37-comments.js','engine-r37-followup.js','engine-r38.js','engine-r38-diet.js','engine-r39-mode.js','engine-r39-recipes.js','engine-r39-week-order.js','engine-r39-food-audit.js','engine-r39-activity-cycle.js'
 ];
 const demoJs=['demo.js','demo-r8.js','demo-r9.js','demo-r13.js','demo-r14.js','demo-r15.js','demo-r16.js','demo-r17.js','demo-r18.js','demo-r20.js','demo-diet-r33.js'];
 const commonCss=[
@@ -72,6 +72,7 @@ context.window.R37CommentsData?.migrate(initial);
 context.window.R37Followup?.migrate(initial);
 context.window.R38Data?.migrate(initial);
 context.window.R39FoodAudit?.migrate(initial);
+context.window.R39ActivityCycle?.migrate(initial);
 fs.writeFileSync(path.join(dataDir,'initial-state.json'),JSON.stringify(initial,null,2));
 
 function walk(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?walk(path.join(dir,entry.name)):[path.join(dir,entry.name)]);}

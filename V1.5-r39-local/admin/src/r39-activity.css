@@ -1,0 +1,108 @@
+html[data-local-role=admin] :is(.r37-growth-filters,.r37-record-filters,.r37-filter-grid,.r37-checkin-filters){
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:flex-end!important;
+  gap:12px 14px!important;
+}
+html[data-local-role=admin] :is(.r37-growth-filters,.r37-record-filters,.r37-filter-grid,.r37-checkin-filters)>label{
+  display:flex!important;
+  flex:0 1 170px!important;
+  flex-direction:column!important;
+  gap:7px!important;
+  min-width:150px!important;
+  height:auto!important;
+  margin:0!important;
+}
+html[data-local-role=admin] :is(.r37-growth-filters,.r37-record-filters,.r37-filter-grid,.r37-checkin-filters)>label:has(input[name="r37GrowthName"]),
+html[data-local-role=admin] :is(.r37-growth-filters,.r37-record-filters,.r37-filter-grid,.r37-checkin-filters)>label:has(input[name="r37RecordActivityQuery"]),
+html[data-local-role=admin] :is(.r37-growth-filters,.r37-record-filters,.r37-filter-grid,.r37-checkin-filters)>label:has(input[name="r37RecordUserQuery"]),
+html[data-local-role=admin] :is(.r37-growth-filters,.r37-record-filters,.r37-filter-grid,.r37-checkin-filters)>label:has(input[name="r37RewardUser"]),
+html[data-local-role=admin] :is(.r37-growth-filters,.r37-record-filters,.r37-filter-grid,.r37-checkin-filters)>label:has(input[name="r37RewardActivity"]){
+  flex:1 1 230px!important;
+  min-width:210px!important;
+}
+html[data-local-role=admin] :is(.r37-growth-filters,.r37-record-filters,.r37-filter-grid,.r37-checkin-filters)>label>input,
+html[data-local-role=admin] :is(.r37-growth-filters,.r37-record-filters,.r37-filter-grid,.r37-checkin-filters)>label>select,
+html[data-local-role=admin] :is(.r37-growth-filters,.r37-record-filters,.r37-filter-grid,.r37-checkin-filters)>label select[data-r28-flat=native]{
+  display:block!important;
+  visibility:visible!important;
+  width:100%!important;
+  height:36px!important;
+  min-height:36px!important;
+  padding:0 10px!important;
+  box-sizing:border-box!important;
+}
+html[data-local-role=admin] :is(.r37-growth-filters,.r37-record-filters,.r37-filter-grid,.r37-checkin-filters) .x38-options,
+html[data-local-role=admin] :is(.r37-growth-filters,.r37-record-filters,.r37-filter-grid,.r37-checkin-filters) .x38-choice-native+.x38-options{
+  display:none!important;
+}
+html[data-local-role=admin] :is(.r37-growth-filters,.r37-record-filters,.r37-filter-grid,.r37-checkin-filters) .g19-filter-actions{
+  flex:0 0 auto!important;
+  align-self:flex-end!important;
+  margin:0!important;
+}
+html[data-local-role=admin] .r39-record-tag-tabs{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  flex-wrap:wrap;
+  margin:0 0 16px;
+  padding:0 0 13px;
+  border-bottom:1px solid #dfe9e4;
+}
+html[data-local-role=admin] .r39-record-tag-tabs>button{
+  min-height:32px;
+  padding:0 12px;
+  border:1px solid #dce8e2;
+  border-radius:999px;
+  background:#fff;
+  color:#61766c;
+  font:inherit;
+  font-size:11px;
+  cursor:pointer;
+}
+html[data-local-role=admin] .r39-record-tag-tabs>button.on{
+  border-color:#0d3b32;
+  background:#0d3b32;
+  color:#fff;
+}
+html[data-local-role=admin] #activity37-form .a37-repeat-award{
+  grid-column:1/-1;
+  display:flex!important;
+  flex-direction:row!important;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:9px;
+  padding:12px 14px;
+  border:1px solid #dfe9e4;
+  border-radius:9px;
+  background:#f7faf8;
+}
+html[data-local-role=admin] #activity37-form .a37-repeat-award small{
+  color:#81938a;
+  font-weight:400;
+}
+html[data-local-role=admin] .r39-reward-summary{
+  min-width:1040px;
+}
+html[data-local-role=admin] .a37-table th,
+html[data-local-role=admin] .a37-table td{
+  white-space:normal;
+}
+html[data-local-role=admin] .a37-table th:nth-child(8),
+html[data-local-role=admin] .a37-table th:nth-child(9),
+html[data-local-role=admin] .a37-table th:nth-child(10){
+  min-width:92px;
+  white-space:nowrap;
+}
+@media(max-width:1100px){
+  html[data-local-role=admin] :is(.r37-growth-filters,.r37-record-filters,.r37-filter-grid,.r37-checkin-filters)>label{
+    flex:1 1 180px!important;
+  }
+}
+@media(max-width:720px){
+  html[data-local-role=admin] :is(.r37-growth-filters,.r37-record-filters,.r37-filter-grid,.r37-checkin-filters)>label{
+    flex-basis:100%!important;
+    min-width:100%!important;
+  }
+}

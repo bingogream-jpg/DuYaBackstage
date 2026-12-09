@@ -269,6 +269,7 @@ function packedInitial(){
   await page.locator('[data-action="a37-new"]').click();
   await page.waitForTimeout(120);
   check('用户活动人群只保留全量和指定用户',await page.locator('#activity37-form [name="audienceMode"] option').evaluateAll(nodes=>nodes.map(node=>node.value).join('|')==='all|users'));
+  check('完成初始设置时隐藏多次获奖开关',await page.locator('#activity37-form [name="repeatAward"]').count()===0);
   check('移除选择具体人群按钮',await page.locator('[data-action="a37-audience"]').count()===0);
   await page.locator('#activity37-form button').filter({hasText:'指定用户'}).click();
   check('指定用户直接打开人员弹窗',await page.locator('.g16-picker-panel').count()===1);
@@ -311,6 +312,96 @@ function packedInitial(){
   await page.locator('[data-action="a37-save"]').click();
   await page.waitForFunction(count=>window.R3.state.activities37.length===count,legacyActivity.count);
   check('无图历史活动仍可编辑保存',await page.evaluate(id=>Boolean(window.R3.state.activities37.find(activity=>activity.id===id)),legacyActivity.id));
+
+  await navigate(page,'user-growth');
+  const activityHeaders=await page.locator('.a37-table thead th').evaluateAll(nodes=>nodes.map(node=>node.innerText.trim()));
+  check('用户活动表使用三项获奖统计 '+JSON.stringify(activityHeaders),activityHeaders.includes('已获奖人数')&&activityHeaders.includes('已获奖次数')&&activityHeaders.includes('限制次数')&&!activityHeaders.includes('已参与人数')&&!activityHeaders.includes('已获奖/限制人数'));
+  const orderActivity=await page.evaluate(()=>{const activity=window.R3.state.activities37.find(item=>item.condition?.type==='order_count'&&item.status==='启用');return activity?{id:activity.id,name:activity.name,repeatAward:Boolean(activity.repeatAward),limit:activity.limit}:null;});
+  check('存在可验证重复获奖的购餐活动',Boolean(orderActivity));
+  await page.locator('[data-action="a37-edit"][data-id="'+orderActivity.id+'"]').click();
+  await page.waitForSelector('#activity37-form');
+  check('活动奖励方式删除概率奖励',await page.locator('#activity37-form [name="rewardMode"] option').allTextContents().then(values=>values.join('|')==='固定奖励|不发放'));
+  check('非初始设置活动显示多次获奖开关',await page.locator('#activity37-form [name="repeatAward"]').count()===1&&await page.locator('#activity37-form [name="repeatAward"]').isVisible());
+  check('活动表单使用获奖次数上限文案',await page.locator('#activity37-form').innerText().then(text=>text.includes('获奖次数上限')&&!text.includes('获奖人数上限')));
+  await page.locator('#activity37-form [name="repeatAward"]').evaluate(node=>{node.checked=true;node.dispatchEvent(new Event('change',{bubbles:true}));});
+  await setNativeSelect(page,page.locator('#activity37-form [name="limitMode"]'),'limited');
+  await page.locator('#activity37-form [name="limit"]').evaluate(node=>{node.value='2';node.dispatchEvent(new Event('input',{bubbles:true}));});
+  check('有限制时显示最多获奖次数输入',await page.locator('#activity37-form').innerText().then(text=>text.includes('最多获奖次数')));
+  await page.evaluate(()=>{window.R3.skipConfirm=true;});
+  await page.locator('[data-action="a37-save"]').click();
+  await page.waitForFunction(id=>window.R3.state.activities37.find(item=>item.id===id)?.repeatAward===true,orderActivity.id);
+  check('多次获奖开关与限制次数保存',await page.evaluate(id=>{const item=window.R3.state.activities37.find(activity=>activity.id===id);return item.repeatAward===true&&item.limit===2;},orderActivity.id));
+  await page.evaluate(()=>{window.R3.skipConfirm=false;});
+  await navigate(page,'user-growth');
+  await page.locator('.a37-table [data-scope="awarded-users"]').filter({hasText:/[1-9]/}).first().click();
+  await page.waitForSelector('#modal-root .modal');
+  check('已获奖人数可穿透到用户明细',await page.locator('#modal-root').innerText().then(text=>text.includes('已获奖人数')));
+  await page.locator('#modal-root [data-action="close-modal"]').last().click();
+  await page.locator('.a37-table [data-scope="awarded-events"]').filter({hasText:/[1-9]/}).first().click();
+  await page.waitForSelector('#modal-root .modal');
+  check('已获奖次数可穿透到奖励事件明细',await page.locator('#modal-root').innerText().then(text=>text.includes('已获奖次数')));
+  await page.locator('#modal-root [data-action="close-modal"]').last().click();
+
+  const cycleGuard=await page.evaluate(()=>{
+   const build=limit=>{
+    const data=window.R37Storage.decode(localStorage.getItem('duya-local-r39-data')),owner=data.users.find(user=>user.id==='PAID'),now=Date.parse(data.now),id='A39-CYCLE-TEST-'+limit;
+    data.activities37.push({id,kind:'regular',tagId:'',name:'多轮获奖验证 '+limit,status:'启用',location:'online',validityMode:'always',start:'',end:'',desc:'',intro:'',audience:{mode:'users',allUsers:false,userIds:['PAID'],merchantCodes:[],userInviteCodes:[]},condition:{type:'order_count',count:1},rewardMode:'fixed',rewards:[{type:'coupon',couponId:data.templates[0].id,probability:100}],limit,repeatAward:true,publishedAt:new Date(now-86400000).toISOString(),revision:1});
+    owner.orders=[1,2,3].map(index=>({id:'CYCLE-'+limit+'-'+index,status:'进行中',paidAt:new Date(now-(4-index)*3600000).toISOString(),price:20,packageId:'trial7',brandId:data.brands[0].id}));
+    const store=new window.__DUYA_LOCAL_ENGINE.Store({initial:data,now:()=>now});
+    store.run('ADMIN_SETTLE_CHECKINS','admin',{});
+    const activity=store.data.activities37.find(item=>item.id===id),progress=store.data.users.find(user=>user.id==='PAID').activityProgress37[id],rows=window.R39ActivityCycle.completed(store).filter(row=>row.activity.id===id);
+    return {cycles:progress?.cycles?.length||0,counts:window.R39ActivityCycle.counts(store,activity),rows:rows.map(row=>row.reward?.id)};
+   };
+   return {unlimited:build(0),limited:build(2),legacy:window.R39ActivityCycle.normalizeRecord({condition:{type:'order_count',count:1},rewardMode:'probability',rewardAward:true,rewards:[{type:'coupon',couponId:'A',probability:30},{type:'meal',count:2,probability:70}]})};
+  });
+  check('一人多轮获奖生成唯一奖励事件',cycleGuard.unlimited.counts.awardedUsers===1&&cycleGuard.unlimited.counts.awardedEvents===3&&cycleGuard.unlimited.cycles===3&&new Set(cycleGuard.unlimited.rows).size===3);
+  check('获奖次数上限限制总奖励事件',cycleGuard.limited.counts.awardedEvents===2&&cycleGuard.limited.cycles===2);
+  check('历史概率活动按固定第一档兼容',cycleGuard.legacy.rewardMode==='fixed'&&cycleGuard.legacy.rewards.length===1&&cycleGuard.legacy.rewards[0].couponId==='A');
+
+  await navigate(page,'activity-records');
+  check('参与记录删除活动汇总Tab',await page.locator('.r37-admin-tabs button').allTextContents().then(values=>values.join('|')==='参与明细|用户汇总'));
+  check('参与记录默认有数据',await page.locator('#workspace tbody tr').count()>0);
+  check('参与记录提供活动标签Tab筛选',await page.locator('.r39-record-tag-tabs button').filter({hasText:'打卡活动'}).count()===1&&await page.locator('.r39-record-tag-tabs button').filter({hasText:'邀请活动'}).count()===1);
+  await page.locator('.r39-record-tag-tabs button').filter({hasText:'打卡活动'}).click();
+  await page.waitForTimeout(100);
+  check('参与明细活动标签筛选生效',await page.locator('#workspace tbody tr').evaluateAll(rows=>rows.length>0&&rows.every(row=>row.innerText.includes('打卡活动'))));
+  await page.locator('.r37-admin-tabs button').filter({hasText:'用户汇总'}).click();
+  await page.waitForTimeout(100);
+  check('用户汇总保留活动标签筛选且有数据',await page.locator('#workspace tbody tr').count()>0&&await page.locator('.r39-record-tag-tabs').count()===1);
+
+  await navigate(page,'user-growth');
+  await page.evaluate(()=>window.R16.openAudiencePicker('users',[],()=>{}));
+  await page.waitForSelector('.g16-picker-panel');
+  const audienceHeaders=await page.locator('.g16-picker-table thead th').evaluateAll(nodes=>nodes.map(node=>node.innerText.trim()));
+  check('指定用户弹窗合并用户名与用户号',audienceHeaders.includes('用户')&&!audienceHeaders.includes('用户号')&&audienceHeaders.includes('绑定邀请码/绑定邀请人'));
+  await page.locator('[data-g16-merchant-code]').fill('肌动健身');
+  await page.locator('[data-g18-audience-find]').click();
+  await page.waitForTimeout(100);
+  const merchantSearch=await page.locator('.g16-picker-table tbody tr').evaluateAll(rows=>rows.map(row=>row.innerText));
+  check('指定用户可按绑定商户名称搜索',merchantSearch.some(text=>text.includes('肌动健身（成都高新店）')&&text.includes('K7HQ92MD')));
+  await page.locator('[data-g16-audience-cancel]').last().click();
+
+  await navigate(page,'invite-rewards');
+  const rewardHeaderRows=await page.locator('#workspace thead tr').evaluateAll(rows=>rows.map(row=>[...row.cells].map(cell=>cell.innerText.trim())));
+  check('奖励记录用户汇总采用双层表头',rewardHeaderRows.length===2&&rewardHeaderRows[1].join('|')==='总数|已使用|未使用|已过期|总数|未领取|已过期');
+  const allRewardTypes=await page.evaluate(()=>[...new Set(window.G17Rewards.records().map(item=>item.type))].sort().join('|'));
+  check('奖励汇总数据覆盖全部奖励类型',allRewardTypes==='coupon|custom|meal');
+  const rewardNumber=page.locator('.r39-reward-summary .r38-coupon-number').filter({hasText:/[1-9]/}).first();
+  const rewardScope=await rewardNumber.getAttribute('data-scope');
+  await rewardNumber.click();
+  await page.waitForSelector('#modal-root .modal');
+  check('奖励汇总数字可穿透并保留状态筛选',await page.locator('#modal-root').innerText().then(text=>text.includes('奖励明细')||text.includes('已领取')||text.includes('未领取')));
+  await page.locator('#modal-root [data-action="close-modal"]').last().click();
+
+  for(const route of ['user-growth','activity-records','invite-rewards','checkin-users']){
+   await navigate(page,route);
+   for(const width of [1384,1280,900]){
+    await page.setViewportSize({width,height:900});
+    const filterHeights=await page.locator('#workspace .g6-filters label,#workspace .r37-filter-grid label,#workspace .r37-record-filters label,#workspace .r37-checkin-filters label').evaluateAll(nodes=>nodes.map(node=>node.getBoundingClientRect().height));
+    check(width+'px '+route+'筛选框高度统一',filterHeights.length>0&&filterHeights.every(height=>height<=75));
+   }
+  }
+  await page.setViewportSize({width:1384,height:820});
 
   await page.reload();
   await page.waitForFunction(()=>window.R3?.state&&window.R38Admin);
