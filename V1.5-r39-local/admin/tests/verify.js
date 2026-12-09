@@ -359,15 +359,13 @@ function packedInitial(){
   check('历史概率活动按固定第一档兼容',cycleGuard.legacy.rewardMode==='fixed'&&cycleGuard.legacy.rewards.length===1&&cycleGuard.legacy.rewards[0].couponId==='A');
 
   await navigate(page,'activity-records');
-  check('参与记录删除活动汇总Tab',await page.locator('.r37-admin-tabs button').allTextContents().then(values=>values.join('|')==='参与明细|用户汇总'));
+  check('参与记录只保留参与明细Tab',await page.locator('.r37-admin-tabs button').allTextContents().then(values=>values.join('|')==='参与明细'));
   check('参与记录默认有数据',await page.locator('#workspace tbody tr').count()>0);
   check('参与记录提供活动标签Tab筛选',await page.locator('.r39-record-tag-tabs button').filter({hasText:'打卡活动'}).count()===1&&await page.locator('.r39-record-tag-tabs button').filter({hasText:'邀请活动'}).count()===1);
   await page.locator('.r39-record-tag-tabs button').filter({hasText:'打卡活动'}).click();
   await page.waitForTimeout(100);
   check('参与明细活动标签筛选生效',await page.locator('#workspace tbody tr').evaluateAll(rows=>rows.length>0&&rows.every(row=>row.innerText.includes('打卡活动'))));
-  await page.locator('.r37-admin-tabs button').filter({hasText:'用户汇总'}).click();
-  await page.waitForTimeout(100);
-  check('用户汇总保留活动标签筛选且有数据',await page.locator('#workspace tbody tr').count()>0&&await page.locator('.r39-record-tag-tabs').count()===1);
+  check('参与记录页面不再显示用户汇总数据入口',await page.locator('#workspace').innerText().then(text=>!text.includes('用户汇总')));
 
   await navigate(page,'user-growth');
   await page.evaluate(()=>window.R16.openAudiencePicker('users',[],()=>{}));
@@ -402,6 +400,8 @@ function packedInitial(){
      return {select:Boolean(select),nativeHidden:!select||getComputedStyle(select).display==='none',optionsVisible:!select||Boolean(options&&getComputedStyle(options).display!=='none'&&options.querySelectorAll('button').length>1),compact:!select||node.getBoundingClientRect().height<=45,fits:node.getBoundingClientRect().right<=innerWidth+1};
     }));
     check(width+'px '+route+'筛选选项单行展开为Tab',filterState.length>0&&filterState.every(item=>item.fits&&item.nativeHidden&&item.optionsVisible&&item.compact));
+    const grouped=await page.locator('#workspace .g6-filters.a37-filters').evaluateAll(filters=>filters.map(filter=>({plain:[...filter.querySelectorAll('.r39-filter-plain-row>label')].length,tabs:[...filter.querySelectorAll('.r39-filter-tab-row>label')].length,mixed:[...filter.querySelectorAll('.r33-filter-text-row>label')].length})));
+    check(width+'px '+route+'输入筛选与Tab筛选分区',grouped.length>0&&grouped.every(item=>item.mixed===0&&item.plain+item.tabs>0));
    }
   }
   await page.setViewportSize({width:1384,height:820});

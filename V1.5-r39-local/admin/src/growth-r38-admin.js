@@ -187,6 +187,26 @@ if(window.R36AdminReview&&!window.R36AdminReview.r38ExportNormalized){
    if(name?.trim())input.placeholder='请输入'+name.trim().replace(/\s+/g,' ').slice(0,25);
   }
  }
+ function normalizeActivityFilters(root=document){
+  const scope=root.querySelector?.('#workspace')||root;
+  if(!scope?.querySelectorAll)return;
+  for(const filter of scope.querySelectorAll('.g6-filters.a37-filters')){
+   if(filter.closest('#modal-root,#drawer-root'))continue;
+   const row=filter.querySelector(':scope>.r33-filter-text-row')||filter;
+   row.classList.add('r39-grouped-filter-row');
+   let plain=row.querySelector(':scope>.r39-filter-plain-row');
+   let tabs=row.querySelector(':scope>.r39-filter-tab-row');
+   if(!plain){plain=document.createElement('div');plain.className='r39-filter-plain-row';row.append(plain);}
+   if(!tabs){tabs=document.createElement('div');tabs.className='r39-filter-tab-row';row.append(tabs);}
+   for(const node of [...row.children]){
+    if(node===plain||node===tabs)continue;
+    if(node.matches('label')){
+     (node.querySelector('.x38-options')?tabs:plain).append(node);
+    }else if(node.matches('.g19-filter-actions,button'))plain.append(node);
+   }
+   tabs.hidden=!tabs.querySelector('label');
+  }
+ }
  function enhance(root=document){
   const scope=root.querySelector?.('#workspace')||root;
   normalizeTabs(scope);
@@ -197,6 +217,7 @@ if(window.R36AdminReview&&!window.R36AdminReview.r38ExportNormalized){
   normalizeResidualRules(scope);
   normalizeInviteTime(scope);
   fixedOptions(root);
+  normalizeActivityFilters(root);
   window.R38AdminBinding?.syncInviteEnabled(scope);
  }
 
@@ -217,6 +238,6 @@ if(window.R36AdminReview&&!window.R36AdminReview.r38ExportNormalized){
   if(queued)return;queued=true;
   requestAnimationFrame(()=>{queued=false;enhance(document);});
  }).observe(document.body,{childList:true,subtree:true});
- window.R38Admin={enhance,normalizeTabs,orderStatus:user=>window.R38Data?.orderStatus(user)||'0订购'};
+ window.R38Admin={enhance,normalizeTabs,normalizeActivityFilters,orderStatus:user=>window.R38Data?.orderStatus(user)||'0订购'};
  enhance();
 })();
